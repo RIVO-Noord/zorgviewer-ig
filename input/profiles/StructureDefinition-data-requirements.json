@@ -1,0 +1,38 @@
+{
+    "resourceType": "StructureDefinition",
+    "id": "data-requirements",
+    "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/data-requirements",
+    "name": "DataRequirements",
+    "title": "Data requirements",
+    "status": "draft",
+    "description": "Verwijzing van een ViewDefinition naar een Library (module-definition) met de benodigde data (search requests) voor de view. Elke dataRequirement bevat de exacte query in de extensie `http://hl7.org/fhir/StructureDefinition/cqf-fhirQueryPattern`, met `{{context.patientId}}` als placeholder. Een Library met een relatedArtifact `depends-on` naar een OntsluitenBronsysteem-CapabilityStatement bevat de afwijkende requests voor dat bronsysteem.",
+    "fhirVersion": "3.0.2",
+    "kind": "complex-type",
+    "abstract": false,
+    "contextType": "resource",
+    "context": [
+        "*"
+    ],
+    "type": "Extension",
+    "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+    "derivation": "constraint",
+    "differential": {
+        "element": [
+            {
+                "id": "Extension.url",
+                "path": "Extension.url",
+                "fixedUri": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/data-requirements"
+            },
+            {
+                "id": "Extension.value[x]",
+                "path": "Extension.value[x]",
+                "min": 1,
+                "type": [
+                    {
+                        "code": "uri"
+                    }
+                ]
+            }
+        ]
+    }
+}

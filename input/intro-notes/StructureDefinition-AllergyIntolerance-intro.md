@@ -18,12 +18,6 @@ Als bron voor de must-support flags en de UI guidance is gebruikt: [Fit-gap anal
 
 ### Request
 
-1. Opvragen (search) allergieën en intoleranties
-
-    `GET <ontsluiten-bronsysteem-base>/AllergyIntolerance?patient=<fhir_patient_id>`
-
-1. **Sanday/CGM:** Opvragen (search) allergieën en intoleranties, alleen medicatie categorie
-
-    `GET <ontsluiten-bronsysteem-base>/AllergyIntolerance?patient=<fhir_patient_id>&category=medication`
+{% include ViewDefinition-AllergyIntolerance-request.md %}
 
 {% include bronsysteem-herkennen.md %}

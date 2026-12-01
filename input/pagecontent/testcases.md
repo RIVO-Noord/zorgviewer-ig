@@ -48,30 +48,7 @@ Maak een verwijsbrief aan als arts voor testpatiënt 1. Includeer in de verwijsb
 
 Gebruik voor het registreren van de problemen/ diagnoses de beschikbare DHD variant. 
 
-| Testpatiënt 1 | Problemen (incl. diagnoses) - status actief                             |
-| ------------- | ----------------------------------------------------------------------- |
-| Datum         | 10-08-2012                                                              |
-| Diagnose      | Oedeem                                                                  |
-| Status        | Actueel/Actief                                                          |
-| Toelichting   | Geleidelijk in de loop van dagen erger geworden. Geen roodheid of pijn. |
-{: .grid .table-striped}
-
-| Testpatiënt 1 | Problemen (incl. diagnoses) - status inactief |
-| ------------- | --------------------------------------------- |
-| Datum         | 15-11-2012                                    |
-| Diagnose      | Kortademigheid                                |
-| Status        | Niet actueel/ Inactief                        |
-| Toelichting   | _{Geen}_                                      |
-{: .grid .table-striped}
-
-| Testpatiënt 1 | Problemen (incl. diagnoses) - status inactief, met einddatum |
-| ------------- | ------------------------------------------------------------ |
-| Datum         | 20-04-2011                                                   |
-| Diagnose      | Polsfractuur                                                 |
-| Status        | Niet actueel/ Inactief                                       |
-| Einddatum     | 07-06-2011                                                   |
-| Toelichting   | Gevallen op kunstijsbaan.                                    |
-{: .grid .table-striped}
+{% include ViewDefinition-Probleemlijst-testcases.md %}
 
 #### Verrichtingen
 
@@ -379,16 +356,7 @@ Gebruik de normale workflow voor het genereren van laboratoriumuitslagen.
 
 #### Mobiliteit
 
-| Testpatiënt 1 | Mobiliteit |
-| ------------- | ----------------------- |
-| Datum         | {Vandaag}               |
-| Lopen         | Hulp nodig              | 
-| Traplopen     | Volledig afhankelijk    | 
-| Houding veranderen | Onafhankelijk      | 
-| Houding handhaven | Onafhankelijk       | 
-| Uitvoeren transfer | Hulp nodig         | 
-| Toelichting   | Rollator is eigen bezit. | 
-{: .grid .table-striped}
+{% include ViewDefinition-Mobiliteit-testcases.md %}
 
 ### Testpatiënt 2
 

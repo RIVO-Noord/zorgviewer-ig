@@ -56,9 +56,7 @@ Zie het Excelbestand tab "classCode+decision tree" voor LOINC codes:
 
 ### Request
 
-1. Opvragen (search) alle documenten
-
-    `GET <ontsluiten-bronsysteem-base>/DocumentReference?patient=<fhir_patient_id>&status=current`
+{% include ViewDefinition-DocumentReference-request.md %}
 
 **CGM:** Ondersteunt de generieke query. CGM gebruikt een eigen `masterIdentifier` systeem (`http://cgmhuisarts.cgm.nl/fhir/NamingSystem/DocumentReferenceMasterID`).
 

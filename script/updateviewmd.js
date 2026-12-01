@@ -5,6 +5,7 @@ const fhirpath_stu3_model = require('fhirpath/fhir-context/stu3');
 const { dosageToNLString } = require('./dosage');
 const dosageToString = require('./dosage').dosageToString;
 const dosageToStringGemini = require('./dosage').dosageToStringGemini;
+const { searchesFor, vendorName, fillPlaceholders } = require('./datarequirements');
 
 const viewDefPath = "../input/images/";
 const mdPath = "../input/includes/";
@@ -195,6 +196,37 @@ fs.readdirSync(viewDefPath).forEach(file => {
 
         const md_ui_filePath = path.join(mdPath, `${viewDef.id}-ui.md`);
         fs.writeFileSync(md_ui_filePath, md_ui.join('\n'));
+
+        const branches = viewDef.select.flatMap(s => [s, ...(s.unionAll || [])]).filter(b => b.forEach);
+
+        // Request section from the Library data requirements; same source as the TestScripts
+        const toGet = s => `\`GET <ontsluiten-bronsysteem-base>/${fillPlaceholders(s, n => ({ patientId: '<fhir_patient_id>', bsn: '<BSN>' })[n] || `<${n}>`)}\``;
+        const searches = searchesFor(viewDef);
+        const md_req = searches.generic.map((g, i) => [
+            `${i + 1}. Opvragen (${/^\w+\/[^$?]/.test(g.query) ? 'read' : 'search'}) ${g.type}`, '', `    ${toGet(g.query)}`
+        ].join('\n'));
+        Object.entries(searches.vendors).forEach(([capUrl, reqs]) => md_req.push(
+            `**${vendorName(capUrl)}** (in plaats van de ${[...new Set(reqs.map(r => r.type))].join('/')} requests hierboven):\n\n${reqs.map(r => `* ${toGet(r.query)}`).join('\n')}`));
+        if (md_req.length) {
+            fs.writeFileSync(path.join(mdPath, `${viewDef.id}-request.md`), md_req.join('\n\n') + '\n');
+        }
+
+        // Test scenarios: run the view over the test patient fixtures (input/testdata); one table per row
+        const md_tc = [];
+        getFixtures().forEach(bundle => branches.forEach(b => {
+            fhirpath.evaluate(bundle, b.forEach, null, fhirpath_stu3_model, { userInvocationTable }).forEach(row => {
+                const label = (row.text?.div || '').replace(/<[^>]+>/g, '') || viewDef.title;
+                md_tc.push(`| ${bundle.identifier.value} | ${label} |`, '| --- | --- |');
+                const cells = extractExampleData(b, row, 'x-testdata.json').filter(c => c.name !== 'Bron' && c.name.charAt(0) !== '(');
+                const mainNames = cells.map(c => c.name);
+                cells.filter(c => !(c.name.charAt(0) === '+' && mainNames.includes(c.name.slice(1)))).forEach(c =>
+                    md_tc.push(`| ${c.name.replace(/^\+/, '')} | ${String(c.value).replace(/\|/g, '\\|') || '_{geen vaste waarde}_'} |`));
+                md_tc.push('{: .grid .table-striped}', '');
+            });
+        }));
+        if (md_tc.length) {
+            fs.writeFileSync(path.join(mdPath, `${viewDef.id}-testcases.md`), md_tc.join('\n'));
+        }
     }
 });
 
@@ -237,6 +269,11 @@ function doColumn(column, md) {
     md.push(`<td><code>${column.type && column.type.split('/').join("</code> of <code>")}</code></td>`)
     md.push(`<td>${column.tag ? column.tag[0].value : "<i>nvt</i>"}</td>`)
     md.push(`<td>${column.description || ""}</td>`);
+}
+
+function getFixtures() {
+    const dir = "../input/testdata";
+    return fs.readdirSync(dir).filter(f => /^Bundle-.+\.json$/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
 }
 
 function getExamples() {

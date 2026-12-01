@@ -1,0 +1,37 @@
+{
+  "resourceType": "Library",
+  "id": "AllergyIntolerance-Sanday",
+  "url": "http://fhir.hl7.nl/zorgviewer/Library/AllergyIntolerance-Sanday",
+  "name": "AllergyIntoleranceSanday",
+  "title": "Data requirements Allergieën en intoleranties (Sanday)",
+  "status": "draft",
+  "description": "Search requests voor Sanday. Alleen medicatie categorie.",
+  "type": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/library-type",
+        "code": "module-definition"
+      }
+    ]
+  },
+  "relatedArtifact": [
+    {
+      "type": "depends-on",
+      "display": "Sanday",
+      "resource": {
+        "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem-Sanday"
+      }
+    }
+  ],
+  "dataRequirement": [
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-fhirQueryPattern",
+          "valueString": "AllergyIntolerance?patient={{context.patientId}}&category=medication"
+        }
+      ],
+      "type": "AllergyIntolerance"
+    }
+  ]
+}

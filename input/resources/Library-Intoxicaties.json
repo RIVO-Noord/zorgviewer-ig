@@ -1,0 +1,55 @@
+{
+  "resourceType": "Library",
+  "id": "Intoxicaties",
+  "url": "http://fhir.hl7.nl/zorgviewer/Library/Intoxicaties",
+  "name": "Intoxicaties",
+  "title": "Data requirements Intoxicaties (BgZ)",
+  "status": "draft",
+  "description": "Search requests. Alcohol-, drugs- en tabakgebruik volgens de BgZ.",
+  "type": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/library-type",
+        "code": "module-definition"
+      }
+    ]
+  },
+  "dataRequirement": [
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-fhirQueryPattern",
+          "valueString": "Observation?patient={{context.patientId}}&category=social-history"
+        }
+      ],
+      "type": "Observation"
+    },
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-fhirQueryPattern",
+          "valueString": "Observation?patient={{context.patientId}}&code=http://snomed.info/sct|228273003"
+        }
+      ],
+      "type": "Observation"
+    },
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-fhirQueryPattern",
+          "valueString": "Observation?patient={{context.patientId}}&code=http://snomed.info/sct|228366006"
+        }
+      ],
+      "type": "Observation"
+    },
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-fhirQueryPattern",
+          "valueString": "Observation?patient={{context.patientId}}&code=http://snomed.info/sct|365980008"
+        }
+      ],
+      "type": "Observation"
+    }
+  ]
+}

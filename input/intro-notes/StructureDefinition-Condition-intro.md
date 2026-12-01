@@ -28,17 +28,15 @@ Als bron voor de must-support flags en de UI guidance is gebruikt: [Fit-gap anal
 
 ### Request
 
-1. Opvragen (search) actieve en gesloten problemen
+{% include ViewDefinition-Condition-request.md %}
 
-    `GET <ontsluiten-bronsysteem-base>/Condition?patient=<fhir_patient_id>[&clinical-status=active,resolved]`
+<blockquote class="stu-note" markdown="1">
+N.B. De clinical-status parameter is niet meer nodig als de Epic Feb '23 is geinstalleerd.
+</blockquote>
 
-    <blockquote class="stu-note" markdown="1">
-    N.B. De clinical-status parameter is niet meer nodig als de Epic Feb '23 is geinstalleerd.
-    </blockquote>
-
-    <blockquote class="stu-note" markdown="1">
-    N.B. De 'or' op het clinical-status filter (clinical-status=active,resolved) wordt niet ondersteund door CGM. Het enkele clinical-status filter (clinical-status=active) werkt wel.
-    </blockquote>
+<blockquote class="stu-note" markdown="1">
+N.B. De 'or' op het clinical-status filter (clinical-status=active,resolved) wordt niet ondersteund door CGM. Het enkele clinical-status filter (clinical-status=active) werkt wel.
+</blockquote>
 
 ### Uitzondering onsetDateTime, onsetPeriod, abatementDateTime en abatementPeriod
 

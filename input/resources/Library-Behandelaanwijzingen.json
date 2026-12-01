@@ -1,0 +1,28 @@
+{
+  "resourceType": "Library",
+  "id": "Behandelaanwijzingen",
+  "url": "http://fhir.hl7.nl/zorgviewer/Library/Behandelaanwijzingen",
+  "name": "Behandelaanwijzingen",
+  "title": "Data requirements Behandelaanwijzingen",
+  "status": "draft",
+  "description": "Search requests.",
+  "type": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/library-type",
+        "code": "module-definition"
+      }
+    ]
+  },
+  "dataRequirement": [
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-fhirQueryPattern",
+          "valueString": "Consent?patient={{context.patientId}}&category=http://snomed.info/sct|11291000146105"
+        }
+      ],
+      "type": "Consent"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "resourceType": "Library",
+  "id": "VitalSign-Zorgplatform",
+  "url": "http://fhir.hl7.nl/zorgviewer/Library/VitalSign-Zorgplatform",
+  "name": "VitalSignZorgplatform",
+  "title": "Data requirements Vitale gegevens (BgZ: bloeddruk, gewicht, lengte) (Zorgplatform)",
+  "status": "draft",
+  "description": "Search requests voor Zorgplatform. Zorgplatform ondersteunt geen search op category; daarom de BgZ requests.",
+  "type": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/library-type",
+        "code": "module-definition"
+      }
+    ]
+  },
+  "relatedArtifact": [
+    {
+      "type": "depends-on",
+      "display": "Zorgplatform",
+      "resource": {
+        "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem-Zorgplatform"
+      }
+    }
+  ],
+  "dataRequirement": [
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-fhirQueryPattern",
+          "valueString": "Observation?patient={{context.patientId}}&code=http://loinc.org|85354-9"
+        }
+      ],
+      "type": "Observation"
+    },
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-fhirQueryPattern",
+          "valueString": "Observation?patient={{context.patientId}}&code=http://loinc.org|29463-7"
+        }
+      ],
+      "type": "Observation"
+    },
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-fhirQueryPattern",
+          "valueString": "Observation?patient={{context.patientId}}&code=http://loinc.org|8302-2,http://loinc.org|8306-3,http://loinc.org|8308-9"
+        }
+      ],
+      "type": "Observation"
+    }
+  ]
+}

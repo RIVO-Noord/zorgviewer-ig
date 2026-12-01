@@ -22,8 +22,6 @@
 
 ### Request
 
-1. Opvragen (search) vaccinaties
-
-    `GET <ontsluiten-bronsysteem-base>/Immunization?patient=<fhir_patient_id>&status=completed`
+{% include ViewDefinition-Immunization-request.md %}
 
 {% include bronsysteem-herkennen.md %}

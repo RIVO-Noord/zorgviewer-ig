@@ -1,0 +1,95 @@
+{
+  "resourceType": "Bundle",
+  "id": "testpatient1",
+  "identifier": { "system": "http://fhir.hl7.nl/zorgviewer/testpatient", "value": "Testpatiënt 1" },
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "tp1-patient",
+        "meta": { "profile": [ "http://fhir.nl/fhir/StructureDefinition/nl-core-patient" ] },
+        "text": { "status": "additional", "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Patiëntgegevens</div>" },
+        "identifier": [ { "system": "http://fhir.nl/fhir/NamingSystem/bsn", "value": "000004881" } ],
+        "name": [ { "text": "T.E.S.T. Zorgviewer", "family": "Zorgviewer", "given": [ "T.E.S.T." ] } ],
+        "birthDate": "1973-02-01"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "tp1-probleem-oedeem",
+        "meta": { "profile": [ "http://nictiz.nl/fhir/StructureDefinition/zib-Problem" ] },
+        "text": { "status": "additional", "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Problemen (incl. diagnoses) - status actief</div>" },
+        "clinicalStatus": "active",
+        "verificationStatus": "confirmed",
+        "code": { "text": "Oedeem" },
+        "subject": { "reference": "Patient/tp1-patient" },
+        "onsetDateTime": "2012-08-10",
+        "note": [ { "text": "Geleidelijk in de loop van dagen erger geworden. Geen roodheid of pijn." } ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "tp1-probleem-kortademigheid",
+        "meta": { "profile": [ "http://nictiz.nl/fhir/StructureDefinition/zib-Problem" ] },
+        "text": { "status": "additional", "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Problemen (incl. diagnoses) - status inactief</div>" },
+        "clinicalStatus": "inactive",
+        "verificationStatus": "confirmed",
+        "code": { "text": "Kortademigheid" },
+        "subject": { "reference": "Patient/tp1-patient" },
+        "onsetDateTime": "2012-11-15"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "tp1-probleem-polsfractuur",
+        "meta": { "profile": [ "http://nictiz.nl/fhir/StructureDefinition/zib-Problem" ] },
+        "text": { "status": "additional", "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Problemen (incl. diagnoses) - status inactief, met einddatum</div>" },
+        "clinicalStatus": "inactive",
+        "verificationStatus": "confirmed",
+        "code": { "text": "Polsfractuur" },
+        "subject": { "reference": "Patient/tp1-patient" },
+        "onsetDateTime": "2011-04-20",
+        "abatementDateTime": "2011-06-07",
+        "note": [ { "text": "Gevallen op kunstijsbaan." } ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "tp1-mobiliteit",
+        "meta": { "profile": [ "http://nictiz.nl/fhir/StructureDefinition/zib-Mobility" ] },
+        "text": { "status": "additional", "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Mobiliteit</div>" },
+        "status": "final",
+        "code": { "coding": [ { "system": "http://snomed.info/sct", "code": "301438001", "display": "Ability to mobilise" } ] },
+        "subject": { "reference": "Patient/tp1-patient" },
+        "comment": "Rollator is eigen bezit.",
+        "component": [
+          {
+            "code": { "coding": [ { "system": "http://snomed.info/sct", "code": "282097004", "display": "Ability to walk" } ] },
+            "valueCodeableConcept": { "coding": [ { "system": "http://snomed.info/sct", "code": "16581000146103", "display": "Needs help with walking" } ], "text": "Hulp nodig" }
+          },
+          {
+            "code": { "coding": [ { "system": "http://snomed.info/sct", "code": "301587001", "display": "Ability to manage stairs" } ] },
+            "valueCodeableConcept": { "coding": [ { "system": "http://snomed.info/sct", "code": "301589003", "display": "Unable to manage stairs" } ], "text": "Volledig afhankelijk" }
+          },
+          {
+            "code": { "coding": [ { "system": "http://snomed.info/sct", "code": "282869009", "display": "Ability to change position" } ] },
+            "valueCodeableConcept": { "coding": [ { "system": "http://snomed.info/sct", "code": "19821000146105", "display": "Independently able to change position" } ], "text": "Onafhankelijk" }
+          },
+          {
+            "code": { "coding": [ { "system": "http://snomed.info/sct", "code": "249868004", "display": "Ability to maintain position" } ] },
+            "valueCodeableConcept": { "coding": [ { "system": "http://snomed.info/sct", "code": "19811000146100", "display": "Independently able to maintain position" } ], "text": "Onafhankelijk" }
+          },
+          {
+            "code": { "coding": [ { "system": "http://snomed.info/sct", "code": "364666007", "display": "Ability to transfer location" } ] },
+            "valueCodeableConcept": { "coding": [ { "system": "http://snomed.info/sct", "code": "714917003", "display": "Ability to transfer location with assistance" } ], "text": "Hulp nodig" }
+          }
+        ]
+      }
+    }
+  ]
+}

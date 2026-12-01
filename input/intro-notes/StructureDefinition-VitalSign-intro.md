@@ -36,25 +36,11 @@ De volgende zibs vallen min of meer onder het thema vitale gegevens.
 
 ### Request
 
-N.B. Eerste request is optimaal en wordt ondersteund door **Epic, Sanday en CGM**. De "officiele" BgZ requests zijn nodig voor uitvragen van **Zorgplatform**.
+N.B. De categorie-request is optimaal en wordt ondersteund door **Epic, Sanday en CGM**. Voor **Zorgplatform** zijn de "officiële" BgZ requests (bloeddruk, gewicht, lengte) nodig.
 
-1. Opvragen (search) vitale gegevens
+{% include ViewDefinition-VitalSign-request.md %}
 
-    `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&category=vital-signs`
-
-1. Opvragen (search) bloeddruk (BgZ)
-
-    `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=http://loinc.org|85354-9`
-
-1. Opvragen (search) gewicht (BgZ)
-
-    `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=http://loinc.org|29463-7`
-
-1. Opvragen (search) lengte (BgZ)
-
-    `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=http://loinc.org|8302-2,http://loinc.org|8306-3,http://loinc.org|8308-9`
-
-1. Opvragen (search) vital signs (NUTS HA-VVT UC1[^1])
+Opvragen (search) vital signs (NUTS HA-VVT UC1[^1])
 
     `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&_profile=http://nictiz.nl/fhir/StructureDefinition/zib-BloodPressure&_sort=-date&_count=5`
 

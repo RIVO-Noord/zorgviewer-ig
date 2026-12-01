@@ -20,6 +20,8 @@ Er is geen request waarmee je beide resources in 1 keer kan opvragen. Je moet hi
 
 1. Zie [MedicationRequest](StructureDefinition-MedicationRequest.html#request) en [MedicationStatement](StructureDefinition-MedicationStatement.html#request)
 
+{% include ViewDefinition-Medicatiegegevens-request.md %}
+
 1. **[LSP](https://aorta-on-fhir.public.vzvz.nl/aorta-on-fhir-specificaties/latest/interfaces-resource-broker-za#id-(v20251218)InterfacesResourceBrokerZA-in-$get-aorta-dataFHIR-operation):** Opvragen (search) medicatiegegevens
 
     `GET <ontsluiten-bronsysteem-base>/$get-aorta-data?context=MEDGEG[&effective-time=ge<12-maanden-geleden>]`

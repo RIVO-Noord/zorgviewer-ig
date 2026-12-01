@@ -1,0 +1,28 @@
+{
+  "resourceType": "Library",
+  "id": "Encounter",
+  "url": "http://fhir.hl7.nl/zorgviewer/Library/Encounter",
+  "name": "Encounter",
+  "title": "Data requirements Contacten inclusief ziekenhuisopnames",
+  "status": "draft",
+  "description": "Search requests.",
+  "type": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/library-type",
+        "code": "module-definition"
+      }
+    ]
+  },
+  "dataRequirement": [
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-fhirQueryPattern",
+          "valueString": "Encounter?patient={{context.patientId}}&class=http://hl7.org/fhir/v3/ActCode|IMP,http://hl7.org/fhir/v3/ActCode|ACUTE,http://hl7.org/fhir/v3/ActCode|NONAC,http://hl7.org/fhir/v3/ActCode|AMB"
+        }
+      ],
+      "type": "Encounter"
+    }
+  ]
+}

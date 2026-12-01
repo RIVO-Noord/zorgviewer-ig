@@ -16,8 +16,8 @@ N.B. SOEPVerslag komt uit de [Huisartsgegevensset](https://informatiestandaarden
 
 ### Request
 
-1. Opvragen (search) SOEP verslagen
+{% include ViewDefinition-EncounterReport-request.md %}
 
-    `GET <ontsluiten-bronsysteem-base>/Composition?patient=<fhir_patient_id>&type=http://loinc.org|67781-5`
+N.B. Dit zijn de SOEP verslagen.
 
 {% include bronsysteem-herkennen.md %}

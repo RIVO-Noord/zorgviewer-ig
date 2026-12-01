@@ -23,10 +23,8 @@
 
 ### Request
 
-1. Opvragen (search) verrichtingen
+{% include ViewDefinition-Procedure-request.md %}
 
-    `GET <ontsluiten-bronsysteem-base>/Procedure?patient=<fhir_patient_id>`
-
-    *N.B. Deze request is breder dan de BgZ request, waar alleen de chirugische verrichtingen worden opgevraagd.*
+*N.B. Deze request is breder dan de BgZ request, waar alleen de chirugische verrichtingen worden opgevraagd.*
 
 {% include bronsysteem-herkennen.md %}

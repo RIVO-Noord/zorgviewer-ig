@@ -42,9 +42,7 @@ Bovenop constraint **zv-pat-1**:
 
 ### Requests
 
-1. Opvragen (search) naar patient op basis van de BSN
-
-    `GET <bronsysteem-ontsluiting-base/Patient?identifier=<BSN>`
+{% include ViewDefinition-Patient-request.md %}
 
 1. Of opvragen (search) middels POST, zie: [FHIR STU3 http search](https://hl7.org/fhir/STU3/http.html#search)
 
@@ -68,10 +66,6 @@ Bovenop constraint **zv-pat-1**:
       } ]
     }
     ```
-
-1. Opvragen (read) patient op basis van de fhir_patient_id
-
-    `GET <ontsluiten-bronsysteem-base>/Patient/<fhir_patient_id>`
 
 ### Response
 

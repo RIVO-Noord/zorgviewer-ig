@@ -20,3 +20,5 @@
 Er is geen request waarmee je beide resources in 1 keer kan opvragen. Je moet hiervoor dus een request doen per resource.
 
 * Zie [Encounter](StructureDefinition-Encounter.html#request) en [Appointment](StructureDefinition-Appointment.html#request)
+
+{% include ViewDefinition-ContactenAfspraken-request.md %}
