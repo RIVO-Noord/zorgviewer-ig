@@ -23,7 +23,7 @@
 <td></td>
 </tr>
 <tr>
-<td>Code</td>
+<td>Test</td>
 <td><samp>code.text</samp></td>
 <td><code>string</code></td>
 <td>nvt</td>
@@ -37,11 +37,11 @@
 <td></td>
 </tr>
 <tr>
-<td>PA nummer</td>
+<td>Nummer</td>
 <td><samp>identifier.where(type.text='Filler Identifier').value</samp></td>
 <td><code>string</code></td>
 <td>nvt</td>
-<td></td>
+<td>Het nummer van de filler identifier, bij pathologie is dit het PA-nummer</td>
 </tr>
 <tr>
 <td>Categorie</td>

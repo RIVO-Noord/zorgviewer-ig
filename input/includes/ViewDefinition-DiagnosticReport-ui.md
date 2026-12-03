@@ -5,9 +5,9 @@
 <tr><th></th>
 <th>Bron</th>
 <th>Datum</th>
-<th>Code</th>
+<th>Test</th>
 <th>Uitvoerder</th>
-<th>PA nummer</th>
+<th>Nummer</th>
 <th>Categorie</th>
 <th>Status</th>
 </tr>
