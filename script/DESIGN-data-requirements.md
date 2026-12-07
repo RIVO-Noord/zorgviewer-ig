@@ -71,7 +71,7 @@ Column paths with custom functions (`lookup`, `translate`, `leeftijd`, `resolve`
 
 ### Build
 
-`build-local.sh` builds the IG in the docker container from a copy without `input/examples/_*`, because the IG Publisher can't exclude files and fails on their duplicate ids.
+The local, non-anonymized originals live in `_local/examples` (gitignored), outside the IG's input folders, because the IG Publisher can't exclude files and fails on their duplicate ids. So a plain IG Publisher run works, locally and in CI. There's no build script in the repo: the IG Publisher refuses scripts in the IG root.
 
 ## Acceptance criteria
 
