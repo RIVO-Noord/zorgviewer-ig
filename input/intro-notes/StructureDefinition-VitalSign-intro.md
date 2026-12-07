@@ -40,7 +40,9 @@ N.B. De categorie-request is optimaal en wordt ondersteund door **Epic, Sanday e
 
 {% include ViewDefinition-VitalSign-request.md %}
 
-Opvragen (search) vital signs (NUTS HA-VVT UC1[^1])
+**NUTS HA-VVT UC1**
+
+1. Opvragen (search) vital signs (NUTS HA-VVT UC1[^1])
 
     `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&_profile=http://nictiz.nl/fhir/StructureDefinition/zib-BloodPressure&_sort=-date&_count=5`
 

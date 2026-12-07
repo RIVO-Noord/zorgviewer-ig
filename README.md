@@ -78,6 +78,8 @@ N.B. Als je Powershell gebruikt let er dan op dat Docker Desktop draait!
 ```
 1. (optioneel) bouw lokaal de IG en check output - zie "To build the IG"
 
+    Of bouw in de docker met `./build-local.sh` (Bash; vereist `apt install rsync` in de container). Dit bouwt vanuit een kopie zonder de lokale `input/examples/_*` bestanden; de IG Publisher kan geen bestanden uitsluiten en stopt op hun dubbele ids.
+
 ### Afhechten van een Release
 
 1. Werk de volgende files bij: 

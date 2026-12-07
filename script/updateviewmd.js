@@ -5,7 +5,7 @@ const fhirpath_stu3_model = require('fhirpath/fhir-context/stu3');
 const { dosageToNLString } = require('./dosage');
 const dosageToString = require('./dosage').dosageToString;
 const dosageToStringGemini = require('./dosage').dosageToStringGemini;
-const { searchesFor, vendorName, fillPlaceholders } = require('./datarequirements');
+const { searchesFor, fillPlaceholders, requestGroups } = require('./datarequirements');
 
 const viewDefPath = "../input/images/";
 const mdPath = "../input/includes/";
@@ -32,7 +32,7 @@ function resolveFn(inputs) {
         // try to find an example with a matching id 
         var resolved;
         fs.readdirSync(examplesPath).forEach(file => {
-            if (!file.endsWith(".json")) return;
+            if (!file.endsWith(".json") || file.startsWith("_")) return; // _ files are local, non-anonymized originals
             const example_filePath = path.join(examplesPath, file);
             const raw_example = JSON.parse(fs.readFileSync(example_filePath, 'utf8'));
 
@@ -184,7 +184,12 @@ fs.readdirSync(viewDefPath).forEach(file => {
                 extractExampleRows(union, allExtractedRows);
             });
         }
-        doExampleRows(allExtractedRows, md_ui);
+        if (allExtractedRows.length) {
+            doExampleRows(allExtractedRows, md_ui);
+        } else {
+            console.warn(`[WARN] ${file}: geen examples gevonden voor de UI wireframe`);
+            md_ui.push("<tr><td><i>Geen voorbeelden beschikbaar</i></td></tr>");
+        }
         md_def.push("</tbody>",
             "</table>");
 
@@ -202,11 +207,14 @@ fs.readdirSync(viewDefPath).forEach(file => {
         // Request section from the Library data requirements; same source as the TestScripts
         const toGet = s => `\`GET <ontsluiten-bronsysteem-base>/${fillPlaceholders(s, n => ({ patientId: '<fhir_patient_id>', bsn: '<BSN>' })[n] || `<${n}>`)}\``;
         const searches = searchesFor(viewDef);
-        const md_req = searches.generic.map((g, i) => [
-            `${i + 1}. Opvragen (${/^\w+\/[^$?]/.test(g.query) ? 'read' : 'search'}) ${g.type}`, '', `    ${toGet(g.query)}`
-        ].join('\n'));
-        Object.entries(searches.vendors).forEach(([capUrl, reqs]) => md_req.push(
-            `**${vendorName(capUrl)}** (in plaats van de ${[...new Set(reqs.map(r => r.type))].join('/')} requests hierboven):\n\n${reqs.map(r => `* ${toGet(r.query)}`).join('\n')}`));
+        const toItems = reqs => reqs.map((r, i) =>
+            `${i + 1}. Opvragen (${/^\w+\/[^$?]/.test(r.query) ? 'read' : 'search'}) ${r.label}\n\n    ${toGet(r.query)}`);
+        const groups = requestGroups(searches);
+        // Without vendor exceptions just the list; otherwise a 'Standaard' group and a group per (set of) vendor(s)
+        const md_req = groups.length === 1 ? toItems(groups[0].requests) : groups.flatMap(g => [
+            g.vendors.length ? `**${g.vendors.join(' / ')}**` : '**Standaard**',
+            ...toItems(g.requests)
+        ]);
         if (md_req.length) {
             fs.writeFileSync(path.join(mdPath, `${viewDef.id}-request.md`), md_req.join('\n\n') + '\n');
         }
@@ -279,7 +287,7 @@ function getFixtures() {
 function getExamples() {
     if (examplesCache.length == 0) {
         fs.readdirSync(examplesPath).forEach(exampleFileName => {
-            if (!exampleFileName.endsWith(".json")) return;
+            if (!exampleFileName.endsWith(".json") || exampleFileName.startsWith("_")) return; // _ files are local, non-anonymized originals
             const example_filePath = path.join(examplesPath, exampleFileName);
             const example = JSON.parse(fs.readFileSync(example_filePath, 'utf8'));
 

@@ -30,8 +30,4 @@ N.B. BgZ gebruikt de categorie 'social-history' en HIS'en gebruiken 'vital-signs
 
 {% include ViewDefinition-Intoxicaties-request.md %}
 
-N.B. HIS'en includeren bij alcoholgebruik ook de FiveShot vragenlijst antwoorden (NHG Tabel 45 codes 2418-2422). Let op dat de komma-notatie van codes niet altijd wordt ondersteund.
-
-N.B. CGM slaat alcoholgebruik op zonder SNOMED-CT code; gebruik NHG Tabel 45 code 1591.
-
 {% include bronsysteem-herkennen.md %}

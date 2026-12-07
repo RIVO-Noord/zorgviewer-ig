@@ -18,6 +18,10 @@
     {
       "extension": [
         {
+          "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/request-label",
+          "valueString": "naar patient op basis van de BSN"
+        },
+        {
           "url": "http://hl7.org/fhir/StructureDefinition/cqf-fhirQueryPattern",
           "valueString": "Patient?identifier={{context.bsn}}"
         }
@@ -26,6 +30,10 @@
     },
     {
       "extension": [
+        {
+          "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/request-label",
+          "valueString": "patient op basis van de fhir_patient_id"
+        },
         {
           "url": "http://hl7.org/fhir/StructureDefinition/cqf-fhirQueryPattern",
           "valueString": "Patient/{{context.patientId}}"
