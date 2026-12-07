@@ -1,0 +1,150 @@
+{
+    "resourceType": "CapabilityStatement",
+    "url": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/ZorgviewerHost-Chipsoft",
+    "name": "ZorgviewerHostChipsoft",
+    "title": "Zorgviewer Host Chipsoft",
+    "status": "active",
+    "date": "2023-09-04",
+    "description": "Deze CapabilityStatement beschrijft de minimale requirements voor het Zorgviewer Host Bouwblok.",
+    "copyright": "CC0",
+    "kind": "requirements",
+    "instantiates": [
+        "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/ZorgviewerHost"
+    ],
+    "software": {
+        "name": "Chipsoft HiX"
+    },
+    "fhirVersion": "3.0.2",
+    "acceptUnknown": "both",
+    "format": [
+        "xml",
+        "json"
+    ],
+    "profile": [
+        {
+            "reference": "http://fhir.nl/fhir/StructureDefinition/nl-core-patient",
+            "display": "nl-core-patient"
+        },
+        {
+            "reference": "http://fhir.nl/fhir/StructureDefinition/nl-core-practitioner",
+            "display": "nl-core-practitioner"
+        },
+        {
+            "reference": "http://fhir.nl/fhir/StructureDefinition/nl-core-practitionerrole",
+            "display": "nl-core-practitionerrole"
+        },
+        {
+            "reference": "http://fhir.nl/fhir/StructureDefinition/nl-core-organization",
+            "display": "nl-core-organization"
+        }
+    ],
+    "rest": [
+        {
+            "mode": "server",
+            "security": {
+                "service": [
+                    {
+                        "coding": [
+                            {
+                                "system": "http://hl7.org/fhir/restful-security-service",
+                                "code": "SMART-on-FHIR",
+                                "display": "SMART-on-FHIR"
+                            }
+                        ],
+                        "text": "OAuth2 using SMART-on-FHIR profile (see http://hl7.org/fhir/smart-app-launch/1.0.0/)"
+                    }
+                ]
+            },
+            "resource": [
+                {
+                    "extension": [
+                        {
+                            "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                            "valueCode": "SHALL"
+                        }
+                    ],
+                    "type": "Patient",
+                    "profile": {
+                        "reference": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/Patient"
+                    },
+                    "interaction": [
+                        {
+                            "extension": [
+                                {
+                                    "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                    "valueCode": "SHALL"
+                                }
+                            ],
+                            "code": "read"
+                        }
+                    ]
+                },
+                {
+                    "type": "Practitioner",
+                    "profile": {
+                        "reference": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/Practitioner"
+                    },
+                    "interaction": [
+                        {
+                            "extension": [
+                                {
+                                    "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                    "valueCode": "SHALL"
+                                }
+                            ],
+                            "code": "read"
+                        }
+                    ]
+                },
+                {
+                    "type": "PractitionerRole",
+                    "profile": {
+                        "reference": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/PractitionerRole"
+                    },
+                    "interaction": [
+                        {
+                            "extension": [
+                                {
+                                    "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                    "valueCode": "SHALL"
+                                }
+                            ],
+                            "code": "search-type"
+                        }
+                    ],
+                    "searchParam": [
+                        {
+                            "extension": [
+                                {
+                                    "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                    "valueCode": "SHALL"
+                                }
+                            ],
+                            "name": "practitioner",
+                            "definition": "http://hl7.org/fhir/SearchParameter/PractitionerRole-practitioner",
+                            "type": "reference",
+                            "documentation": "For getting the AGB roles/specialty (urn:oid:2.16.840.1.113883.2.4.6.7) for a Practitioner, e.g. 0305 Medisch specialisten, orthopedie."
+                        }
+                    ]
+                },
+                {
+                    "type": "Organization",
+                    "profile": {
+                        "reference": "http://fhir.nl/fhir/StructureDefinition/nl-core-organization"
+                    },
+                    "interaction": [
+                        {
+                            "extension": [
+                                {
+                                    "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                                    "valueCode": "SHALL"
+                                }
+                            ],
+                            "code": "read"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -60,9 +60,9 @@ Daarnaast ivm NEN 7513 logging requirement moet het bronsysteem de vragende orga
 In onderstaande tabel hebben we voor alle methoden de verschillende definities van attributen naast elkaar gezet en waar ze te vinden zijn in de verschillende standaarden (OAuth, SMART-on-FHIR, TA Notified Pull).
 
 * [ideaal systeem](CapabilityStatement-OntsluitenBronsysteem.html)
-* [CGM](CapabilityStatement-OntsluitenBronsysteem-CGM.html)
-* [NedapONS](CapabilityStatement-OntsluitenBronsysteem-NedapONS.html)
-* [Sanday](CapabilityStatement-OntsluitenBronsysteem-Sanday.html)
+* [CGM](CapabilityStatement-Bronsysteem-CGM.html)
+* [NedapONS](CapabilityStatement-Bronsysteem-NedapONS.html)
+* [Sanday](CapabilityStatement-Bronsysteem-Sanday.html)
 
 | Item | Generiek (HTTP-Header) | TA Notified Pull _(ter referentie)_ | Sanday (OAuth) | CGM (OAuth) | Nexus (OAuth) | Chipsoft Zorgplaform (OAuth) | VIPLive (OAuth) | Epic (SMART-on-FHIR) | Example | FHIR Path |
 |--|--|--|--|--|--|--|--|--|--|--|

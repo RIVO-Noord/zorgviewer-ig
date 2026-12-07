@@ -45,75 +45,12 @@ Note: Relatie tussen bouwblokken en definities uit [IHE System Actors](https://g
 * Clinical Data Consumer "Raadpleger" - Zorgviewer bouwblok
 * Clinical Data Source "Beschikbaar steller" - Ontsluiten Bronsysteem bouwblok
 
-### Sequence Diagrams
+### Opstarten zorgviewer
 
-### Opstarten zorgviewer: Epic
-
-Eerst opstarten Zorgviewer Host, inloggen en patiënt selectie en vervolgens opstarten van de Zorgviewer.
-
-**Van toepassing zijnde standaarden en documentatie**:
-* [SMART-on-FHIR 1.0.0](http://hl7.org/fhir/smart-app-launch/1.0.0/)
-* [EHR Launch](http://hl7.org/fhir/smart-app-launch/1.0.0/#ehr-launch-sequence)
-* [Epic SSO Launching](https://appmarket.epic.com/Article/Index?docid=launching)
-
-<div>
-{% include Zorgviewer-seq-1-fhir.svg %}
-</div>
-
-**Token Attributes mapping op FHIR tabel**:
-
-| Scope | Name/Path | Value | FHIR Path |
-|--|--|--|--|
-| Practitioner FHIR ID | practitioner | ``ABCD..`` | Practitioner.id |
-| Patient FHIR ID | patient | ``WXYZ..`` | Patient.id |
-{: .grid .table-striped}
-
-### Opstarten zorgviewer: Chipsoft HiX/Zorgplatform
-
-Eerst opstarten Zorgviewer Host, inloggen en patiënt selectie en vervolgens opstarten van de Zorgviewer.
-
-**Van toepassing zijnde standaarden en documentatie**:
-* [XACML SAML Profile Version 2.0](https://docs.oasis-open.org/xacml/xacml-saml-profile/v2.0/xacml-saml-profile-v2.0.html)
-* [Chipsoft Web Browser Single-Sign-On](https://developer.zorgplatform.online/digital-care/authenticatie)
-
-<div>
-{% include Zorgviewer-seq-1-zp.svg %}
-</div>
-
-**SAML Attributes Assertions mapping op FHIR tabel**:
-
-| Item | Attribute Name/Path | Value | FHIR Path |
-|--|--|--|--|
-| Workflow ID | http://sts.zorgplatform.online/ws/claims/2017/07/workflow/workflow-id | `a84f5229-c804-4627-8b80-489ae3ed6a51` | nvt |
-| Practitioner ID | Subject/NameID | ``larts@2.16.528.1.1007.3.3.15123`` | Practitioner.identifier |
-| Practitioner Role | urn:oasis:names:tc:xacml:2.0:subject:role | ``SNOMED CT 62247001 huisarts`` | PractitionerRole.code[system=sct] |
-| Patient BSN | urn:oasis:names:tc:xacml:1.0:resource:resource-id | ``999911120`` | Patient.identifier[system=bsn] |
-{: .grid .table-striped}
-
-### Opstarten zorgviewer: VIPlive
-
-**Van toepassing zijnde standaarden en documentatie**:
-* [XACML SAML Profile Version 2.0](https://docs.oasis-open.org/xacml/xacml-saml-profile/v2.0/xacml-saml-profile-v2.0.html)
-* VIPLive Interconnect - IdP initiated SAML 2023-11-09 17:01:43 Versie 1.1
-
-<div>
-{% include Zorgviewer-seq-1-viplive.svg %}
-</div>
-
-**SAML Attributes Assertions op FHIR mapping tabel**:
-
-| Item | Attribute Name/Path | Value | FHIR Path |
-|--|--|--|--|
-| Organization OID | urn:oasis:names:tc:xspa:1.0:subject:organization-id | ``2.16.840.1.113883.2.4.3.164.2.1.2`` | Organization.identifier |
-| Practitioner ID | Subject/NameID | `177578` | Practitioner.identifier |
-| Practitioner Role | urn:oasis:names:tc:xacml:2.0:subject:role | `<Role code="62247001" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED_CT" displayName="huisarts" xmlns="urn:hl7-org:v3"/>` | PractitionerRole.code[system=sct] |
-| Practitioner Name | professional.initials | `L.` | Practitioner.name.given[extension=IN] |
-| Practitioner Name | professional.family_name | `Arts` | Practitioner.name.family |
-| Patient Name | client.initials | `J.` | Patient.name.given[extension=IN] |
-| Patient Name | client.family_name | `Fictief` | Patient.name.family |
-| Patient Birthdate | client.birthdate | `19700101` | Patient.birthDate |
-| Patient BSN | client.bsn | `999911120` | Patient.identifier[system=bsn] |
-{: .grid .table-striped}
+* [Zorgiewer Host]()
+* [Zorgiewer Host Epic](CapabilityStatement-ZorgviewerHost-Epic.html)
+* [Zorgiewer Host Chipsoft](CapabilityStatement-ZorgviewerHost-Chipsoft.html)
+* [Zorgiewer Host VIPlive](CapabilityStatement-ZorgviewerHost-VIPlive.html)
 
 ### Bepalen zorgaanbieders (Localisatie)
 

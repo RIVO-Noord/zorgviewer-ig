@@ -6,22 +6,13 @@ Deze pagina beschrijft, voor Nexus en Nedap ONS, de interacties tussen de bouwbl
 
 ### Sequence Diagrams
 
-### Opstarten zorgviewer: Nexus
-
-**Van toepassing zijnde standaarden en documentatie**:
-* SAML
-* *toekomst* SMART-on-FHIR en/of FHIRcast
-
 ### Bevragen bronsysteem: Nexus
 
 **Van toepassing zijnde standaarden en documentatie**:
 * Nexus Cloud-connect
 * *binnenkort* [TA Notified Pull]( https://twiin-afsprakenstelsel.scrollhelp.site/ta12/10-2-5-tta-fhir-authentication-authorization)
 
-### Opstarten zorgviewer: Nedap
-
-
-### Bevragen bronsysteem: Nedap
+### Bevragen bronsysteem: Nedap ONS
 
 **Van toepassing zijnde standaarden en documentatie**:
 * [Ons-API zibs & FHIR](https://ons-api.nl/techniek/FHIR-ZIBS/FHIR-ZIBS-GettingStartedWithFhir.html)
