@@ -31,13 +31,6 @@
 </td></tr>
 <tr><td>&#9660;</td>
 <td>Chipsoft</td>
-<td>28-6-2019</td>
-<td>Patiëntinformatie - Wilsbeschikkingen</td>
-<td></td>
-</tr><tr><td></td><td colspan=4>
-</td></tr>
-<tr><td>&#9660;</td>
-<td>Chipsoft</td>
 <td>9-4-2018</td>
 <td>Patiëntinformatie - Wilsbeschikkingen</td>
 <td>Niet-reanimerenpenning</td>

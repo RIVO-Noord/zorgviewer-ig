@@ -12,18 +12,6 @@
 <th>Stop type</th>
 </tr>
 <tr><td>&#9660;</td>
-<td>CGM</td>
-<td>4-3-2026</td>
-<td>14-3-2026</td>
-<td>LISINOPRIL TABLET 10MG</td>
-<td>1 x PER DAG 1 TABLET<br/>van 4-3-2026 tot 14-3-2026</td>
-<td>ORAAL</td>
-<td></td>
-</tr><tr><td></td><td colspan=7>
-<b>Afspraakdatum</b><br/>4-3-2026<br/>
-<b>Voorschrijver</b><br/>Pharmeon acceptatie zorgverlener<br/>
-</td></tr>
-<tr><td>&#9660;</td>
 <td>Sanday</td>
 <td>7-8-2025</td>
 <td>20-9-2025</td>
@@ -58,18 +46,6 @@
 </tr><tr><td></td><td colspan=7>
 <b>Afspraakdatum</b><br/>3-6-2023<br/>
 <b>Voorschrijver</b><br/>Lisette Testartsma<br/>
-</td></tr>
-<tr><td>&#9660;</td>
-<td>CGM</td>
-<td>3-6-2023</td>
-<td>1-9-2023</td>
-<td>HEPATITIS-A-VACCIN VAQTA JR WWSP 0,5ML (50E/ML)</td>
-<td>gebruik bekend<br/>Omschudden vlak voor gebruik<br/>In koelkast bewaren (niet in vries...</td>
-<td></td>
-<td></td>
-</tr><tr><td></td><td colspan=7>
-<b>Afspraakdatum</b><br/>3-6-2023<br/>
-<b>Voorschrijver</b><br/>Pharmeon acceptatie zorgverlener<br/>
 </td></tr>
 <tr><td>&#9660;</td>
 <td>MP9</td>
@@ -107,39 +83,6 @@
 </tr><tr><td></td><td colspan=7>
 <b>Afspraakdatum</b><br/>30-9-2022<br/>
 <b>Voorschrijver</b><br/>Lisette Testartsma<br/>
-</td></tr>
-<tr><td>&#9660;</td>
-<td>AORTA</td>
-<td></td>
-<td></td>
-<td>IBUPROFEN TABLET 600MG</td>
-<td></td>
-<td></td>
-<td></td>
-</tr><tr><td></td><td colspan=7>
-</td></tr>
-<tr><td>&#9660;</td>
-<td>AORTA</td>
-<td></td>
-<td></td>
-<td>IBUPROFEN TABLET 600MG</td>
-<td></td>
-<td></td>
-<td></td>
-</tr><tr><td></td><td colspan=7>
-</td></tr>
-<tr><td>&#9660;</td>
-<td>IPS-Epic</td>
-<td></td>
-<td></td>
-<td>aspirin-acetaminophen-caffeine (EXCEDRIN MIGRAINE) 250-250-65 MG per tablet</td>
-<td>1 tablet, Oral, EVERY 6 HOURS PRN Starting Tue 9/17/2024, Disp-30 tablet, R-0, N...</td>
-<td>Oral</td>
-<td></td>
-</tr><tr><td></td><td colspan=7>
-<b>Medicatie vorm</b><br/>Tablet<br/>
-<b>Afspraakdatum</b><br/>17-9-2024<br/>
-<b>Voorschrijver</b><br/>Emile Underwood, MD<br/>
 </td></tr>
 </tbody>
 </table>

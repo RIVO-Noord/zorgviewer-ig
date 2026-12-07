@@ -51,30 +51,5 @@
 <td></td>
 </tr><tr><td></td><td colspan=2>
 </td></tr>
-<tr><td></td>
-<td>AORTA</td>
-<td></td>
-</tr><tr><td></td><td colspan=2>
-</td></tr>
-<tr><td></td>
-<td>AORTA</td>
-<td></td>
-</tr><tr><td></td><td colspan=2>
-</td></tr>
-<tr><td></td>
-<td>CGM</td>
-<td></td>
-</tr><tr><td></td><td colspan=2>
-</td></tr>
-<tr><td></td>
-<td>IPS-Epic</td>
-<td>Married</td>
-</tr><tr><td></td><td colspan=2>
-</td></tr>
-<tr><td></td>
-<td>Chipsoft</td>
-<td>Gehuwd</td>
-</tr><tr><td></td><td colspan=2>
-</td></tr>
 </tbody>
 </table>

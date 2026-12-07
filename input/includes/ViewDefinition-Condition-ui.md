@@ -10,14 +10,6 @@
 <th>(regelkleur)</th>
 </tr>
 <tr><td>&#9660;</td>
-<td>IPS-Epic</td>
-<td>17-2-2025</td>
-<td>Moderate persistent asthma (HHS/HCC) (HHS)</td>
-<td>Niet actueel</td>
-<td>resolved</td>
-</tr><tr><td></td><td colspan=5>
-</td></tr>
-<tr><td>&#9660;</td>
 <td>Epic-note</td>
 <td>23-2-2023</td>
 <td>posttraumatische stressstoornis (incl. de posttraumatische-stressstoornis bij ki...</td>
@@ -73,15 +65,6 @@
 <b>Diagnose</b><br/>(SNOMED CT) 156073000 Complete miscarriage (disorder)<br/>
 </td></tr>
 <tr><td>&#9660;</td>
-<td>IPS-Epic</td>
-<td>18-2-2018</td>
-<td>Struck by alligator</td>
-<td>Niet actueel</td>
-<td>resolved</td>
-</tr><tr><td></td><td colspan=5>
-<b>Toelichting</b><br/>It was a real big gator.<br/><br/>
-</td></tr>
-<tr><td>&#9660;</td>
 <td>EPS</td>
 <td>4-2-2014</td>
 <td>Fibromyalgia</td>
@@ -100,15 +83,6 @@
 <b>Diagnose</b><br/>(ICPC) R02 Dyspnoe/benauwdheid toegeschreven aan luchtwegen [ex. K02]<br/>
 </td></tr>
 <tr><td>&#9660;</td>
-<td>CGM</td>
-<td>15-11-2012</td>
-<td></td>
-<td>Actueel</td>
-<td>active</td>
-</tr><tr><td></td><td colspan=5>
-<b>Diagnose</b><br/>(ICPC) R02 <br/>
-</td></tr>
-<tr><td>&#9660;</td>
 <td>Epic</td>
 <td>16-8-2012</td>
 <td>fractuur van onderste extremiteit</td>
@@ -116,24 +90,6 @@
 <td>active</td>
 </tr><tr><td></td><td colspan=5>
 <b>Diagnose</b><br/>(ICD-10) T12.0 <br/>
-</td></tr>
-<tr><td>&#9660;</td>
-<td>CGM</td>
-<td>10-8-2012</td>
-<td></td>
-<td>Actueel</td>
-<td>active</td>
-</tr><tr><td></td><td colspan=5>
-<b>Diagnose</b><br/>(ICPC) K07 <br/>
-</td></tr>
-<tr><td>&#9660;</td>
-<td>CGM</td>
-<td>20-4-2011</td>
-<td></td>
-<td>Niet actueel</td>
-<td>inactive</td>
-</tr><tr><td></td><td colspan=5>
-<b>Diagnose</b><br/>(ICPC) L72 <br/>
 </td></tr>
 <tr><td>&#9660;</td>
 <td>EPS</td>
@@ -163,15 +119,6 @@
 </tr><tr><td></td><td colspan=5>
 <b>Diagnose</b><br/>(SNOMED CT) 31641000146105 fractuur van pols<br/>
 <b>Toelichting</b><br/>Gevallen op kunstijsbaan<br/>
-</td></tr>
-<tr><td>&#9660;</td>
-<td>CGM</td>
-<td></td>
-<td></td>
-<td>Actueel</td>
-<td>active</td>
-</tr><tr><td></td><td colspan=5>
-<b>Diagnose</b><br/>(ICPC) A20 <br/>
 </td></tr>
 </tbody>
 </table>

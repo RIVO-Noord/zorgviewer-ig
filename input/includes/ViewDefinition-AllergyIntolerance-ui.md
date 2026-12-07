@@ -44,34 +44,6 @@
 </tr><tr><td></td><td colspan=11>
 </td></tr>
 <tr><td></td>
-<td>IPS-Epic</td>
-<td>24-1-2025</td>
-<td>LACTOSE</td>
-<td></td>
-<td>medication</td>
-<td>low</td>
-<td></td>
-<td>Nausea</td>
-<td>active</td>
-<td></td>
-<td>confirmed</td>
-</tr><tr><td></td><td colspan=11>
-</td></tr>
-<tr><td></td>
-<td>IPS-Epic</td>
-<td>13-9-2024</td>
-<td>NICKEL</td>
-<td></td>
-<td>medication</td>
-<td>high</td>
-<td></td>
-<td>Hives</td>
-<td>active</td>
-<td></td>
-<td>confirmed</td>
-</tr><tr><td></td><td colspan=11>
-</td></tr>
-<tr><td></td>
 <td>Chipsoft</td>
 <td>12-11-2019</td>
 <td>ALLE NSAID'S (INCL. SALICYLATEN)</td>
@@ -152,34 +124,6 @@
 <td>Misselijk en braken</td>
 <td>active</td>
 <td>Actief</td>
-<td>confirmed</td>
-</tr><tr><td></td><td colspan=11>
-</td></tr>
-<tr><td></td>
-<td>CGM</td>
-<td>8-11-2008</td>
-<td>INSECTENALLERGEEN</td>
-<td>misselijk en braken</td>
-<td>medication</td>
-<td></td>
-<td>severe</td>
-<td>Overig</td>
-<td>active</td>
-<td>Actief</td>
-<td>confirmed</td>
-</tr><tr><td></td><td colspan=11>
-</td></tr>
-<tr><td></td>
-<td>CGM</td>
-<td>2-6-1998</td>
-<td>PENICILLINES</td>
-<td>Exantheem</td>
-<td>medication</td>
-<td></td>
-<td>mild</td>
-<td>Overig</td>
-<td>inactive</td>
-<td>Niet meer aanwezig</td>
 <td>confirmed</td>
 </tr><tr><td></td><td colspan=11>
 </td></tr>
