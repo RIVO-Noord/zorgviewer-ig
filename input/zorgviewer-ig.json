@@ -3,7 +3,7 @@
   "id": "hl7.fhir.nl.zorgviewer",
   "language": "en-US",
   "url": "http://fhir.hl7.nl/zorgviewer/ImplementationGuide/hl7.fhir.nl.zorgviewer",
-  "version": "1.27.0",
+  "version": "1.28.0",
   "name": "ZorgviewerIG",
   "title": "RIVO-Noord Zorgviewer Implementation Guide",
   "status": "active",
@@ -67,17 +67,64 @@
   "definition": {
     "grouping": [
       {
+        "id": "group-sam",
+        "name": "Samenstellingen",
+        "description": "Samenstelingen van profielen/zibs."
+      },
+      {
         "id": "group-zs",
         "name": "Zorgviewer Services Content",
         "description": "Zie [Zorgviewer Services pagina](zorgviewer-services.html) voor details."
       },
       {
-        "id": "group-sam",
-        "name": "Samenstellingen",
-        "description": "Samenstelingen van zibs."
+        "id": "group-misc",
+        "name": "Miscellaneous",
+        "description": "Bevat allemaal half producten artifacten."
       }
     ],
     "resource": [
+      {
+        "reference": {
+          "reference": "CapabilityStatement/Adressering"
+        },
+        "groupingId": "group-misc"
+      },
+      {
+        "reference": {
+          "reference": "CapabilityStatement/Behandelplan"
+        },
+        "groupingId": "group-misc"
+      },
+      {
+        "reference": {
+          "reference": "CapabilityStatement/Logging"
+        },
+        "groupingId": "group-misc"
+      },
+      {
+        "reference": {
+          "reference": "CapabilityStatement/Terminologie"
+        },
+        "groupingId": "group-misc"
+      },
+      {
+        "reference": {
+          "reference": "CapabilityStatement/ZorgverlenerDirectory"
+        },
+        "groupingId": "group-misc"
+      },
+      {
+        "reference": {
+          "reference": "CapabilityStatement/Toestemming"
+        },
+        "groupingId": "group-misc"
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/AuditEvent"
+        },
+        "groupingId": "group-misc"
+      },
       {
         "reference": {
           "reference": "StructureDefinition/Correspondentie"
@@ -1022,11 +1069,6 @@
           "generation": "markdown"
         },
         {
-          "nameUrl": "searchform.html",
-          "title": "Search Form",
-          "generation": "markdown"
-        },
-        {
           "nameUrl": "eviews.html",
           "title": "EViews (experimental)",
           "generation": "markdown"
@@ -1081,6 +1123,10 @@
       {
         "code": "version-comparison",
         "value": "n/a"
+      },
+      {
+        "code": "i18n-default-lang",
+        "value": "en"
       }
     ]
   }

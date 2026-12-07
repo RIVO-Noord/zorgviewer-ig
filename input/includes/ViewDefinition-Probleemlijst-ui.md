@@ -1,5 +1,5 @@
 ### UI Wireframe
-<b>Problemen (incl. diagnosen)</b>
+<b>Problemen (incl. diagnoses)</b>
 <table class="grid">
 <tbody>
 <tr><th></th>
@@ -20,12 +20,12 @@
 <tr><td>&#9660;</td>
 <td>Epic-note</td>
 <td>23-2-2023</td>
-<td>posttraumatische stressstoornis (incl. de posttraumatische-stressstoornis bij ki...</td>
+<td>posttraumatische stressstoornis (incl. de posttraumatische-stressstoornis bij kinderen van 6 jaar en jonger)</td>
 <td>Actueel</td>
 <td>active</td>
 </tr><tr><td></td><td colspan=5>
 <b>Diagnose</b><br/>(ICD-10) F43.1 <br/>
-<b>Toelichting</b><br/>2022-02: ziekte van Crohn<br/>2021-07: Complicatie ANPY infectie lokaal<br/>2021-03: z...<br/>
+<b>Toelichting</b><br/>2022-02: ziekte van Crohn<br/>2021-07: Complicatie ANPY infectie lokaal<br/>2021-03: zwanger<br/>  Bezoekinformatie is niet beschikbaar. <br/>  <br/>  Beleid <br/>  <br/>  test test test refreshable<br/>2021-01: relatieprobl...<br/>
 </td></tr>
 <tr><td>&#9660;</td>
 <td>EPS</td>
@@ -160,6 +160,18 @@
 <b>Diagnose</b><br/>(ICPC) L72 <br/>
 </td></tr>
 <tr><td>&#9660;</td>
+<td>CGM</td>
+<td>20-4-2011</td>
+<td>Polsfractuur</td>
+<td>Niet actueel</td>
+<td>inactive</td>
+</tr><tr><td></td><td colspan=5>
+<b>Diagnose</b><br/>(ICPC) L72 <br/>
+<b>Episode-datum</b><br/>20-4-2011 - 7-6-2011<br/>
+<b>Episode-naam</b><br/>Polsfractuur<br/>
+<b>Episode-status</b><br/>Afgesloten<br/>
+</td></tr>
+<tr><td>&#9660;</td>
 <td>EPS</td>
 <td>29-1-2002</td>
 <td>Chronic sinusitis</td>
@@ -284,18 +296,6 @@
 <b>Episode-datum</b><br/>16-4-2026<br/>
 <b>Episode-naam</b><br/>Episode met twee contacten <br/>
 <b>Episode-status</b><br/>Actueel<br/>
-</td></tr>
-<tr><td>&#9660;</td>
-<td>CGM</td>
-<td>20-4-2011</td>
-<td>Polsfractuur</td>
-<td>Niet actueel</td>
-<td>inactive</td>
-</tr><tr><td></td><td colspan=5>
-<b>Diagnose</b><br/>(ICPC) L72 <br/>
-<b>Episode-datum</b><br/>20-4-2011 - 7-6-2011<br/>
-<b>Episode-naam</b><br/>Polsfractuur<br/>
-<b>Episode-status</b><br/>Afgesloten<br/>
 </td></tr>
 <tr><td>&#9660;</td>
 <td>CGM</td>

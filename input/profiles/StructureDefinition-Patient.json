@@ -4,7 +4,7 @@
     "name": "Patient",
     "title": "Patient",
     "status": "active",
-    "description": "Patient en Contactgegevens",
+    "description": "Patient, Burgelijke Staat en Contactgegevens",
     "kind": "resource",
     "abstract": false,
     "type": "Patient",
@@ -60,6 +60,11 @@
             {
                 "id": "Patient.deceased",
                 "path": "Patient.deceased[x]",
+                "mustSupport": true
+            },
+            {
+                "id": "Patient.maritalStatus",
+                "path": "Patient.maritalStatus",
                 "mustSupport": true
             },
             {

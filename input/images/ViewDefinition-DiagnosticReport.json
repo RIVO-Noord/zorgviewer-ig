@@ -1,0 +1,64 @@
+{
+  "resourceType": "http://hl7.org/fhir/uv/sql-on-fhir/StructureDefinition/ViewDefinition",
+  "resource": "Bundle",
+  "id": "ViewDefinition-DiagnosticReport",
+  "title": "Pathologie en cytologie, Lab en Microbiologie verslagen",
+  "select": [
+    {
+      "column": [
+        {
+          "path": "meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri",
+          "name": "Bron",
+          "description": "Lookup adhv uri (AGB-Z of OID) <code>&lt;adressering-base&gt;/Organization?identifier=&lt;.meta.tag.code&gt;</code> en gebruik dan <code>Organization.name</code>",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "nvt" } ]
+        },
+        {
+          "path": "effectiveDateTime",
+          "name": "Datum",
+          "type": "dateTime",
+          "tag": [ { "name": "Zib element", "value": "nvt" } ]
+        },
+        {
+          "path": "code.text",
+          "name": "Test",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "nvt" } ]
+        },
+        {
+          "path": "performer.actor.display",
+          "name": "Uitvoerder",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "nvt" } ]
+        },
+        {
+          "path": "identifier.where(type.text='Filler Identifier').value",
+          "name": "Nummer",
+          "description": "Het nummer van de filler identifier, bij pathologie is dit het PA-nummer",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "nvt" } ]
+        },
+        {
+          "path": "category.text",
+          "name": "Categorie",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "nvt" } ]
+        },
+        {
+          "path": "status",
+          "name": "Status",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "nvt" } ]
+        },
+        {
+          "path": "'<table>' + result.select('<tr valign=\"top\"><td style=\"white-space: nowrap\">' + display.substring(15) + '</td><td>' + resolve().valueString.replace('\n','<br>') + '</td></tr>').join('\n') + '</table>'",
+          "name": "+Componenten",
+          "description": "",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "nvt" } ]
+        }
+      ],
+      "forEach": "entry.resource.where(resourceType='DiagnosticReport')"
+    }
+  ]
+}

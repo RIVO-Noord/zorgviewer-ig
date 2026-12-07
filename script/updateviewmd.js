@@ -105,10 +105,39 @@ function lookupFn(inputs, valueSetId) {
     console.log(`Lookup concept ${code} using ValueSet ${valueSetId} to ${result.length} concepts`);
     return result; // array of ConceptMap.group.element
 }
+function leeftijdFn(inputs) {
+    if (!inputs || inputs.length === 0) {
+        return null;
+    }
+    const date = new Date(inputs[0].asStr);
+    const today = new Date();
+    const elapsedMonths = (today.getUTCFullYear() - date.getUTCFullYear()) * 12
+        + today.getUTCMonth() - date.getUTCMonth();
+    const monthEndDay = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() + 1, 0)).getUTCDate();
+    const months = elapsedMonths - (today.getUTCDate() < Math.min(date.getUTCDate(), monthEndDay) ? 1 : 0);
+
+    if (months < 1) {
+        const todayUtc = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+        const dateUtc = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+        const days = Math.floor((todayUtc - dateUtc) / 86400000);
+        return `${days} ${days === 1 ? "dag" : "dagen"}`;
+    }
+    if (months < 12) {
+        return `${months} ${months === 1 ? "maand" : "maanden"}`;
+    }
+
+    const years = Math.floor(months / 12);
+    const remainingMonths = months % 12;
+    if (years < 2) {
+        return `${years} jaar en ${remainingMonths} ${remainingMonths === 1 ? "maand" : "maanden"}`;
+    }
+    return `${years} jaar`;
+}
 const userInvocationTable = {
     resolve: { fn: resolveFn },
     translate: { fn: translateFn, arity: { 1: ['String'] } },
-    lookup: { fn: lookupFn, arity: { 1: ['String'] } }
+    lookup: { fn: lookupFn, arity: { 1: ['String'] } },
+    leeftijd: { fn: leeftijdFn }
 };
 
 fs.readdirSync(viewDefPath).forEach(file => {
@@ -204,7 +233,7 @@ function doColumnDefs(columns, md_def) {
 
 function doColumn(column, md) {
     md.push(`<td>${column.name}</td>`)
-    md.push(`<td><samp>${column.path}</samp></td>`)
+    md.push(`<td><samp>${column.path.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\r?\n/g, "\\n")}</samp></td>`)
     md.push(`<td><code>${column.type && column.type.split('/').join("</code> of <code>")}</code></td>`)
     md.push(`<td>${column.tag ? column.tag[0].value : "<i>nvt</i>"}</td>`)
     md.push(`<td>${column.description || ""}</td>`);
@@ -310,7 +339,7 @@ function doExampleRows(allExtractedRows, md_ui) {
     md_ui.push("</tr>");
 
     // Find the index of the first date or dateTime column for sorting
-    const sortColumnIndex = allExtractedRows.length > 0 ? allExtractedRows[0].findIndex(column => column.type === "date" || column.type === "dateTime" || column.type === "Period") : -1;
+    const sortColumnIndex = allExtractedRows.length > 0 ? allExtractedRows[0].findIndex(column => column.type === "date" || column.type === "dateTime" || column.type === "Period"|| column.type === "Period:date") : -1;
 
     // Sort allExtractedRows by the first date column if found, otherwise no specific sorting
     if (sortColumnIndex !== -1) {
@@ -327,18 +356,20 @@ function doExampleRows(allExtractedRows, md_ui) {
             // Handle Period type by using the start date for sorting
             let aKey = a[sortColumnIndex].value;
             let bKey = b[sortColumnIndex].value;
-            if (a[sortColumnIndex].type === "Period") {
+            if (a[sortColumnIndex].type === "Period" || a[sortColumnIndex].type === "Period:date") {
                 const periodA = a[sortColumnIndex].value.split(' - ');
                 aKey = periodA[0]; // Use start date for sorting
             }
-            if (b[sortColumnIndex].type === "Period") {
+            if (b[sortColumnIndex].type === "Period" || b[sortColumnIndex].type === "Period:date") {
                 const periodB = b[sortColumnIndex].value.split(' - ');
                 bKey = periodB[0]; // Use start date for sorting
             }
-            const dateA = new Date(aKey);
-            const dateB = new Date(bKey);
+            let timeA = new Date(aKey).getTime();
+            let timeB = new Date(bKey).getTime();
+            if (isNaN(timeA)) timeA = -Infinity;
+            if (isNaN(timeB)) timeB = -Infinity;
             // Sort in descending order (newest first)
-            return dateB.getTime() - dateA.getTime();
+            return timeB - timeA;
         });
     }
 
@@ -369,7 +400,7 @@ function extractExampleData(select, example, exampleFileName) {
 
         let value = "";
         if (evalResult && evalResult.length > 0) {
-            if (column.type == "date" || column.type == "dateTime" || column.type == "Period") {
+            if (column.type == "date" || column.type == "dateTime" || column.type == "Period"|| column.type === "Period:date") {
                 value = evalResult[0]; // Store raw date value
             } else if (column.type == "code") {
                 value = evalResult[0];
@@ -379,8 +410,10 @@ function extractExampleData(select, example, exampleFileName) {
                 }
             } else {
                 value = evalResult[0].toString();
-                if (value.length > 80) value = `${value.substring(0, 80)}...`;
-                value = value.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\r?\n/g, "<br/>");
+                if (!value.startsWith("<table>")) { // if html on purpose don't replace or truncate
+                    if (value.length > 200) value = `${value.substring(0, 200)}...`;
+                    value = value.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\r?\n/g, "<br/>");
+                }
             }
         }
         return { name: column.name, type: column.type, value: value };

@@ -1,12 +1,15 @@
 # Zorgviewer Design System
 
-Dit document beschrijft het exacte visuele ontwerpsysteem van de Zorgviewer applicatie.
-Elke mockup moet dit systeem pixel-exact volgen.
+Dit document beschrijft de ontwerpuitgangspunten voor Zorgviewer-mockups. De
+ViewDefinition-converter (modus E) heeft op onderdelen een eigen implementatie;
+die is hieronder expliciet aangegeven en niet overal pixel-exact.
 
 ## Technologie stack
 - **Framework**: Vue 3
 - **Component library**: PrimeVue (DataTable, Column, Button, etc.)
-- **Icon library**: PrimeIcons (pi-arrow-up, pi-arrow-down, pi-filter, pi-refresh, pi-plus, etc.)
+- **Icon library in modus E**: Google Material Symbols Outlined voor FO-titeliconen
+  en Material Icons Outlined voor de overige iconen, geladen via Google Fonts.
+  De oudere beschrijvingen voor andere modi gebruiken nog PrimeIcons of SVG.
 - **Font**: Google Fonts "Open Sans"
 - **Layout**: CSS Grid + Flexbox
 
@@ -25,48 +28,52 @@ Elke mockup moet dit systeem pixel-exact volgen.
 - **Tekst muted** (alleen voor uitgeschakelde/grijze status): `#A0AEC0`
 - **Tekst disabled** (uitgeschakelde menu-items): `#B0B7C3`
 - **Rijscheiding / kader**: `#E2E8F0` (1px subtiele lijn)
-- **Sub-rij achtergrond** (Lateraliteit, extra info onder hoofdrij): `#FFFFFF` (wit — net als de hoofdrijen)
-- **Kolomheaders-rij achtergrond** (de strip met "Bron", "Datum" etc.): `#F1F5F9` (lichtgrijs — duidelijk onderscheidbaar van de witte hoofdrijen)
+- **Detailrij-achtergrond in modus E**: `#F5F8FA`
+- **Kolomheaders-rij achtergrond in modus E**: `#EFF6F7`
 
 ### Alert-iconen (zijbalk)
 - **Alerts / Waarschuwingen** (waarschuwingsdriehoek): `#E69500` (oranje)
 - **Allergieën / intoleranties** (hart met streep door): `#E53E3E` (rood)
 
 ### Bron-kolom — monogram-cirkels
-Bron wordt **niet als badge of tekst** weergegeven, maar als gekleurde cirkel met afkorting van de bronnaam (28×28px, border-radius 50%, witte tekst, font-weight 700, font-size 11px).
+Bron wordt **niet als badge of tekst** weergegeven, maar als gekleurde cirkel met afkorting van de bronnaam. In modus E is deze 32×32px, met border-radius 50%, witte tekst, font-weight 700 en font-size 10.8px. De afkorting bestaat uit maximaal twee hoofdletters uit de bronnaam, of de eerste twee tekens als er geen hoofdletters zijn.
 
 | Bron      | Cirkelkleur | Tekst        |
 |-----------|-------------|--------------|
-| EPS       | `#4A5568`   | `EPS`        |
+| EPS       | `#4A5568`   | `EP`         |
 | Nictiz    | `#0E7490`   | `N`          |
 | Epic      | `#C2410C`   | `E`          |
 | Chipsoft  | `#1565C0`   | `CS`         |
 | Nexus     | `#6D28D9`   | `N`          |
-| CGM       | `#1565C0`   | `CGM`        |
-| LSP       | `#0F766E`   | `LSP`        |
+| CGM       | `#1565C0`   | `CG`         |
+| LSP       | `#0F766E`   | `LS`         |
+| NedapONS  | `#1565C0`   | `NO`         |
 
-Voor onbekende bronnen: kies een passende kleurvariant uit dit palet.
+Voor onbekende bronnen gebruikt modus E `#4A5568`.
 
 ### Status-pills (Actueel/Niet actueel)
 - **Actueel**: achtergrond `#E0F7E9`, tekst `#1F7A3A`, border `#A6E0B8`, border-radius 14px
 - **Niet actueel**: achtergrond `#F1F5F9`, tekst `#64748B`, border `#CBD5E1`, border-radius 14px
 
 ## Typografie
+- Alle tekstgroottes zijn 90% van de eerdere waarden. Schaal iconen en
+  layoutafmetingen niet mee; de hieronder genoemde tekstgroottes zijn al aangepast.
 - **Familie**: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif
-- **Body**: 14px / line-height 1.4 / color `#2D3748`
-- **Componenttitel** (paneel-h2): 17px, font-weight 600, color `#2D3748`
-- **Kolomheaders**: 13px, font-weight 600, color `#00838F`
-- **Tabeldata**: 14px, font-weight 400, color `#2D3748`
-- **Sectielabel zijbalk**: 14px, font-weight 700, color `#006B73`
-- **Sub-rij label** ("Lateraliteit"): 13px, font-weight 700, color `#2D3748`
-- **Pill-label** ("BSN"): 13px, font-weight 600, color `#00838F`
+- **Body**: modus D 12.6px; modus E 90% van de standaardbrowsergrootte.
+- **Componenttitel**: 15.3px, font-weight 600, color `#2D3748`
+- **Kolomheaders**: 11.7px, font-weight 600, color `#00838F`
+- **Tabeldata**: 12.6px, font-weight 400, color `#2D3748`
+- **Sectielabel zijbalk**: modus D 12.6px; modus E 11.7px, font-weight 700, color `#006B73`
+- **Sub-rij label** ("Lateraliteit"): 11.7px, font-weight 700, color `#2D3748`
+- **Pill-label** ("BSN"): 11.7px, font-weight 600, color `#00838F`
+- **Titel correspondentie-detailpaneel**: 13.5px; inhoud: 12.6px.
 
 ## Layout
 
 ### Globale structuur
-- **Topbar** (hoofdbalk met logo + patiënt-pills + gebruiker, hoogte ~64px, witte achtergrond, onderrand 1px `#E2E8F0`)
+- **Topbar** (hoofdbalk met logo + patiënt-pills + gebruiker, in modus E 56px hoog met 16px horizontale padding; witte achtergrond, onderrand 1px `#E2E8F0`). In modus D is de padding 8px 16px.
 - **Sidebar** (260px breed, wit, rechter rand 1px `#E2E8F0`)
-- **Content-area** (rest van breedte, achtergrond `#EFF6F7`, padding 24px)
+- **Content-area** (rest van breedte, achtergrond `#EFF6F7`; padding in modus E 16px, in modus D 24px)
 
 ### Sidebar-structuur
 De zijbalk heeft twee delen:
@@ -90,65 +97,87 @@ Gebruikerschip rechtsboven heeft dezelfde stijl met badge-icoon.
 - Border-radius: 8px
 - Box-shadow: 0 1px 3px rgba(0,0,0,0.04)
 - `overflow: hidden`
+- In modus E vullen het paneel en het tabelscrollgebied de beschikbare
+  viewporthoogte tussen de topbar en de onderste contentmarge. De paneeltitel
+  blijft buiten het scrollgebied staan en de kolomheaders zijn sticky.
 
 ### Paneelheader
 - Achtergrond: **uniform `#EFF6F7`** (géén gradient naar wit)
-- Padding: 16px 20px
+- Padding: 12px 16px; ruimte tussen icoon en titel: 8px in modus E, 10px in modus D.
 - Onderrand: 1px solid `#E2E8F0`
 - Links: paneel-icoon (40×40px, border-radius 10px, border 2px solid `#00838F`, witte achtergrond, icoon in teal `#00838F`, grootte 22px) + paneeltitel-h2
-- Rechts: filter (trechter) + refresh (circulaire pijl), beide outline-style, kleur `#00838F`, 20px
+- Rechts: alleen het refresh-icoon (circulaire pijl), outline-style, kleur `#00838F`, 20px.
 
 ## Componenten
 
-### Kolomheaders (PrimeVue DataTable)
-- Achtergrond: `#F1F5F9` (lichtgrijs — niet wit, niet mint)
-- Tekst: teal `#00838F`, 13px, font-weight 600
-- Padding: 12px 16px
-- Onderrand: 1px solid `#E2E8F0`
-- Structuur per header (inline-flex, `gap: 8px`):
+### Kolomheaders
+- Achtergrond: `#EFF6F7` (mintgroen — consistent met paneelheader)
+- Tekst: teal `#00838F`, 11.7px, font-weight 600
+- Padding: 14px 16px
+- Bovenrand: 1px solid `#D6E5E7`
+- Onderrand: 2px solid `#D6E5E7`
+- In modus E staat bij iedere zichtbare datakolom:
   1. Kolomnaam
-  2. **Sort-pair** (inline-flex, `gap: 1px`):
-     - `pi-arrow-up` (omhoog-pijl, 11×13px, stroke `currentColor`, opacity 0.55)
-     - `pi-arrow-down` (omlaag-pijl, 11×13px, opacity 0.55)
-  3. `pi-filter` (trechter, 12×12px, opacity 0.55, `margin-left: 4px` extra ruimte)
+  2. **Sort-pair**: Material Icons `arrow_upward` en `arrow_downward`, grijs
+     `#999`, 14px.
+  3. **Filtericoon**: Material Icons `filter_alt` (trechter), grijs `#999`,
+     16px, met `margin-left: 4px`.
 
-```svg
-<!-- pi-arrow-up -->
-<svg width="11" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2V12M3 6L7 2L11 6"/></svg>
+De optionele icoonkolom krijgt geen sorteer- of filteraanduiding. De eerste
+datakolom krijgt deze wel, ook wanneer de icoonkolom ontbreekt. Kolommen waarvan
+de volledige naam tussen haakjes staat, worden niet getoond.
 
-<!-- pi-arrow-down -->
-<svg width="11" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12V2M3 8L7 12L11 8"/></svg>
-
-<!-- pi-filter -->
-<svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 2H12.5L8 7.5V11L6 12V7.5Z"/></svg>
-```
-
-Belangrijk: de up en down arrows staan vrijwel tegen elkaar (1px gap), dan komt een grotere ruimte, dan de funnel.
-
-### Expand/collapse chevron (linkerkolom rijen)
-- Ingeklapt: chevron-right `<polyline points="9 6 15 12 9 18"/>` (>)
-- Uitgeklapt: chevron-down `<polyline points="6 9 12 15 18 9"/>` (∨)
-- Kleur: `#00838F`
-- Grootte: 18px, stroke-width 2.4
+### Detailicoon en detailrijen in modus E
+- Een hoofdrij toont alleen een icoon als de direct volgende detailrij zichtbare
+  inhoud bevat. Lege detailrijen worden niet weergegeven.
+- De gegenereerde mockup toont inhoudelijke details standaard open met het
+  Material Icons-icoon `expand_more` (gecentreerd, kleur `#00838F`). Rijen zonder details hebben een lege
+  icooncel; de generator biedt momenteel geen interactieve in- of uitklapfunctie.
+- De icoonkolom ontbreekt helemaal als geen enkele rij inhoudelijke details heeft.
+- Hoofd- en detailrij blijven bij elkaar. De detailrij heeft een lege cel onder
+  de icoonkolom en de inhoud begint op dezelfde horizontale positie als de eerste
+  datakolom. De inhoud beslaat de overige zichtbare kolommen, heeft achtergrond
+  `#F5F8FA` en behoudt `<b>`-opmaak en `<br/>`-regels uit het wireframe.
+- Correspondentie heeft altijd een andere weergave: geen icoonkolom of inline
+  detailrij, maar een detailpaneel rechts.
 
 ### Tabelrijen
 - Achtergrond: `#FFFFFF` (geen zebra-striping)
 - Padding cell: 14px 16px
-- Onderrand: 1px solid `#E2E8F0`
+- Onderrand: 1px solid `#E8ECF0` (subtiel, iets lichter)
 - Vertical-align: middle
+- **Detailrijen in modus E**: achtergrond `#F5F8FA`; celpadding 4px verticaal;
+  horizontaal dezelfde celpadding als de datakolom;
+  vetgedrukte tekst en `<br/>`-regelafbrekingen uit de wireframe blijven behouden.
+
+### Correspondentie: detailpaneel rechts (modus E)
+- Alleen `ViewDefinition-Correspondentie-ui.md` gebruikt dit paneel naast de tabel.
+  Het paneel is minimaal 200px breed en neemt anders 30% van de beschikbare breedte.
+- Detailtekst heeft een regelhoogte van 1,3; oorspronkelijke regelafbrekingen blijven behouden.
+- Alleen de details van de geselecteerde rij worden getoond; de eerste rij is
+  standaard geselecteerd. Selectie met de muis of Enter/spatie werkt de inhoud
+  en de titel bij. De geselecteerde rij heeft achtergrond `#ECF6F7`.
+- De titel bestaat uit **bron · datum · beschrijving** van de geselecteerde rij.
+  Lege velden worden weggelaten; als alle velden leeg zijn, is de titel `Details`.
+  Als de geselecteerde rij geen details heeft, toont het paneel een melding.
+- Tabel en detailpaneel scrollen afzonderlijk; de paneeltitel en kolomheaders
+  blijven tijdens het scrollen van de tabel zichtbaar.
 
 ### LEGE CELLEN — KRITISCH
 - **GEEN liggend streepje (—) of placeholder bij ontbrekende waarden.**
 - Lege cel = leeg `<td></td>` — niets weergeven.
 - Géén `class="muted"` met dash, géén "N.v.t.", géén "-".
 
-### Sub-rijen (Lateraliteit, extra info onder hoofdrij)
+### Sub-rijen in andere mockupmodi (Lateraliteit, extra info onder hoofdrij)
+Deze richtlijnen beschrijven niet de detailrijen die de ViewDefinition-converter
+in modus E genereert; zie hiervoor **Detailicoon en detailrijen in modus E**.
+
 Bij een uitgeklapte hoofdrij komen één of meer sub-rijen `<tr class="sub">`:
 - Achtergrond: `#FFFFFF` (wit — net als de hoofdrijen, GEEN aparte kleur)
 - Eerste cel leeg (uitgelijnd onder de chevron)
 - Tweede cel met `colspan="N"`: `<span class="sub-label">Label</span><span class="sub-value">Value</span>`
-- Sub-label: font-weight 700, kleur `#2D3748`, 13px
-- Sub-value: kleur `#2D3748`, 13px
+- Sub-label: font-weight 700, kleur `#2D3748`, 11.7px
+- Sub-value: kleur `#2D3748`, 11.7px
 
 **KRITISCH — sub-rijen vormen één visueel blok:**
 - **GEEN border-bottom op interne sub-rijen** (anders krijg je hinderlijke lijntjes in het uitklapveld)
@@ -169,7 +198,7 @@ Bij een uitgeklapte hoofdrij komen één of meer sub-rijen `<tr class="sub">`:
 - Padding: 10px 20px
 - Gap tussen icoon en label: 12px
 - Icoon: 18px, kleur `#4A5568`
-- Tekst: 14px, kleur `#2D3748`
+- Tekst: 12.6px, kleur `#2D3748`
 - **Actief item** (`is-active`):
   - Achtergrond: `#ECF6F7`
   - Tekst: `#2D3748` (donkergrijs, niet teal)
@@ -180,8 +209,8 @@ Bij een uitgeklapte hoofdrij komen één of meer sub-rijen `<tr class="sub">`:
 
 ### Sectielabels in zijbalk
 - "Overzicht", "Gegevens" etc.
-- Padding: 16px 20px 6px
-- Font-size: 14px, font-weight: 700
+- Padding: 12px 20px 4px in modus D; in modus E 0 16px met 6px ondermarge.
+- Font-size: 12.6px (modus D) of 11.7px (modus E), font-weight: 700
 - Kleur: `#006B73`
 
 ### Help & Info footer
@@ -190,7 +219,20 @@ Bij een uitgeklapte hoofdrij komen één of meer sub-rijen `<tr class="sub">`:
 - Links: "Help & Info" als menu-item met (i)-cirkel-icoon
 - Rechts: collapse-knop in teal `#00838F` met dubbele chevron-left `«` icoon
 
-## Iconenset (zijbalk-iconen, allemaal line-art SVG, kleur `currentColor`, stroke-width 2)
+## Iconenset
+
+In modus E worden de titeliconen van gekoppelde schermen uit de icoonregel van
+het betreffende lokale functioneel ontwerp gelezen en als Google Material Symbols
+Outlined getoond. Als een koppeling, FO of icoon ontbreekt, waarschuwt de
+generator en gebruikt deze `description`. Voor het SharePoint-maatwerkicoon van
+Intoxicaties gebruikt de mockup de twee genoemde symbolen als benadering.
+Voor de topbar, zijbalk, overige paneelheadericonen en tabel worden Material
+Icons Outlined gebruikt. Voorbeelden: `timeline`, `description`,
+`refresh`, `expand_more` en `filter_alt`. De iconen zijn visueel en de
+sorteer-, filter- en refreshiconen zijn in de mockup niet interactief.
+Het laden van de iconen vereist toegang tot Google Fonts.
+
+De onderstaande SVG-concepten beschrijven de oudere mockupmodi.
 
 | Menu-item | SVG-concept |
 |---|---|
@@ -233,8 +275,8 @@ Handvat boven, kruis (+) in het midden. Gebruik exact deze SVG:
 - Open Sans laden via Google Fonts `<link>` tag (preconnect aanbevolen)
 
 ## Veelgemaakte fouten (vermijd deze!)
-1. ❌ Gevulde driehoekjes of Unicode-pijlen (↑↓▽) → ✅ Inline SVG met pi-arrow-up + pi-arrow-down + pi-filter
-2. ❌ `gap: 6px` of meer tussen sort-arrows → ✅ `gap: 1px` voor sort-pair, extra `margin-left: 4px` voor filter
+1. ❌ Verkeerde Unicode-symbolen als filtericoon → ✅ In modus E Material Icons `filter_alt` gebruiken.
+2. ❌ Sorteren en filteren in de icoonkolom tonen → ✅ Alleen in headers van zichtbare datakolommen.
 3. ❌ Em-dash (—) in lege cellen → ✅ Volledig lege `<td></td>`
 4. ❌ Teal `#008C95` (te groen) → ✅ Teal `#00838F` (juiste cyan-tint)
 5. ❌ Gradient in paneelheader → ✅ Uniform `#EFF6F7`
@@ -247,4 +289,5 @@ Handvat boven, kruis (+) in het midden. Gebruik exact deze SVG:
 12. ❌ Schermnaam met onnodige hoofdletters ("Hulpmiddelen") → ✅ "hulpmiddelen" lowercase (alleen eerste woord met hoofdletter)
 13. ❌ Border-bottom op elke sub-rij waardoor lijntjes in het uitklapveld verschijnen → ✅ Alleen op `sub-last` met `!important` om generieke td-border te overrulen
 14. ❌ Sub-rij "Bron: X" tonen als "Bron <icoon>" → ✅ Alleen het monogram-cirkeltje (de cirkelkleur geeft al aan dat het bron is)
-15. ❌ Kolomheaders-rij wit + sub-rijen mintkleurig → ✅ Andersom: kolomheaders lichtgrijs `#F1F5F9`, hoofdrijen + sub-rijen beide wit `#FFFFFF` (visuele scheiding via padding en `sub-last` border)
+15. ❌ In modus E lege details als inhoudelijke detailrij tonen → ✅ Lege details en, indien geen enkele rij details heeft, de icoonkolom weglaten.
+16. ❌ In modus E correspondentie-details onder iedere rij plaatsen → ✅ Alleen details van de geselecteerde rij in het rechterpaneel tonen.

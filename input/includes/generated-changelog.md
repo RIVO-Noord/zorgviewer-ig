@@ -1,49 +1,65 @@
 #### 🚀 Nieuw
 
-* `.vscode/launch.json`: VS Code debugconfiguratie toegevoegd voor het uitvoeren van Node.js scripts vanuit submappen.
-* `input/capabilities/CapabilityStatement-OntsluitenBronsysteem-VIPlive.json`: Nieuw CapabilityStatement toegevoegd voor VIPlive (ondersteuning voor Consent / TreatmentDirective).
-* `input/capabilities/CapabilityStatement-OntsluitenBronsysteem-VersneldVerbinden.json`: Nieuw CapabilityStatement toegevoegd voor het Versneld Verbinden bronsysteem.
-* `input/intro-notes/CapabilityStatement-OntsluitenBronsysteem-*-intro.md`: Introductiedocumenten en specificaties voor de bronsystemen Epic, Nexus, VIPlive, Versneld Verbinden en Zorgplatform toegevoegd.
-* `skills/check-devops.js` & `skills/check-devops.ps1`: Nieuw Node.js- en PowerShell-script toegevoegd voor het geautomatiseerd valideren van Azure DevOps work items en wiki-pagina's via de REST API.
+* **Profielen & Specificaties**:
+  * `input/profiles/StructureDefinition-DiagnosticReport.json`: Nieuw FHIR STU3 profiel toegevoegd voor het ontsluiten van diagnostische verslagen (Pathologie, Cytologie, Laboratorium en Microbiologie). Elementen zoals `category`, `code`, `effectiveDateTime`, `performer.display` en `result` zijn gemarkeerd als `mustSupport`.
+  * `input/intro-notes/StructureDefinition-DiagnosticReport-intro.md`: Technische documentatie en zoekinstructie (`GET /DiagnosticReport?patient=<id>&_include=DiagnosticReport:result:Observation`) toegevoegd voor bronsystemen (gericht op Epic).
+* **ViewDefinitions & UI Wireframes**:
+  * `input/images/ViewDefinition-BurgerlijkeStaat.json`, `input/includes/ViewDefinition-BurgerlijkeStaat.md` & `*-ui.md`: Nieuwe ViewDefinition, veldmapping en wireframe toegevoegd voor het tonen van de burgerlijke staat (`Patient.maritalStatus`).
+  * `input/images/ViewDefinition-DiagnosticReport.json`, `input/includes/ViewDefinition-DiagnosticReport.md` & `*-ui.md`: Nieuwe ViewDefinition en wireframe toegevoegd voor diagnostische verslagen inclusief weergave van onderliggende resultaatcomponenten.
+  * `input/images/ViewDefinition-Patient.json`, `input/includes/ViewDefinition-Patient.md` & `*-ui.md`: Nieuwe ViewDefinition en wireframe toegevoegd voor basis-patiëntgegevens (naam, geboortedatum, berekende leeftijd en BSN).
+* **Voorbeelddata**:
+  * `input/examples/DiagnosticReport-Epic.json`: Nieuwe voorbeeld-Bundle toegevoegd met Epic DiagnosticReport- en Observation-resources voor pathologie, cytologie en kweekverslagen.
+* **Anonimiseringstooling & Testdata**:
+  * `script/anonymize.js`: Nieuw script toegevoegd voor het structureel en geautomatiseerd anonimiseren van FHIR-voorbeeldbestanden (vervangen van persoons- en organisatienamen, format-preserving scrambling van identificatienummers en omzetten van base-URL's).
+  * `script/anonymize-fakes.json`: Centrale pool toegevoegd met consistente fictieve FHIR-entiteiten (Patient, Practitioner, RelatedPerson en Organization).
+  * `script/anonymize-paths.json`: Configuratiebestand toegevoegd met paden, rollen en regels voor anonimisering.
+* **Analysetooling & Skills**:
+  * `skills/get-devops-changes.js`: Script toegevoegd om geautomatiseerd work-itemwijzigingen en wiki-revisies op te halen uit Azure DevOps binnen een opgegeven datumbereik.
+  * `skills/check-rolecodes/SKILL.md`: Validatieskill toegevoegd om rolcodes en ConceptMaps te controleren op geldigheid en semantiek tegen officiële terminologiebronnen (SNOMED CT en RoleCodeNL).
+  * `skills/dhd-trex-api.md`: Referentiedocumentatie toegevoegd voor de DHD T-Rex REST API voor het opzoeken en mappen van diagnoses en verrichtingen (DBC, ICD-10, SNOMED CT).
+  * `skills/mockup-forge/*`: Modus E toegevoegd aan mockup-forge inclusief converters (`viewdefinition-to-html.py`, `batch-viewdefinition-mockups.py`), testsuite (`test_viewdefinition_to_html.py`) en documentatie voor het automatisch omzetten van ViewDefinition wireframes naar HTML en high-res PNG mockups.
 
 #### 🛠️ Gewijzigd
 
-* `fhir.hl7.nl/package-list.json`, `input/zorgviewer-ig.json` & `publication-request.json`: IG-versie opgehoogd naar `1.27.0` (releasedatum 2 november 2026).
-* `input/capabilities/CapabilityStatement-OntsluitenBronsysteem Epic.json`:
-  * Titel gewijzigd naar "Bronsysteem: Epic" en softwarenaam naar "Epic Interconnect".
-  * `searchParam` (`category`) en `search-type` interacties toegevoegd voor diverse profielen (o.a. VitalSign, LivingSituation, Intoxicaties, MedicationRequest, MedicationStatement, MedicationDispensation, Appointment, Procedure).
-  * Ondersteuning toegevoegd voor `NutritionOrder` (NutritionAdvice) en `DeviceUseStatement` (MedischHulpmiddel).
-* `input/capabilities/CapabilityStatement-OntsluitenBronsysteem Nexus.json`:
-  * Titel gewijzigd naar "Bronsysteem: Nexus".
-  * `search-type` interactie toegevoegd aan observationele profielen en documentatienotities ("HTTP 403 Forbidden") toegevoegd voor Appointment en Encounter.
-* `input/capabilities/CapabilityStatement-OntsluitenBronsysteem Zorgplatform.json`: Titel gewijzigd naar "Bronsysteem: Zorgplatform" en `search-type` interacties toegevoegd aan vitale en intoxicaties observations.
-* `input/capabilities/CapabilityStatement-OntsluitenBronsysteem-CGM.json`: Titel bijgewerkt naar "Bronsysteem: CGM".
-* `input/capabilities/CapabilityStatement-OntsluitenBronsysteem-MediKIT.json` & `-Medicom.json`: Titels gestandaardiseerd en status aangepast naar `draft`.
-* `input/capabilities/CapabilityStatement-OntsluitenBronsysteem-NedapONS.json`: Titel gestandaardiseerd en beschrijving opgeschoond.
-* `input/capabilities/CapabilityStatement-OntsluitenBronsysteem-Sanday.json`: Ondersteuning voor `Encounter` resource toegevoegd (via `read`).
-* `input/profiles/StructureDefinition-Correspondentie.json` & `input/images/ViewDefinition-Correspondentie.json`: Titel gewijzigd in "Correspondentie en Verslagen" en functionaliteit uitgebreid met verpleegkundige rapportages (`Observation` / `nl-core-nursingreport`).
-* `input/images/ViewDefinition-*.json` & `input/includes/ViewDefinition-*.md`:
-  * Tabellen en UI wireframes hergegenereerd met vernieuwde kolomtitels (`Gegevensherkomst` i.p.v. `Kolomdefinities`, `DETAILS` i.p.v. `UITKLAPVELD`, `CONTROL` i.p.v. `MARKERING`).
-  * Voorbeelden uitgebreid met onder andere IPS-Epic en NedapONS data.
-  * Zib element mapping voor `Appointment` status bijgewerkt naar `GeplandeZorgActiviteit::OrderStatus`.
-* `input/intro-notes/CapabilityStatement-OntsluitenBronsysteem-Sanday-intro.md`: `Patient/$match` payload specificatie en BSN identifier system URL verduidelijkt.
-* `input/intro-notes/StructureDefinition-Correspondentie-intro.md`: Documentatie aangevuld voor PDF/A en NUTS verpleegkundige rapportages.
-* `input/intro-notes/StructureDefinition-Encounter-intro.md`: Query-handleiding aangevuld voor Sanday encounters.
-* `input/vocabulary/ConceptMap-epic-rolcode.json`: Rolcodes toegevoegd voor Co-assistent (130), Ergotherapeut (100), Diëtist (104) en Fysiotherapeut (106).
-* `input/vocabulary/ValueSet-ACPTreatmentCodelist.json`: Sortering van behandelingsconcepten expliciet vastgelegd via `valueset-conceptOrder` extensies.
-* `skills/check-fo.md`: FO-controlescriptie uitgebreid met checks op overeenkomende kolomnamen tegen IG-wireframes en Azure DevOps koppelingen.
+* **Profielen & IG-configuratie**:
+  * `input/profiles/StructureDefinition-Patient.json`: `Patient.maritalStatus` gemarkeerd als `mustSupport` en beschrijving uitgebreid met burgerlijke staat.
+  * `input/zorgviewer-ig.json`: Groepering uitgebreid met `group-misc` voor algemene CapabilityStatements en AuditEvent; defaulttaal geëxpliciteerd op `en`.
+  * `input/intro-notes/StructureDefinition-Patient-intro.md`: Introductiepagina uitgebreid met documentatie en weergaven voor Burgerlijke Staat en Patiënt-basisgegevens.
+  * `input/intro-notes/CapabilityStatement-OntsluitenBronsysteem-Epic-intro.md`: Lijst met benodigde Epic STU3 API's geherstructureerd naar een matrix per functioneel Zorgviewer-onderdeel.
+  * `input/intro-notes/StructureDefinition-Appointment-intro.md`: Toelichting aangescherpt dat afspraken conform eAfspraak gemodelleerd worden i.p.v. zib Contact.
+  * `input/intro-notes/StructureDefinition-*-intro.md`: Interne verwijzingen naar zib-definities gestroomlijnd in ContactenAfspraken, ContactenEpisodes, Medicatiegegevens en Probleemlijst.
+* **ViewDefinitions & Presentatie**:
+  * `input/images/ViewDefinition-Medicatiegegevens.json` & `input/includes/ViewDefinition-Medicatiegegevens.md`: Kolommen 'Start' en 'Eind' samengevoegd tot één kolom 'Datum' (`Period:date`).
+  * `input/images/ViewDefinition-*.json`: Titels en kolomdefinities redactioneel gecorrigeerd (o.a. 'diagnoses' i.p.v. 'diagnosen' in `ViewDefinition-Probleemlijst.json`).
+  * `input/includes/ViewDefinition-*.md`: HTML-entities en newlines in FHIRPath-expressies gestandaardiseerd (`\n`, `&lt;`, `&gt;`).
+  * `input/includes/ViewDefinition-*-ui.md`: Wireframe tabellen opnieuw gegenereerd met de geanonimiseerde testdataset.
+* **Terminologie & Waardelijsten**:
+  * `input/vocabulary/ValueSet-RoleCodelist.json`: SNOMED CT beroepscodes toegevoegd voor praktijkondersteuning en administratie (personeel voor ondersteunende diensten `224610007`, praktijkverpleegkundige `159002008`, administratief medewerker `106353008`, financieel medewerker `63804002` en praktijkmanager `159481007`).
+  * `input/vocabulary/ValueSet-ACPTreatmentCodelist.json`: Volgorde van behandelgrenzen gecorrigeerd via conceptvolgorde (reanimatie en beademing bovenaan).
+* **Architectuur & Documentatie**:
+  * `input/images-source/Zorgviewer-comp-1.plantuml`: Architectuurdiagram gemoderniseerd met generieke blokken voor directe bronsysteemontsluiting en ontsluiting via platformen (zoals Zorgplatform/VIPLive).
+  * `input/pagecontent/design.md` & `design2.md`: Termen en actorenbeschrijvingen genormaliseerd naar 'Actoren'.
+* **Scripts & Automatisering**:
+  * `script/check-rolcode.js`: Validatie uitgebreid met ondersteuning voor `ConceptMap-sanday-rolcode.json` en verbeterde controle op doelsystemen.
+  * `script/updateviewmd.js`: Ondersteuning toegevoegd voor de FHIRPath-functie `leeftijd()`, datumsortering op periodes verfijnd en afkapping van geneste HTML-tabellen voorkomen.
+  * `script/changelog.js`: AI-model bijgewerkt naar `gemini-3.8-flash` en bufferlimiet voor grote git diffs verhoogd.
+  * `script/package.json`: NPM-commando `"anonymize"` toegevoegd.
+  * `skills/README.md`: Handleiding en instructies voor het opvragen van DevOps-wijzigingen toegevoegd.
 
 #### 🧹 Onderhoud
 
-* `.gitignore`: `.env` bestand toegevoegd aan de gitignore.
-* `README.md`: Indentatie van codeblokken opgeschoond.
-* `input/examples/*`: Endpoints in voorbeeldbronnen geanonimiseerd naar `example.org` en te lange resource ID's (>64 tekens) ingekort.
-* `input/ignoreWarnings.txt`: Uitzonderingsregel toegevoegd voor OID-toewijzingswaarschuwingen.
-* `input/images/package-feed.xml`: Feed bijgewerkt voor release 1.27.0.
-* `input/pagecontent/changes.md`: Historiebijwerkingen voor versie 1.27.0 toegevoegd.
-* `input/pagecontent/design.md`: Koptekst "Bepalen zorgaanbieders" verduidelijkt naar "(Localisatie)".
-* `input/pagecontent/downloads.md`: TTL-downloadlinks verwijderd uit de documentatie.
-* `input/pagecontent/testing.md`: Documentatie bijgewerkt met een overzicht van alle beschikbare ViewDefinition testbestanden.
-* `script/changelog.js`: Git diff logica aangepast om automatisch te vergelijken met de meest recente git tag.
-* `script/replaceHostnames.js`: Hostname replacement-script uitgebreid met automatische truncatie van resource ID's boven 64 tekens.
-* `script/updateviewmd.js`: Generator script voor ViewDefinition markdown aangepast met verbeterde datum/tijd-formattering en verwerking van FHIR R4 CodeableConcepts.
+* **Versiebeheer & Publicatie**:
+  * `fhir.hl7.nl/package-list.json`, `publication-request.json` & `input/zorgviewer-ig.json`: Versienummer opgehoogd naar `1.28.0` (publicatiedatum 7 december 2026).
+  * `input/images/package-feed.xml`: Feed bijgewerkt met release `1.28.0` en Publisher versie `v3.0.9`.
+  * `input/pagecontent/changes.md`: Wijzigingshistorie aangevuld met release `1.28.0` en voorbereiding voor `1.29.0`.
+* **CI/CD & Repository**:
+  * `.github/workflows/main.yml` & `.github/workflows/publish.yml`: GitHub Actions bijgewerkt naar actuele versies (`setup-java@v6`, `checkout@v7`, `deploy-pages@v5`, `configure-pages@v6`, `upload-pages-artifact@v5`) en workflow-naam verduidelijkt.
+  * `.gitignore`: `__pycache__` toegevoegd.
+* **Opschoning & Templates**:
+  * `input/pagecontent/searchform.md` & `rivonoord-template/content/assets/images/search.png`: Verouderd zoekformulier en bijbehorende afbeelding verwijderd.
+  * `rivonoord-template/includes/_append.fragment-header.html`: Zoekfunctionaliteit verwijderd uit de header.
+  * `rivonoord-template/package/package.json`: Base template referentie bijgewerkt naar `fhir2.base.template`.
+  * `script/replaceHostnames.js`: Verwijderd; functionaliteit is overgenomen door `anonymize.js`.
+  * `script/README.md`: Documentatie en gebruiksinstructies voor het anonimiseren toegevoegd.
+* **Gegevensopschoning in Voorbeelden**:
+  * `input/examples/*`: Alle voorbeelden geanonimiseerd en geharmoniseerd met consistente testentiteiten (zoals patiënt `Jan Testmans`, behandelaar `Lisette Testartsma`, contactpersoon `Henriette Mantelzorgsma` en organisatie `Ziekenhuis Proefstad`).
