@@ -4,7 +4,7 @@ const fs = require("fs");
 
 async function generateChangelog() {
   const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-  const model = genAI.getGenerativeModel({ model: "gemini-3.6-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-3.8-flash" });
 
   try {
     // 1. Get diff
@@ -13,7 +13,7 @@ async function generateChangelog() {
     // let changes = execSync(`git diff 'HEAD@{${SINCE}}'`).toString();
     // let changes = execSync(`git diff 1.25.0`, { maxBuffer: 250000 }).toString();
     const branch = execSync('git describe --tags --abbrev=0').toString('utf8').trim();
-    let changes = execSync(`git diff ${branch}`).toString();
+    let changes = execSync(`git diff ${branch}`, { maxBuffer: 1024 * 1024 * 5 }).toString();
 
     // Generate fo-diff using in the Zorgviewer.wiki git folder, which is a separate repository.
     // `cd _local/Zorgviewer.wiki`

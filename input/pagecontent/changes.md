@@ -6,7 +6,8 @@
 
 |Versie|Datum|Changes|
 |---|---|---|
-|1.28.0|current|[Detail wijzigingen](https://github.com/RIVO-Noord/zorgviewer-ig/compare/1.27.0...HEAD)|
+|1.29.0|current|[Detail wijzigingen](https://github.com/RIVO-Noord/zorgviewer-ig/compare/1.28.0...HEAD)|
+|1.28.0|7-dec-2026|[Detail wijzigingen](https://github.com/RIVO-Noord/zorgviewer-ig/compare/1.27.0...1.28.0)|
 |1.27.0|2-nov-2026|[Detail wijzigingen](https://github.com/RIVO-Noord/zorgviewer-ig/compare/1.26.0...1.27.0)|
 |1.26.0|6-okt-2026|[Detail wijzigingen](https://github.com/RIVO-Noord/zorgviewer-ig/compare/1.25.0...1.26.0)|
 |1.25.0|7-sep-2026|[Detail wijzigingen](https://github.com/RIVO-Noord/zorgviewer-ig/compare/1.24.0...1.25.0)|
