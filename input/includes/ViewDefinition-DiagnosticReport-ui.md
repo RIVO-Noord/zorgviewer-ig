@@ -15,7 +15,7 @@
 <td>Epic</td>
 <td>12-5-2026</td>
 <td>Kalium</td>
-<td>Arts. Interne Geneeskunde, Arts</td>
+<td>LM. Testartsma, Arts</td>
 <td>ZZ21045439</td>
 <td>Lab</td>
 <td>registered</td>
@@ -26,7 +26,7 @@
 <td>Epic</td>
 <td>9-12-2025</td>
 <td>Hb</td>
-<td>Arts. Interne Geneeskunde, Arts</td>
+<td>LM. Testartsma, Arts</td>
 <td>ZZ21018085</td>
 <td>Lab</td>
 <td>registered</td>
@@ -37,7 +37,7 @@
 <td>Epic</td>
 <td>9-12-2025</td>
 <td>Machine-diff</td>
-<td>Arts. Interne Geneeskunde, Arts</td>
+<td>LM. Testartsma, Arts</td>
 <td>ZZ21018085</td>
 <td>Lab</td>
 <td>registered</td>
@@ -55,7 +55,7 @@
 <td>Epic</td>
 <td>21-10-2025</td>
 <td>Bot path. histologie</td>
-<td>Arts. Interne Geneeskunde, Arts</td>
+<td>LM. Testartsma, Arts</td>
 <td>T25-000021</td>
 <td>Pathologie en cytologie</td>
 <td>final</td>
@@ -69,7 +69,7 @@
 <td>Epic</td>
 <td>21-10-2025</td>
 <td>Opmerkingen</td>
-<td>Arts. Interne Geneeskunde, Arts</td>
+<td>LM. Testartsma, Arts</td>
 <td>T25-000021</td>
 <td>Pathologie en cytologie</td>
 <td>final</td>
@@ -80,7 +80,7 @@
 <td>Epic</td>
 <td>21-10-2025</td>
 <td>Nier path. histologie</td>
-<td>Arts. Interne Geneeskunde, Arts</td>
+<td>LM. Testartsma, Arts</td>
 <td>T25-0000201</td>
 <td>Pathologie en cytologie</td>
 <td>registered</td>
@@ -90,7 +90,7 @@
 <td>Epic</td>
 <td>21-10-2025</td>
 <td>Nier path. histologie</td>
-<td>Arts. Interne Geneeskunde, Arts</td>
+<td>LM. Testartsma, Arts</td>
 <td>T25-000020</td>
 <td>Pathologie en cytologie</td>
 <td>final</td>
@@ -104,7 +104,7 @@
 <td>Epic</td>
 <td>21-10-2025</td>
 <td>Opmerkingen</td>
-<td>Arts. Interne Geneeskunde, Arts</td>
+<td>LM. Testartsma, Arts</td>
 <td>T25-000020</td>
 <td>Pathologie en cytologie</td>
 <td>final</td>
@@ -115,7 +115,7 @@
 <td>Epic</td>
 <td>21-10-2025</td>
 <td>Bence Jones eiwit (Urineportie)</td>
-<td>Arts. Interne Geneeskunde, Arts</td>
+<td>LM. Testartsma, Arts</td>
 <td>ZZ21010465</td>
 <td>Lab</td>
 <td>final</td>
@@ -126,7 +126,7 @@
 <td>Epic</td>
 <td>21-10-2025</td>
 <td>Bloedkweek punctie 2 flessen</td>
-<td>Arts. Interne Geneeskunde, Arts</td>
+<td>LM. Testartsma, Arts</td>
 <td>ZB21010461</td>
 <td>Microbiologie</td>
 <td>final</td>
@@ -136,7 +136,7 @@
 <td>Epic</td>
 <td>21-10-2025</td>
 <td>Triglyceride</td>
-<td>Arts. Interne Geneeskunde, Arts</td>
+<td>LM. Testartsma, Arts</td>
 <td>ZZ21010463</td>
 <td>Lab</td>
 <td>final</td>
@@ -146,7 +146,7 @@
 <td>Epic</td>
 <td>21-10-2025</td>
 <td>Cholesterol</td>
-<td>Arts. Interne Geneeskunde, Arts</td>
+<td>LM. Testartsma, Arts</td>
 <td>ZZ21010463</td>
 <td>Lab</td>
 <td>amended</td>
@@ -156,7 +156,7 @@
 <td>Epic</td>
 <td>21-10-2025</td>
 <td>Sputum kweek</td>
-<td>Arts. Interne Geneeskunde, Arts</td>
+<td>LM. Testartsma, Arts</td>
 <td>ZB21010464</td>
 <td>Microbiologie</td>
 <td>final</td>
@@ -166,7 +166,7 @@
 <td>Epic</td>
 <td>21-10-2025</td>
 <td>Sputum Kweek Algemeen</td>
-<td>Arts. Interne Geneeskunde, Arts</td>
+<td>LM. Testartsma, Arts</td>
 <td>ZB21010464</td>
 <td>Microbiologie</td>
 <td>final</td>
@@ -179,7 +179,7 @@
 <td>Epic</td>
 <td>21-10-2025</td>
 <td>Bloed Aeroob En Anaeroob Flesje Kweek</td>
-<td>Arts. Interne Geneeskunde, Arts</td>
+<td>LM. Testartsma, Arts</td>
 <td>ZB21010461</td>
 <td>Microbiologie</td>
 <td>final</td>
