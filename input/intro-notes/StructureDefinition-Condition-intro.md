@@ -31,7 +31,7 @@ Als bron voor de must-support flags en de UI guidance is gebruikt: [Fit-gap anal
 {% include ViewDefinition-Condition-request.md %}
 
 <blockquote class="stu-note" markdown="1">
-N.B. De clinical-status parameter is niet meer nodig als de Epic Feb '23 is geinstalleerd.
+N.B. De request kan worden aangevuld met de optionele parameter `&clinical-status=active,resolved`. Deze clinical-status parameter is niet meer nodig als de Epic Feb '23 is geinstalleerd.
 </blockquote>
 
 <blockquote class="stu-note" markdown="1">

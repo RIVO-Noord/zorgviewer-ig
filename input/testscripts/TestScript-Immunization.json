@@ -1,0 +1,111 @@
+{
+  "resourceType": "TestScript",
+  "id": "Immunization",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/Immunization",
+  "name": "Immunization",
+  "title": "Test Vaccinaties",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-Immunization door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Vaccinaties - Immunization",
+      "description": "GET [base]/Immunization?patient=${patientId}&status=completed",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Immunization",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}&status=completed"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='Immunization').exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='Immunization').select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Datum' gevuld",
+            "expression": "entry.resource.where(resourceType='Immunization').select(date).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Product' gevuld",
+            "expression": "entry.resource.where(resourceType='Immunization').select(iif(exists(vaccineCode.text),vaccineCode.text,vaccineCode.coding.display)).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Toelichting' gevuld",
+            "expression": "entry.resource.where(resourceType='Immunization').select(note.text).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ],
+  "profile": [
+    {
+      "id": "profile",
+      "reference": "http://nictiz.nl/fhir/StructureDefinition/zib-Vaccination"
+    }
+  ]
+}

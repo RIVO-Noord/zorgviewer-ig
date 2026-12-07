@@ -1,0 +1,133 @@
+{
+  "resourceType": "TestScript",
+  "id": "Encounter-Sanday",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/Encounter-Sanday",
+  "name": "Encounter-Sanday",
+  "title": "Test Contacten (Sanday)",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-Encounter door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem-Sanday"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Contacten - Encounter",
+      "description": "GET [base]/Encounter?patient=${patientId}",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Encounter",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='Encounter').exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='Encounter').select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Begin' gevuld",
+            "expression": "entry.resource.where(resourceType='Encounter').select(period.start).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Eind' gevuld",
+            "expression": "entry.resource.where(resourceType='Encounter').select(period.end).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Met' gevuld",
+            "expression": "entry.resource.where(resourceType='Encounter').select(participant.individual.select(display | extension('http://nictiz.nl/fhir/StructureDefinition/practitionerrole-reference').valueReference.display).join('\n')).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Locatie' gevuld",
+            "expression": "entry.resource.where(resourceType='Encounter').select(location.location.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Status' gevuld",
+            "expression": "entry.resource.where(resourceType='Encounter').select(status).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Type' gevuld",
+            "expression": "entry.resource.where(resourceType='Encounter').select(class.display + iif(exists(type), ' ' + (type.text | type.coding.display), '')).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Reden' gevuld",
+            "expression": "entry.resource.where(resourceType='Encounter').select(episodeOfCare.display | reason.text | diagnosis.condition.display).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ]
+}

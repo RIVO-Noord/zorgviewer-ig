@@ -1,0 +1,154 @@
+{
+  "resourceType": "TestScript",
+  "id": "AllergyIntolerance-Sanday",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/AllergyIntolerance-Sanday",
+  "name": "AllergyIntolerance-Sanday",
+  "title": "Test Allergieën en intoleranties (Sanday)",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-AllergyIntolerance door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem-Sanday"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Allergieën en intoleranties - AllergyIntolerance",
+      "description": "GET [base]/AllergyIntolerance?patient=${patientId}&category=medication",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "AllergyIntolerance",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}&category=medication"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='AllergyIntolerance').exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='AllergyIntolerance').select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Datum' gevuld",
+            "expression": "entry.resource.where(resourceType='AllergyIntolerance').select(onsetPeriod.start | onsetDateTime).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Stof' gevuld",
+            "expression": "entry.resource.where(resourceType='AllergyIntolerance').select(code.text | code.coding[0].display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Toelichting' gevuld",
+            "expression": "entry.resource.where(resourceType='AllergyIntolerance').select(note.text).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Categorie' gevuld",
+            "expression": "entry.resource.where(resourceType='AllergyIntolerance').select(category.extension('http://nictiz.nl/fhir/StructureDefinition/code-specification').valueCodeableConcept.text | category.join(',')).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Ernst(1)' gevuld",
+            "expression": "entry.resource.where(resourceType='AllergyIntolerance').select(criticality.extension('http://nictiz.nl/fhir/StructureDefinition/code-specification').valueCodeableConcept.text | criticality).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Ernst(2)' gevuld",
+            "expression": "entry.resource.where(resourceType='AllergyIntolerance').select(reaction[0].severity).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Reacties' gevuld",
+            "expression": "entry.resource.where(resourceType='AllergyIntolerance').select(reaction[0].manifestation[0].text | reaction[0].manifestation[0].coding[0].display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Status' gevuld",
+            "expression": "entry.resource.where(resourceType='AllergyIntolerance').select(clinicalStatus).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'StatusCS' gevuld",
+            "expression": "entry.resource.where(resourceType='AllergyIntolerance').select(clinicalStatus.extension('http://nictiz.nl/fhir/StructureDefinition/code-specification').valueCodeableConcept.text | clinicalStatus.extension('http://nictiz.nl/fhir/StructureDefinition/code-specification').valueCodeableConcept.coding[0].display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '(VStatus)' gevuld",
+            "expression": "entry.resource.where(resourceType='AllergyIntolerance').select(verificationStatus).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ]
+}

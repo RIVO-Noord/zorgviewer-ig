@@ -1,0 +1,119 @@
+{
+  "resourceType": "TestScript",
+  "id": "EpisodeOfCare",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/EpisodeOfCare",
+  "name": "EpisodeOfCare",
+  "title": "Test Zorgepisodes",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-EpisodeOfCare door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Zorgepisodes - EpisodeOfCare",
+      "description": "GET [base]/EpisodeOfCare?patient=${patientId}&_include=Condition:diagnosis",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "EpisodeOfCare",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}&_include=Condition:diagnosis"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='EpisodeOfCare').exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='EpisodeOfCare').select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Begin' gevuld",
+            "expression": "entry.resource.where(resourceType='EpisodeOfCare').select(extension('http://nictiz.nl/fhir/StructureDefinition/EpisodeOfCare-DateFirstEncounter').valueDateTime | period.start).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Laatste' gevuld",
+            "expression": "entry.resource.where(resourceType='EpisodeOfCare').select(extension('http://nictiz.nl/fhir/StructureDefinition/EpisodeOfCare-DateLastEncounter').valueDateTime | period.end).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Probleem' gevuld",
+            "expression": "entry.resource.where(resourceType='EpisodeOfCare').select(diagnosis.condition.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Naam' gevuld",
+            "expression": "entry.resource.where(resourceType='EpisodeOfCare').select(extension('http://nictiz.nl/fhir/StructureDefinition/ext-EpisodeOfCare.EpisodeOfCareName').valueString | extension('http://nictiz.nl/fhir/StructureDefinition/EpisodeOfCare-Title').valueString).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Status' gevuld",
+            "expression": "entry.resource.where(resourceType='EpisodeOfCare').select(status).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ]
+}

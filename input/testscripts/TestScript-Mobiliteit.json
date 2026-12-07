@@ -1,0 +1,153 @@
+{
+  "resourceType": "TestScript",
+  "id": "Mobiliteit",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/Mobiliteit",
+  "name": "Mobiliteit",
+  "title": "Test Mobiliteit",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-Mobiliteit door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Mobiliteit - Observation",
+      "description": "GET [base]/Observation?patient=${patientId}&code=http://snomed.info/sct|301438001",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Observation",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}&code=http://snomed.info/sct|301438001"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='Observation' and code.coding.exists(code='301438001')).exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Testpatiënt 1: Mobiliteit",
+            "expression": "entry.resource.where(resourceType='Observation' and code.coding.exists(code='301438001')).where((code.coding.where(system='http://snomed.info/sct' and code='301438001').exists())).exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Testpatiënt 1: Mobiliteit (teksten)",
+            "expression": "entry.resource.where(resourceType='Observation' and code.coding.exists(code='301438001')).where((code.coding.where(system='http://snomed.info/sct' and code='301438001').exists()) and select(component.where(code.coding.exists(code='282097004')).select(value.coding.display | value.text)).where($this.toString() = 'Needs help with walking').exists() and select(component.where(code.coding.exists(code='301587001')).select(value.coding.display | value.text)).where($this.toString() = 'Unable to manage stairs').exists() and select(component.where(code.coding.exists(code='282869009')).select(value.coding.display | value.text)).where($this.toString() = 'Independently able to change position').exists() and select(component.where(code.coding.exists(code='249868004')).select(value.coding.display | value.text)).where($this.toString() = 'Independently able to maintain position').exists() and select(component.where(code.coding.exists(code='364666007')).select(value.coding.display | value.text)).where($this.toString() = 'Ability to transfer location with assistance').exists() and select(comment | note[0].text).where($this.toString() = 'Rollator is eigen bezit.').exists()).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and code.coding.exists(code='301438001')).select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Datum' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and code.coding.exists(code='301438001')).select(effectiveDateTime).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Lopen' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and code.coding.exists(code='301438001')).select(component.where(code.coding.exists(code='282097004')).select(value.coding.display | value.text)).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Traplopen' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and code.coding.exists(code='301438001')).select(component.where(code.coding.exists(code='301587001')).select(value.coding.display | value.text)).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Houding veranderen' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and code.coding.exists(code='301438001')).select(component.where(code.coding.exists(code='282869009')).select(value.coding.display | value.text)).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Houding handhaven' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and code.coding.exists(code='301438001')).select(component.where(code.coding.exists(code='249868004')).select(value.coding.display | value.text)).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Uitvoeren transfer' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and code.coding.exists(code='301438001')).select(component.where(code.coding.exists(code='364666007')).select(value.coding.display | value.text)).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Toelichting' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and code.coding.exists(code='301438001')).select(comment | note[0].text).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ],
+  "profile": [
+    {
+      "id": "profile",
+      "reference": "http://nictiz.nl/fhir/StructureDefinition/zib-Mobility"
+    }
+  ]
+}

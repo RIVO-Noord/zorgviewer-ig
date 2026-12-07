@@ -5,7 +5,7 @@ const fhirpath_stu3_model = require('fhirpath/fhir-context/stu3');
 const { dosageToNLString } = require('./dosage');
 const dosageToString = require('./dosage').dosageToString;
 const dosageToStringGemini = require('./dosage').dosageToStringGemini;
-const { searchesFor, fillPlaceholders, requestGroups } = require('./datarequirements');
+const { searchesFor, fillPlaceholders, requestGroups, isRead } = require('./datarequirements');
 
 const viewDefPath = "../input/images/";
 const mdPath = "../input/includes/";
@@ -208,33 +208,36 @@ fs.readdirSync(viewDefPath).forEach(file => {
         const toGet = s => `\`GET <ontsluiten-bronsysteem-base>/${fillPlaceholders(s, n => ({ patientId: '<fhir_patient_id>', bsn: '<BSN>' })[n] || `<${n}>`)}\``;
         const searches = searchesFor(viewDef);
         const toItems = reqs => reqs.map((r, i) =>
-            `${i + 1}. Opvragen (${/^\w+\/[^$?]/.test(r.query) ? 'read' : 'search'}) ${r.label}\n\n    ${toGet(r.query)}`);
+            `${i + 1}. Opvragen (${isRead(r.query) ? 'read' : 'search'}) ${r.label}\n\n    ${toGet(r.query)}`);
         const groups = requestGroups(searches);
         // Without vendor exceptions just the list; otherwise a 'Standaard' group and a group per (set of) vendor(s)
+        // with the standard requests it doesn't send and its own extra requests
         const md_req = groups.length === 1 ? toItems(groups[0].requests) : groups.flatMap(g => [
             g.vendors.length ? `**${g.vendors.join(' / ')}**` : '**Standaard**',
+            ...(g.dropped.length ? [`Niet uit Standaard: ${g.dropped.map(i => `${i + 1} (${groups[0].requests[i].label})`).join(', ')}${g.requests.length ? '. Wel:' : ''}`] : []),
             ...toItems(g.requests)
         ]);
-        if (md_req.length) {
-            fs.writeFileSync(path.join(mdPath, `${viewDef.id}-request.md`), md_req.join('\n\n') + '\n');
-        }
+        writeOrRemove(path.join(mdPath, `${viewDef.id}-request.md`), md_req.length ? md_req.join('\n\n') + '\n' : '');
 
         // Test scenarios: run the view over the test patient fixtures (input/testdata); one table per row
         const md_tc = [];
         getFixtures().forEach(bundle => branches.forEach(b => {
-            fhirpath.evaluate(bundle, b.forEach, null, fhirpath_stu3_model, { userInvocationTable }).forEach(row => {
+            // resolve() within the fixture first, so references point at the test patient's own resources
+            const fixtureResolve = inputs => bundle.entry.map(e => e.resource).find(r => r.id === inputs?.[0]?.reference?.split('/').pop()) || resolveFn(inputs);
+            const invocations = { ...userInvocationTable, resolve: { fn: fixtureResolve } };
+            fhirpath.evaluate(bundle, b.forEach, null, fhirpath_stu3_model, { userInvocationTable: invocations }).forEach(row => {
                 const label = (row.text?.div || '').replace(/<[^>]+>/g, '') || viewDef.title;
                 md_tc.push(`| ${bundle.identifier.value} | ${label} |`, '| --- | --- |');
-                const cells = extractExampleData(b, row, 'x-testdata.json').filter(c => c.name !== 'Bron' && c.name.charAt(0) !== '(');
+                // Skip columns that depend on today (leeftijd), or the committed file changes every day
+                const timeDependent = b.column.filter(c => /leeftijd\(|today\(\)|now\(\)/.test(c.path)).map(c => c.name);
+                const cells = extractExampleData(b, row, 'x-testdata.json', invocations, Infinity).filter(c => c.name !== 'Bron' && c.name.charAt(0) !== '(' && !timeDependent.includes(c.name));
                 const mainNames = cells.map(c => c.name);
                 cells.filter(c => !(c.name.charAt(0) === '+' && mainNames.includes(c.name.slice(1)))).forEach(c =>
-                    md_tc.push(`| ${c.name.replace(/^\+/, '')} | ${String(c.value).replace(/\|/g, '\\|') || '_{geen vaste waarde}_'} |`));
+                    md_tc.push(`| ${c.name.replace(/^\+/, '')} | ${String(c.value).replace(/\|/g, '\\|') || (c.name.startsWith('+') ? '_{geen}_' : '_{geen vaste waarde}_')} |`));
                 md_tc.push('{: .grid .table-striped}', '');
             });
         }));
-        if (md_tc.length) {
-            fs.writeFileSync(path.join(mdPath, `${viewDef.id}-testcases.md`), md_tc.join('\n'));
-        }
+        writeOrRemove(path.join(mdPath, `${viewDef.id}-testcases.md`), md_tc.join('\n'));
     }
 });
 
@@ -277,6 +280,15 @@ function doColumn(column, md) {
     md.push(`<td><code>${column.type && column.type.split('/').join("</code> of <code>")}</code></td>`)
     md.push(`<td>${column.tag ? column.tag[0].value : "<i>nvt</i>"}</td>`)
     md.push(`<td>${column.description || ""}</td>`);
+}
+
+// An empty result removes the file, so a dropped Library or fixture doesn't leave a stale include behind
+function writeOrRemove(filePath, content) {
+    if (content) {
+        fs.writeFileSync(filePath, content);
+    } else {
+        fs.rmSync(filePath, { force: true });
+    }
 }
 
 function getFixtures() {
@@ -434,11 +446,12 @@ function doExampleRows(allExtractedRows, md_ui) {
     });
 }
 
-function extractExampleData(select, example, exampleFileName) {
+// maxLength: the UI wireframe truncates, the test cases show the full expected value
+function extractExampleData(select, example, exampleFileName, invocations = userInvocationTable, maxLength = 80) {
     const extractedValues = select.column.map(column => {
         let evalResult;
         try {
-            evalResult = fhirpath.evaluate(example, column.path, null, fhirpath_stu3_model, { userInvocationTable });
+            evalResult = fhirpath.evaluate(example, column.path, null, fhirpath_stu3_model, { userInvocationTable: invocations });
         } catch (err) {
             console.error("ERROR:", column.name, err.message, column.path);
         }
@@ -455,7 +468,7 @@ function extractExampleData(select, example, exampleFileName) {
                 }
             } else {
                 value = evalResult[0].toString();
-                if (value.length > 80) value = `${value.substring(0, 80)}...`;
+                if (value.length > maxLength) value = `${value.substring(0, maxLength)}...`;
                 value = value.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\r?\n/g, "<br/>");
             }
         }

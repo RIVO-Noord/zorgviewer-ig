@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const fhirpath = require('fhirpath');
 const stu3 = require('fhirpath/fhir-context/stu3');
-const { searchesFor, searchesForVendor, vendorName, fillPlaceholders } = require('./datarequirements');
+const { searchesFor, searchesForVendor, vendorName, fillPlaceholders, isRead } = require('./datarequirements');
 
 const root = path.join(__dirname, '..', 'input');
 const viewDir = path.join(root, 'images');
@@ -39,6 +39,12 @@ function testablePath(p) {
     try { fhirpath.parse(cut); return cut; } catch { return null; }
 }
 
+// Logs an error and makes the run fail
+function error(msg) {
+    console.error(`  [ERROR] ${msg}`);
+    process.exitCode = 1;
+}
+
 function assert(description, fields, warningOnly = false) {
     return { assert: { description, ...fields, warningOnly } };
 }
@@ -46,38 +52,69 @@ function assert(description, fields, warningOnly = false) {
 const fpString = v => `'${String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 const label = r => (r.text?.div || '').replace(/<[^>]+>/g, '');
 
+// The `code` param of a query as a list of 'system|code' or 'code', or null when it has none
+function queryCodes(search) {
+    const code = new URLSearchParams(search.split('?')[1] || '').get('code');
+    return code ? code.split(',') : null;
+}
+
+const codingWanted = (c, wanted) => wanted.includes(`${c.system}|${c.code}`) || wanted.includes(c.code);
+
 // Does the query select this row? Only the `code` param is checked; other params count as a match.
 // shortcut: code-only, extend (category, _profile) when a vendor splits its queries on those.
 function queryMatches(row, search) {
-    const code = new URLSearchParams(search.split('?')[1] || '').get('code');
-    if (!code) return true;
-    const wanted = code.split(',');
-    return (row.code?.coding || []).some(c => wanted.includes(`${c.system}|${c.code}`) || wanted.includes(c.code));
+    const wanted = queryCodes(search);
+    return !wanted || (row.code?.coding || []).some(c => codingWanted(c, wanted));
 }
 
-// One assert per fixture row: the response holds a row with all fixture values of the testable columns.
-// startsWith: servers may return 2012-08-10T00:00:00+02:00 for 2012-08-10; and 'inactive' must not match 'active'.
+const HARD_TYPES = ['code', 'date', 'dateTime', 'Period', 'Period:date'];
+
+// Date-only: startsWith, servers may return 2012-08-10T00:00:00+02:00 for 2012-08-10.
+// With a time: FHIRPath equality, which compares across time zones. Anything else: exact, so 1 doesn't match 10.
+function valueMatches(v) {
+    if (/^\d{4}-\d{2}-\d{2}T/.test(v)) return `$this = @${v}`;
+    if (/^\d{4}(-\d{2}(-\d{2})?)?$/.test(v)) return `$this.toString().startsWith(${fpString(v)})`;
+    return `$this.toString() = ${fpString(v)}`;
+}
+
+// Per fixture row: a hard assert that the response holds a row with the row's codes and the fixture values of the
+// code and date columns, and a warning-only assert that adds the text columns, since EHRs return their own display
+// terms. Without a `code` param in the query a server may return its own code system, so the codes are soft then.
 function fixtureAsserts(branch, fixtures, search) {
-    return fixtures.flatMap(bundle => fhirpath.evaluate(bundle, branch.forEach, null, stu3).filter(row => queryMatches(row, search)).map(row => {
-        const conds = branch.column.flatMap(c => {
+    const where = conds => conds.length ? `.where(${[...new Set(conds)].join(' and ')})` : '';
+    const wanted = queryCodes(search);
+    return fixtures.flatMap(bundle => fhirpath.evaluate(bundle, branch.forEach, null, stu3).filter(row => queryMatches(row, search)).flatMap(row => {
+        // shortcut: only the row's `code` element, extend when a view's rows are identified by another CodeableConcept
+        const codings = (row.code?.coding || []).filter(c => c.system && c.code && (!wanted || codingWanted(c, wanted)))
+            .map(c => `code.coding.where(system=${fpString(c.system)} and code=${fpString(c.code)}).exists()`);
+        const coding = codings.length ? [`(${codings.join(' or ')})`] : [];
+        const hard = wanted ? coding : [];
+        const soft = wanted ? [] : coding;
+        for (const c of branch.column) {
             const p = testablePath(c.path);
             const v = p && fhirpath.evaluate(row, p, null, stu3).find(x => ['string', 'number', 'boolean'].includes(typeof x));
-            return v === undefined || v === null || v === '' ? [] : [`select(${p}).where($this.toString().startsWith(${fpString(v)})).exists()`];
-        });
-        const where = conds.length ? `.where(${[...new Set(conds)].join(' and ')})` : '';
-        return assert(`${bundle.identifier.value}: ${label(row)}`, { expression: `${branch.forEach}${where}.exists()` });
+            if (v === undefined || v === null || v === '') continue;
+            (HARD_TYPES.includes(c.type) ? hard : soft).push(`select(${p}).where(${valueMatches(v)}).exists()`);
+        }
+        const description = `${bundle.identifier.value}: ${label(row)}`;
+        // Without hard conditions the hard assert would only repeat 'Bundle bevat rijen', which may be warning-only
+        return [
+            ...(hard.length ? [assert(description, { expression: `${branch.forEach}${where(hard)}.exists()` })] : []),
+            ...(soft.length ? [assert(`${description} (teksten)`, { expression: `${branch.forEach}${where([...hard, ...soft])}.exists()` }, true)] : [])
+        ];
     }));
 }
 
 // requests: [{type, query}] from datarequirements.js
 function buildTestScript(viewDef, name, fixtures, requests, vendor = null, capabilityUrl = BASE_CAPABILITY) {
-    for (const r of requests.filter(r => !branches(viewDef).some(b => branchHasType(b, r.type)))) console.error(`  [ERROR] ${name}: geen forEach voor ${r.query}`);
+    for (const r of requests.filter(r => !branches(viewDef).some(b => branchHasType(b, r.type)))) error(`${name}: geen forEach voor ${r.query}`);
     const tests = branches(viewDef)
-        .map(b => ({ b, searches: requests.filter(r => branchHasType(b, r.type)).map(r => fillPlaceholders(r.query, n => `\${${n}}`)) }))
-        .flatMap(({ b, searches }) => searches.map((search, i) => {
+        .map(b => ({ b, searches: requests.filter(r => branchHasType(b, r.type)) }))
+        .flatMap(({ b, searches }) => searches.map((r, i) => {
+            const search = fillPlaceholders(r.query, n => `\${${n}}`);
             // Type[/sub][?qs]: sub is an id (read) or an operation like $lastn (returns a Bundle, like a search)
             const [, resource, sub = '', qs = ''] = search.match(/^(\w+)(\/[^?]*)?(?:\?(.*))?$/);
-            const read = sub !== '' && !sub.startsWith('/$');
+            const read = isRead(r.query);
             const opName = `${viewDef.title} - ${resource}${searches.length > 1 ? ` ${i + 1}/${searches.length}` : ''}`;
             const operation = { operation: {
                 type: { system: 'http://hl7.org/fhir/testscript-operation-codes', code: read ? 'read' : 'search' },
@@ -149,12 +186,13 @@ function selfCheck(ts, examples, fixtures) {
         const exprAsserts = test.action.map(a => a.assert).filter(a => a && a.expression);
         const [rowFilter, ...rest] = exprAsserts;
         if (!rowFilter) { console.log(`  ${test.name}: read, alleen status- en type-asserts`); continue; }
-        const fixtureChecks = rest.filter(a => !a.warningOnly);
+        const isColumnAssert = a => a.description.startsWith("Kolom '");
+        const fixtureChecks = rest.filter(a => !isColumnAssert(a));
         for (const a of fixtureChecks) {
-            if (!fixtures.some(f => ok(f, a.expression))) console.error(`  [ERROR] ${test.name}: '${a.description}' faalt op de eigen fixture`);
+            if (!fixtures.some(f => ok(f, a.expression))) error(`${test.name}: '${a.description}' faalt op de eigen fixture`);
         }
         const matching = examples.filter(e => ok(e.bundle, rowFilter.expression));
-        for (const a of rest.filter(a => a.warningOnly)) {
+        for (const a of rest.filter(isColumnAssert)) {
             if (matching.length && !matching.some(e => ok(e.bundle, a.expression))) console.warn(`  [WARN] ${test.name}: ${a.description} - in geen example`);
         }
         console.log(`  ${test.name}: ${fixtureChecks.length} fixture-asserts, ${rest.length - fixtureChecks.length} kolom-asserts, ${matching.length} example(s)`);
@@ -162,10 +200,23 @@ function selfCheck(ts, examples, fixtures) {
 }
 
 if (require.main === module) {
-    const bp = { code: { coding: [{ system: 'http://loinc.org', code: '85354-9' }] } };
-    console.assert(queryMatches(bp, 'Observation?patient=1&code=http://loinc.org|85354-9'), 'queryMatches: system|code');
-    console.assert(!queryMatches(bp, 'Observation?patient=1&code=http://loinc.org|29463-7,http://loinc.org|8302-2'), 'queryMatches: other code');
-    console.assert(queryMatches(bp, 'Observation?patient=1&category=vital-signs'), 'queryMatches: no code param');
+    const check = require('assert');
+    const bp = { code: { coding: [{ system: 'http://loinc.org', code: '85354-9' }, { system: 'http://snomed.info/sct', code: '75367002' }] }, effectiveDateTime: '2023-01-05T10:00:00+01:00' };
+    check.ok(queryMatches(bp, 'Observation?patient=1&code=http://loinc.org|85354-9'), 'queryMatches: system|code');
+    check.ok(!queryMatches(bp, 'Observation?patient=1&code=http://loinc.org|29463-7,http://loinc.org|8302-2'), 'queryMatches: other code');
+    check.ok(queryMatches(bp, 'Observation?patient=1&category=vital-signs'), 'queryMatches: no code param');
+    const bpBranch = { forEach: "entry.resource.where(resourceType='Observation')", column: [{ name: 'Datum', path: 'effective', type: 'dateTime' }] };
+    const bpBundle = { resourceType: 'Bundle', identifier: { value: 'tp' }, entry: [{ resource: { resourceType: 'Observation', ...bp } }] };
+    const [byCode] = fixtureAsserts(bpBranch, [bpBundle], 'Observation?code=http://loinc.org|85354-9');
+    check.ok(!byCode.assert.warningOnly && byCode.assert.expression.includes("'85354-9'") && !byCode.assert.expression.includes("'75367002'"), 'code param: hard, only the queried coding');
+    const [byCategory, codesSoft] = fixtureAsserts(bpBranch, [bpBundle], 'Observation?category=vital-signs');
+    check.ok(!byCategory.assert.expression.includes('code.coding') && codesSoft.assert.warningOnly, 'no code param: codings warning-only');
+    const utc = { resourceType: 'Bundle', entry: [{ resource: { resourceType: 'Observation', ...bp, effectiveDateTime: '2023-01-05T09:00:00Z' } }] };
+    check.deepStrictEqual(fhirpath.evaluate(utc, byCode.assert.expression, null, stu3), [true], 'dateTime matches across time zones');
+    check.strictEqual(valueMatches(1), "$this.toString() = '1'", 'numbers match exactly');
+    check.strictEqual(fixtureAsserts({ ...bpBranch, column: [] }, [bpBundle], 'Observation?category=x').length, 1, 'no hard conditions: no hard assert');
+    // Generated output only: clear it, so a dropped view or vendor Library doesn't leave a stale TestScript
+    fs.rmSync(outDir, { recursive: true, force: true });
     fs.mkdirSync(outDir, { recursive: true });
     const examples = loadExampleBundles();
     const fixtures = readJson(fixturesDir, f => /^Bundle-.+\.json$/.test(f)).map(x => x.json);
@@ -182,9 +233,11 @@ if (require.main === module) {
         selfCheck(ts, examples, fixtures);
         for (const capUrl of Object.keys(searches.vendors)) {
             const vendor = vendorName(capUrl);
-            if (vendors[vendor] !== capUrl) { console.error(`  [ERROR] ${file}: onbekend bronsysteem '${capUrl}' (bekend: ${Object.keys(vendors).join(', ')})`); continue; }
-            write(buildTestScript(viewDef, name, fixtures, searchesForVendor(searches, capUrl), vendor, capUrl));
+            if (vendors[vendor] !== capUrl) { error(`${file}: onbekend bronsysteem '${capUrl}' (bekend: ${Object.keys(vendors).join(', ')})`); continue; }
+            const vts = buildTestScript(viewDef, name, fixtures, searchesForVendor(searches, capUrl), vendor, capUrl);
+            write(vts);
             console.log(`  + TestScript-${name}-${vendor}.json`);
+            selfCheck(vts, examples, fixtures);
         }
     }
 }

@@ -1,0 +1,175 @@
+{
+  "resourceType": "TestScript",
+  "id": "VitalSign",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/VitalSign",
+  "name": "VitalSign",
+  "title": "Test Vitale gegevens",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-VitalSign door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Vitale gegevens - Observation",
+      "description": "GET [base]/Observation?patient=${patientId}&category=vital-signs",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Observation",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}&category=vital-signs"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='vital-signs' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/zib-Respiration')).exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='vital-signs' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/zib-Respiration')).select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Datum' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='vital-signs' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/zib-Respiration')).select(effectiveDateTime).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Meting' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='vital-signs' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/zib-Respiration')).select(code.text | code.coding[0].display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Waarde' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='vital-signs' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/zib-Respiration')).select(valueQuantity.value.toString()+' '+valueQuantity.unit | valueString | valueCodeableConcept.coding.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Waarde componenten' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='vital-signs' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/zib-Respiration')).select(component.valueQuantity.value.select(toString()).join('/')+' '+component[0].valueQuantity.unit).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Waarde componenten1' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='vital-signs' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/zib-Respiration')).select(component.valueQuantity.value.toString() + ' ' + component.valueQuantity.unit).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Uitvoerder' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='vital-signs' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/zib-Respiration')).select(performer.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Methode' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='vital-signs' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/zib-Respiration')).select(method.text).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+MeetLocatie' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='vital-signs' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/zib-Respiration')).select(iif(bodySite.text='Body Site',bodySite.coding[1].display,bodySite.text)).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Meting' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='vital-signs' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/zib-Respiration')).select(code.coding.where(system='http://loinc.org').select('LOINC#' + code + ' ' + display)).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Meting' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='vital-signs' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/zib-Respiration')).select(code.coding.where(system='https://referentiemodel.nhg.org/tabellen/nhg-tabel-45-diagnostische-bepalingen').select('NHG45#' + code + ' ' + display)).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Context' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='vital-signs' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/zib-Respiration')).select(component.valueCodeableConcept.text.join('\n') | component.valueCodeableConcept.coding.display.join('\n')).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Toelichting' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='vital-signs' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/zib-Respiration')).select(comment | note.text).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '(Groep)' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='vital-signs' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult' or meta.profile = 'http://nictiz.nl/fhir/StructureDefinition/zib-Respiration')).select(code.coding.where((system='http://loinc.org' and code!='8716-3') or system='https://referentiemodel.nhg.org/tabellen/nhg-tabel-45-diagnostische-bepalingen' or system='http://snomed.info/sct')).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ]
+}

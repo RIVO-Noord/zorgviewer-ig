@@ -27,6 +27,7 @@
 <td></td>
 </tr><tr><td></td><td colspan=5>
 <b>Diagnose</b><br/>(SNOMED CT) 195662009 Acute viral pharyngitis (disorder)<br/>
+<b>Einddatum</b><br/>27-4-2022<br/>
 </td></tr>
 <tr><td>&#9660;</td>
 <td>EPS</td>
@@ -36,6 +37,7 @@
 <td></td>
 </tr><tr><td></td><td colspan=5>
 <b>Diagnose</b><br/>(SNOMED CT) 444814009 Viral sinusitis (disorder)<br/>
+<b>Einddatum</b><br/>16-3-2020<br/>
 </td></tr>
 <tr><td>&#9660;</td>
 <td>EPS</td>
@@ -54,6 +56,7 @@
 <td></td>
 </tr><tr><td></td><td colspan=5>
 <b>Diagnose</b><br/>(SNOMED CT) 19169002 Miscarriage in first trimester (disorder)<br/>
+<b>Einddatum</b><br/>24-6-2019<br/>
 </td></tr>
 <tr><td>&#9660;</td>
 <td>EPS</td>
@@ -63,6 +66,7 @@
 <td></td>
 </tr><tr><td></td><td colspan=5>
 <b>Diagnose</b><br/>(SNOMED CT) 156073000 Complete miscarriage (disorder)<br/>
+<b>Einddatum</b><br/>24-6-2019<br/>
 </td></tr>
 <tr><td>&#9660;</td>
 <td>EPS</td>

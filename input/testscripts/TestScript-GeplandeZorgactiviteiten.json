@@ -1,0 +1,163 @@
+{
+  "resourceType": "TestScript",
+  "id": "GeplandeZorgactiviteiten",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/GeplandeZorgactiviteiten",
+  "name": "GeplandeZorgactiviteiten",
+  "title": "Test Geplande zorgactiviteiten",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-GeplandeZorgactiviteiten door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Geplande zorgactiviteiten - ProcedureRequest",
+      "description": "GET [base]/ProcedureRequest?patient=${patientId}&status=active",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "ProcedureRequest",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}&status=active"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where((resourceType='ProcedureRequest' or resourceType='ServiceRequest') and (status='active' or status='draft' or status='requested' or status='received' or status='accepted' or status='in-progress' or status='planned')).exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where((resourceType='ProcedureRequest' or resourceType='ServiceRequest') and (status='active' or status='draft' or status='requested' or status='received' or status='accepted' or status='in-progress' or status='planned')).select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Beoogde datum' gevuld",
+            "expression": "entry.resource.where((resourceType='ProcedureRequest' or resourceType='ServiceRequest') and (status='active' or status='draft' or status='requested' or status='received' or status='accepted' or status='in-progress' or status='planned')).select(occurrencePeriod.select(iif(start.exists() and end.exists(), start.toString() + ' - ' + end.toString(), start | end)) | occurrenceDateTime | occurrenceTiming.repeat.boundsPeriod.select(iif(start.exists() and end.exists(), start.toString() + ' - ' + end.toString(), start | end) | scheduledPeriod.select(iif(start.exists() and end.exists(), start.toString() + ' - ' + end.toString(), start | end)) | scheduledDateTime)).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Activiteit' gevuld",
+            "expression": "entry.resource.where((resourceType='ProcedureRequest' or resourceType='ServiceRequest') and (status='active' or status='draft' or status='requested' or status='received' or status='accepted' or status='in-progress' or status='planned')).select(code.text | code.coding[0].display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Beoogde uitvoerder' gevuld",
+            "expression": "entry.resource.where((resourceType='ProcedureRequest' or resourceType='ServiceRequest') and (status='active' or status='draft' or status='requested' or status='received' or status='accepted' or status='in-progress' or status='planned')).select(performer.display | performerType.coding[0].display | performerType.text | extension('http://nictiz.nl/fhir/StructureDefinition/practitionerrole-reference').valueReference.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Status' gevuld",
+            "expression": "entry.resource.where((resourceType='ProcedureRequest' or resourceType='ServiceRequest') and (status='active' or status='draft' or status='requested' or status='received' or status='accepted' or status='in-progress' or status='planned')).select(status).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Indicatie' gevuld",
+            "expression": "entry.resource.where((resourceType='ProcedureRequest' or resourceType='ServiceRequest') and (status='active' or status='draft' or status='requested' or status='received' or status='accepted' or status='in-progress' or status='planned')).select(reasonCode[0].text | reasonCode[0].coding[0].display | reasonReference.display | reasonReference).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Anatomische locatie' gevuld",
+            "expression": "entry.resource.where((resourceType='ProcedureRequest' or resourceType='ServiceRequest') and (status='active' or status='draft' or status='requested' or status='received' or status='accepted' or status='in-progress' or status='planned')).select(bodySite.text | bodySite.coding[0].display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Lateraliteit' gevuld",
+            "expression": "entry.resource.where((resourceType='ProcedureRequest' or resourceType='ServiceRequest') and (status='active' or status='draft' or status='requested' or status='received' or status='accepted' or status='in-progress' or status='planned')).select(bodySite.extension('http://nictiz.nl/fhir/StructureDefinition/BodySite-Qualifier').valueCodeableConcept.coding[0].display | bodySite.extension('http://nictiz.nl/fhir/StructureDefinition/BodySite-Qualifier').valueCodeableConcept.text).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Aanvrager' gevuld",
+            "expression": "entry.resource.where((resourceType='ProcedureRequest' or resourceType='ServiceRequest') and (status='active' or status='draft' or status='requested' or status='received' or status='accepted' or status='in-progress' or status='planned')).select(requester.agent.display | requester.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Ontvangende organisatie' gevuld",
+            "expression": "entry.resource.where((resourceType='ProcedureRequest' or resourceType='ServiceRequest') and (status='active' or status='draft' or status='requested' or status='received' or status='accepted' or status='in-progress' or status='planned')).select(performer.where(reference.contains('Organization/')).display | extension('http://nictiz.nl/fhir/StructureDefinition/ext-Organization-Reference').valueReference.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Toelichting' gevuld",
+            "expression": "entry.resource.where((resourceType='ProcedureRequest' or resourceType='ServiceRequest') and (status='active' or status='draft' or status='requested' or status='received' or status='accepted' or status='in-progress' or status='planned')).select(note.text.join('\n')).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ],
+  "profile": [
+    {
+      "id": "profile",
+      "reference": [
+        "http://nictiz.nl/fhir/StructureDefinition/zib-PlannedProcedure",
+        "http://nictiz.nl/fhir/StructureDefinition/eoverdracht-PlannedCareActivity"
+      ]
+    }
+  ]
+}

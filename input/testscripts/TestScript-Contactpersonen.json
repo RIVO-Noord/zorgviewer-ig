@@ -1,0 +1,162 @@
+{
+  "resourceType": "TestScript",
+  "id": "Contactpersonen",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/Contactpersonen",
+  "name": "Contactpersonen",
+  "title": "Test Contactpersonen",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-Contactpersonen door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    },
+    {
+      "name": "bsn",
+      "hint": "BSN van Testpatiënt 1"
+    }
+  ],
+  "test": [
+    {
+      "name": "Contactpersonen - Patient 1/2",
+      "description": "GET [base]/Patient?identifier=${bsn}",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Patient",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?identifier=${bsn}"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='Patient' and exists(contact)).contact.exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='Patient' and exists(contact)).contact.select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Rol' gevuld",
+            "expression": "entry.resource.where(resourceType='Patient' and exists(contact)).contact.select(relationship.where(coding.system='urn:oid:2.16.840.1.113883.2.4.3.11.22.472' or coding.system='http://terminology.hl7.org/CodeSystem/v3-RoleClass' or coding.system='http://terminology.hl7.org/CodeSystem/v2-0131').select(text | coding.display)).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Relatie' gevuld",
+            "expression": "entry.resource.where(resourceType='Patient' and exists(contact)).contact.select(relationship.where(coding.system='http://hl7.org/fhir/v3/RoleCode').select(text | coding.display)).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Naam' gevuld",
+            "expression": "entry.resource.where(resourceType='Patient' and exists(contact)).contact.select(name.select(text | given.join(' ') + ' ' + family)).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Telefoonnummer' gevuld",
+            "expression": "entry.resource.where(resourceType='Patient' and exists(contact)).contact.select(telecom.where(system='phone').value).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'E-mail' gevuld",
+            "expression": "entry.resource.where(resourceType='Patient' and exists(contact)).contact.select(telecom.where(system='email').value).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Adres' gevuld",
+            "expression": "entry.resource.where(resourceType='Patient' and exists(contact)).contact.select(address.line.select(iif(getValue().exists(), getValue(), extension.value.join(' '))) + ' ' +  address.postalCode + ' ' + address.city).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contactpersonen - Patient 2/2",
+      "description": "GET [base]/Patient/${patientId}",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Patient",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "/${patientId}"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Patient",
+            "resource": "Patient",
+            "warningOnly": false
+          }
+        }
+      ]
+    }
+  ]
+}

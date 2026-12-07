@@ -6,6 +6,8 @@
 
 **Zorgplatform**
 
+Niet uit Standaard: 1 (vitale gegevens). Wel:
+
 1. Opvragen (search) bloeddruk (BgZ)
 
     `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=http://loinc.org|85354-9`

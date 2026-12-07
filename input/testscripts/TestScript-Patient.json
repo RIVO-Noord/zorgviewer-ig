@@ -1,0 +1,168 @@
+{
+  "resourceType": "TestScript",
+  "id": "Patient",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/Patient",
+  "name": "Patient",
+  "title": "Test Patient",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-Patient door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    },
+    {
+      "name": "bsn",
+      "hint": "BSN van Testpatiënt 1"
+    }
+  ],
+  "test": [
+    {
+      "name": "Patient - Patient 1/2",
+      "description": "GET [base]/Patient?identifier=${bsn}",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Patient",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?identifier=${bsn}"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='Patient').exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Testpatiënt 1: Patiëntgegevens",
+            "expression": "entry.resource.where(resourceType='Patient').where(select(birthDate).where($this.toString().startsWith('1973-02-01')).exists()).exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Testpatiënt 1: Patiëntgegevens (teksten)",
+            "expression": "entry.resource.where(resourceType='Patient').where(select(birthDate).where($this.toString().startsWith('1973-02-01')).exists() and select(name.text).where($this.toString() = 'T.E.S.T. Zorgviewer').exists() and select(birthDate.toDate()).where($this.toString().startsWith('1973-02-01')).exists() and select(identifier.where(system='http://fhir.nl/fhir/NamingSystem/bsn').value).where($this.toString() = '000004881').exists()).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='Patient').select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Naam' gevuld",
+            "expression": "entry.resource.where(resourceType='Patient').select(name.text).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Geboortedatum' gevuld",
+            "expression": "entry.resource.where(resourceType='Patient').select(birthDate).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Leeftijd' gevuld",
+            "expression": "entry.resource.where(resourceType='Patient').select(birthDate.toDate()).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'BSN' gevuld",
+            "expression": "entry.resource.where(resourceType='Patient').select(identifier.where(system='http://fhir.nl/fhir/NamingSystem/bsn').value).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patient - Patient 2/2",
+      "description": "GET [base]/Patient/${patientId}",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Patient",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "/${patientId}"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Patient",
+            "resource": "Patient",
+            "warningOnly": false
+          }
+        }
+      ]
+    }
+  ],
+  "profile": [
+    {
+      "id": "profile",
+      "reference": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/Patient"
+    }
+  ]
+}

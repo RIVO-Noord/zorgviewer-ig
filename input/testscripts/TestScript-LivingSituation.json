@@ -1,0 +1,105 @@
+{
+  "resourceType": "TestScript",
+  "id": "LivingSituation",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/LivingSituation",
+  "name": "LivingSituation",
+  "title": "Test Woonsituatie",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-LivingSituation door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Woonsituatie - Observation",
+      "description": "GET [base]/Observation/$lastn?code=http://snomed.info/sct|365508006&patient=${patientId}",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Observation",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "/$lastn?code=http://snomed.info/sct|365508006&patient=${patientId}"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='Observation' and code.coding.where(code='365508006')).exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and code.coding.where(code='365508006')).select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Datum' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and code.coding.where(code='365508006')).select(effectiveDateTime).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Woningtype' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and code.coding.where(code='365508006')).select(valueCodeableConcept.text | valueCodeableConcept.coding.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Toelichting' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and code.coding.where(code='365508006')).select(comment).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ]
+}

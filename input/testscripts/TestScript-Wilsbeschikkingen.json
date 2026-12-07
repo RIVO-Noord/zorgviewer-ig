@@ -1,0 +1,112 @@
+{
+  "resourceType": "TestScript",
+  "id": "Wilsbeschikkingen",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/Wilsbeschikkingen",
+  "name": "Wilsbeschikkingen",
+  "title": "Test Wilsbeschikkingen",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-Wilsbeschikkingen door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Wilsbeschikkingen - Consent",
+      "description": "GET [base]/Consent?patient=${patientId}&category=http://snomed.info/sct|11341000146107",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Consent",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}&category=http://snomed.info/sct|11341000146107"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.where(code='11341000146107')).exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.where(code='11341000146107')).select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Datum' gevuld",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.where(code='11341000146107')).select(dateTime).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Type' gevuld",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.where(code='11341000146107')).select(category[1].text | category[1].coding.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Toelichting' gevuld",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.where(code='11341000146107')).select(extension('http://nictiz.nl/fhir/StructureDefinition/Comment').valueString).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Document' gevuld",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.where(code='11341000146107')).select(sourceAttachement.data).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ]
+}

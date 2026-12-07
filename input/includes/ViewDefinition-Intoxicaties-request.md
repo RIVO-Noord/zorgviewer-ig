@@ -18,6 +18,8 @@
 
 **CGM**
 
+Niet uit Standaard: 1 (intoxicaties (BgZ)), 2 (alcoholgebruik (BgZ)). Wel:
+
 1. Opvragen (search) intoxicaties (huisartsgegevens)
 
     `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&category=vital-signs`
@@ -39,6 +41,8 @@
     `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=https://referentiemodel.nhg.org/tabellen/nhg-tabel-45-diagnostische-bepalingen|1739`
 
 **Sanday**
+
+Niet uit Standaard: 3 (drugsgebruik (BgZ)), 4 (tabakgebruik (BgZ)). Wel:
 
 1. Opvragen (search) drugsgebruik (huisartsgegevens)
 

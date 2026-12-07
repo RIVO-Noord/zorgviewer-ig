@@ -46,21 +46,28 @@ function searchesForVendor(s, capUrl) {
 
 const vendorName = capUrl => capUrl.split('OntsluitenBronsysteem-').pop();
 
-// Groups for the documentation: first the generic requests, then per vendor only its exceptions (requests not in the
-// generic list). Vendors with identical exceptions share a group.
-// -> [{ vendors: [names], requests: [{type, query, label}] }]
+// Type/id is a read; Type?query and Type/$operation return a Bundle. Pass the query before filling the placeholders.
+const isRead = query => /^\w+\/[^$?]/.test(query);
+
+// Groups for the documentation: first the generic requests, then per vendor only its exceptions: the requests not in
+// the generic list, and the generic ones it doesn't send (dropped: their index in the generic list).
+// Vendors with identical exceptions share a group; vendors without exceptions get none.
+// -> [{ vendors: [names], requests: [{type, query, label}], dropped: [index] }]
 function requestGroups(s) {
-    const groups = [{ vendors: [], requests: s.generic }];
+    const groups = [{ vendors: [], requests: s.generic, dropped: [] }];
     for (const capUrl of Object.keys(s.vendors)) {
-        const requests = searchesForVendor(s, capUrl).filter(r => !s.generic.some(g => g.query === r.query));
-        const key = JSON.stringify(requests.map(r => r.query));
+        const effective = searchesForVendor(s, capUrl);
+        const requests = effective.filter(r => !s.generic.some(g => g.query === r.query));
+        const dropped = s.generic.map((g, i) => effective.some(r => r.query === g.query) ? -1 : i).filter(i => i >= 0);
+        if (!requests.length && !dropped.length) continue;
+        const key = JSON.stringify([requests.map(r => r.query), dropped]);
         const same = groups.find(g => g.key === key);
-        if (same) { same.vendors.push(vendorName(capUrl)); } else { groups.push({ key, vendors: [vendorName(capUrl)], requests }); }
+        if (same) { same.vendors.push(vendorName(capUrl)); } else { groups.push({ key, vendors: [vendorName(capUrl)], requests, dropped }); }
     }
     return groups.map(({ key, ...g }) => g);
 }
 
-module.exports = { searchesFor, searchesForVendor, vendorName, fillPlaceholders, requestGroups };
+module.exports = { searchesFor, searchesForVendor, vendorName, fillPlaceholders, requestGroups, isRead };
 
 if (require.main === module) {
     const assert = require('assert');
@@ -71,7 +78,11 @@ if (require.main === module) {
         'OntsluitenBronsysteem-X': [{ type: 'O', query: 'a' }, { type: 'O', query: 'c' }],
         'OntsluitenBronsysteem-Y': [{ type: 'O', query: 'a' }, { type: 'O', query: 'c' }],
         'OntsluitenBronsysteem-Z': [{ type: 'O', query: 'c' }] } };
-    assert.deepStrictEqual(requestGroups(o).map(g => `${g.vendors}|${g.requests.map(r => r.query)}`), ['|a,b', 'X,Y,Z|c']);
+    // X and Y drop b, Z drops a and b (it overrides type O entirely)
+    assert.deepStrictEqual(requestGroups(o).map(g => `${g.vendors}|${g.requests.map(r => r.query)}|${g.dropped}`), ['|a,b|', 'X,Y|c|1', 'Z|c|0,1']);
+    const same = { generic: [{ type: 'O', query: 'a' }], vendors: { 'OntsluitenBronsysteem-S': [{ type: 'O', query: 'a' }] } };
+    assert.strictEqual(requestGroups(same).length, 1, 'vendor without exceptions gets no group');
+    assert.ok(isRead('Patient/{{context.patientId}}') && !isRead('Observation/$lastn?x=1') && !isRead('Condition?patient=1'));
     const viewDir = path.join(__dirname, '..', 'input', 'images');
     for (const f of fs.readdirSync(viewDir).filter(f => /^ViewDefinition-.+\.json$/.test(f))) {
         const s = searchesFor(JSON.parse(fs.readFileSync(path.join(viewDir, f), 'utf8')));

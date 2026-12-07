@@ -1,0 +1,133 @@
+{
+  "resourceType": "TestScript",
+  "id": "BurgerlijkeStaat",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/BurgerlijkeStaat",
+  "name": "BurgerlijkeStaat",
+  "title": "Test Burgerlijke staat",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-BurgerlijkeStaat door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    },
+    {
+      "name": "bsn",
+      "hint": "BSN van Testpatiënt 1"
+    }
+  ],
+  "test": [
+    {
+      "name": "Burgerlijke staat - Patient 1/2",
+      "description": "GET [base]/Patient?identifier=${bsn}",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Patient",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?identifier=${bsn}"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='Patient').exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='Patient').select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Burgerlijke staat' gevuld",
+            "expression": "entry.resource.where(resourceType='Patient').select(maritalStatus.text | maritalStatus.coding.display).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Burgerlijke staat - Patient 2/2",
+      "description": "GET [base]/Patient/${patientId}",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "read"
+            },
+            "resource": "Patient",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "/${patientId}"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Patient",
+            "resource": "Patient",
+            "warningOnly": false
+          }
+        }
+      ]
+    }
+  ],
+  "profile": [
+    {
+      "id": "profile",
+      "reference": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/BurgerlijkeStaat"
+    }
+  ]
+}

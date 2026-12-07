@@ -1,0 +1,153 @@
+{
+  "resourceType": "TestScript",
+  "id": "LaboratoryTestResult-Sanday",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/LaboratoryTestResult-Sanday",
+  "name": "LaboratoryTestResult-Sanday",
+  "title": "Test Laboratoriumuitslagen (Sanday)",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-LaboratoryTestResult door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem-Sanday"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Laboratoriumuitslagen - Observation",
+      "description": "GET [base]/Observation?patient=${patientId}&category=http://hl7.org/fhir/observation-category|laboratory",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Observation",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}&category=http://hl7.org/fhir/observation-category|laboratory"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='laboratory' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/gp-LaboratoryResult')).exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='laboratory' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/gp-LaboratoryResult')).select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Datum' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='laboratory' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/gp-LaboratoryResult')).select(specimen).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Test' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='laboratory' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/gp-LaboratoryResult')).select(code.text | code.coding[0].display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Testuitslag' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='laboratory' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/gp-LaboratoryResult')).select(valueString | valueQuantity.value.toString() + iif(valueQuantity.unit.exists(),' ' + valueQuantity.unit,'')).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Interpretatie' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='laboratory' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/gp-LaboratoryResult')).select(interpretation.text).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Onder- en bovengrens' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='laboratory' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/gp-LaboratoryResult')).select(iif(referenceRange.low.exists() or referenceRange.high.exists(), iif(referenceRange.low.exists(),referenceRange.low.value.toString(),'') + ' .. ' + iif(referenceRange.high.exists(),referenceRange.high.value.toString(),'') + iif(referenceRange.high.code.exists(),' ' + referenceRange.high.code,''), '')).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Materiaal' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='laboratory' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/gp-LaboratoryResult')).select(specimen).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Status' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='laboratory' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/gp-LaboratoryResult')).select(status).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Commentaar' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='laboratory' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/gp-LaboratoryResult')).select(comment | note.text).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Toelichting materiaal' gevuld",
+            "expression": "entry.resource.where(resourceType='Observation' and (category.coding.code='laboratory' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation' or meta.profile='http://nictiz.nl/fhir/StructureDefinition/gp-LaboratoryResult')).select(specimen).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ],
+  "profile": [
+    {
+      "id": "profile",
+      "reference": "http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation"
+    }
+  ]
+}

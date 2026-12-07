@@ -17,6 +17,8 @@ Setup:
 - `updateigex.js`: Synchronizes the Implementation Guide (`zorgviewer-ig.json`) with example resources from the examples directory.
 - `updateviewmd.js`: Generates Markdown documentation for views based on FHIR examples and ViewDefinitions.
 
+Data requirements (Library resources), the generated request/test case includes and the TestScripts: see [DESIGN-data-requirements.md](DESIGN-data-requirements.md).
+
 ## Usage
 
 ### updateviewmd.js

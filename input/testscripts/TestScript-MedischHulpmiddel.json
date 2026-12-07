@@ -1,0 +1,132 @@
+{
+  "resourceType": "TestScript",
+  "id": "MedischHulpmiddel",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/MedischHulpmiddel",
+  "name": "MedischHulpmiddel",
+  "title": "Test Medische hulpmiddelen",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-MedischHulpmiddel door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Medische hulpmiddelen - DeviceUseStatement",
+      "description": "GET [base]/DeviceUseStatement?patient=${patientId}",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "DeviceUseStatement",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='DeviceUseStatement').exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='DeviceUseStatement').select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Datum' gevuld",
+            "expression": "entry.resource.where(resourceType='DeviceUseStatement').select(whenUsed.select(iif(start.exists() and end.exists(), start.toString() + ' - ' + end.toString(), start | end))).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Hulpmiddel' gevuld",
+            "expression": "entry.resource.where(resourceType='DeviceUseStatement').select(device.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Indicatie' gevuld",
+            "expression": "entry.resource.where(resourceType='DeviceUseStatement').select(indication[0].display | indication[0].text).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Anatomische locatie' gevuld",
+            "expression": "entry.resource.where(resourceType='DeviceUseStatement').select(bodySite.text | bodySite.coding[0].display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Lateraliteit' gevuld",
+            "expression": "entry.resource.where(resourceType='DeviceUseStatement').select(bodySite.extension('http://nictiz.nl/fhir/StructureDefinition/BodySite-Qualifier').valueCodeableConcept.coding[0].display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Toelichting' gevuld",
+            "expression": "entry.resource.where(resourceType='DeviceUseStatement').select(note[0].text).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ],
+  "profile": [
+    {
+      "id": "profile",
+      "reference": "http://nictiz.nl/fhir/StructureDefinition/zib-MedicalDevice"
+    }
+  ]
+}

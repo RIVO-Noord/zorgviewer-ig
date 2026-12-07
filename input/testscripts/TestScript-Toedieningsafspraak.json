@@ -1,0 +1,154 @@
+{
+  "resourceType": "TestScript",
+  "id": "Toedieningsafspraak",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/Toedieningsafspraak",
+  "name": "Toedieningsafspraak",
+  "title": "Test Toedieningsafspraak",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-Toedieningsafspraak door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Toedieningsafspraak - MedicationDispense",
+      "description": "GET [base]/MedicationDispense?category=http://snomed.info/sct|422037009&_include=MedicationDispense:medication&patient=${patientId}",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "MedicationDispense",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?category=http://snomed.info/sct|422037009&_include=MedicationDispense:medication&patient=${patientId}"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='MedicationDispense').exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='MedicationDispense').select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Start' gevuld",
+            "expression": "entry.resource.where(resourceType='MedicationDispense').select(extension('http://nictiz.nl/fhir/StructureDefinition/ext-TimeInterval.Period').valuePeriod.start).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Eind' gevuld",
+            "expression": "entry.resource.where(resourceType='MedicationDispense').select(extension('http://nictiz.nl/fhir/StructureDefinition/ext-TimeInterval.Period').valuePeriod.end).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Medicatie' gevuld",
+            "expression": "entry.resource.where(resourceType='MedicationDispense').select(medication.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Dosering & instructies' gevuld",
+            "expression": "entry.resource.where(resourceType='MedicationDispense').select(extension('http://nictiz.nl/fhir/StructureDefinition/ext-RenderedDosageInstruction').valueString | dosageInstruction.text).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Toedieningsweg' gevuld",
+            "expression": "entry.resource.where(resourceType='MedicationDispense').select(iif(exists(dosageInstruction.route.text), dosageInstruction.route.text, dosageInstruction.route.coding.display)).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Stop type' gevuld",
+            "expression": "entry.resource.where(resourceType='MedicationDispense').select('').exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Medicatie vorm' gevuld",
+            "expression": "entry.resource.where(resourceType='MedicationDispense').select(medication).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Afspraakdatum' gevuld",
+            "expression": "entry.resource.where(resourceType='MedicationDispense').select(extension('http://nictiz.nl/fhir/StructureDefinition/ext-AdministrationAgreement.AdministrationAgreementDateTime').valueDateTime).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Verstrekker' gevuld",
+            "expression": "entry.resource.where(resourceType='MedicationDispense').select(performer.actor.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Type' gevuld",
+            "expression": "entry.resource.where(resourceType='MedicationDispense').select('toedieningsafspraak').exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ]
+}

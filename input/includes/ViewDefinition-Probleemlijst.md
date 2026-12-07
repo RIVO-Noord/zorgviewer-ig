@@ -46,6 +46,13 @@
 <td>Meerdere codes mogelijk.<br/>Ignore NullFlavor.<br/>Lookup system label middels <code>&lt;terminologie-base&gt;/CodeSystem?url=&lt;.system&gt;</code> en gebruik dan <code>.display</code><br/>Zie voor labels: <a href='ValueSet-CodeSystems.html'>ValueSet-CodeSystems</a></td>
 </tr>
 <tr style="background-color:#b4c7e7">
+<td>+Einddatum</td>
+<td><samp>abatementDateTime | abatementPeriod.end</samp></td>
+<td><code>date</code></td>
+<td>ProbleemEindDatum</td>
+<td></td>
+</tr>
+<tr style="background-color:#b4c7e7">
 <td>+Toelichting</td>
 <td><samp>note.text</samp></td>
 <td><code>string</code></td>
@@ -117,6 +124,13 @@
 <td><code>string</code></td>
 <td><i>nvt</i></td>
 <td>Zie voor labels: <a href='ValueSet-ProbleemStatus.html'>ValueSet-ProbleemStatus</a></td>
+</tr>
+<tr style="background-color:#b4c7e7">
+<td>+Einddatum</td>
+<td><samp>diagnosis.condition.resolve().select(abatementDateTime | abatementPeriod.end)</samp></td>
+<td><code>date</code></td>
+<td>ProbleemEindDatum</td>
+<td></td>
 </tr>
 <tr style="background-color:#b4c7e7">
 <td>+Toelichting</td>

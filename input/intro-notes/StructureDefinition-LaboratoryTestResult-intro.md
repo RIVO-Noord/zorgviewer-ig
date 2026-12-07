@@ -22,7 +22,7 @@
 {% include ViewDefinition-LaboratoryTestResult-request.md %}
 
 <blockquote class="stu-note" markdown="1">
-N.B. Alleen klinische chemie resultaten zijn op dit moment beschikbaar.
+N.B. Sanday: alleen klinische chemie resultaten zijn op dit moment beschikbaar.
 </blockquote>
 
 {% include bronsysteem-herkennen.md %}

@@ -11,7 +11,7 @@
 | Datum | 2012-11-15 |
 | Diagnose | Kortademigheid |
 | Status | Niet actueel |
-| Toelichting | _{geen vaste waarde}_ |
+| Toelichting | _{geen}_ |
 {: .grid .table-striped}
 
 | Testpatiënt 1 | Problemen (incl. diagnoses) - status inactief, met einddatum |

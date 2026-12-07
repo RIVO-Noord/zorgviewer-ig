@@ -1,0 +1,147 @@
+{
+  "resourceType": "TestScript",
+  "id": "Behandelaanwijzingen",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/Behandelaanwijzingen",
+  "name": "Behandelaanwijzingen",
+  "title": "Test Behandelaanwijzingen",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-Behandelaanwijzingen door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Behandelaanwijzingen - Consent",
+      "description": "GET [base]/Consent?patient=${patientId}&category=http://snomed.info/sct|11291000146105",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Consent",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}&category=http://snomed.info/sct|11291000146105"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.last().code='11291000146105').exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.last().code='11291000146105').select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Datum' gevuld",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.last().code='11291000146105').select(period.start).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Behandeling' gevuld",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.last().code='11291000146105').select(extension('http://nictiz.nl/fhir/StructureDefinition/zib-TreatmentDirective-Treatment').valueCodeableConcept.coding[0].display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Behandeling toegestaan' gevuld",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.last().code='11291000146105').select(modifierExtension.where(url='http://nictiz.nl/fhir/StructureDefinition/zib-TreatmentDirective-TreatmentPermitted').valueCodeableConcept.coding.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Beperkingen' gevuld",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.last().code='11291000146105').select(except.extension('http://nictiz.nl/fhir/StructureDefinition/zib-TreatmentDirective-Restrictions').value).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Geverifieerd bij' gevuld",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.last().code='11291000146105').select(extension('http://nictiz.nl/fhir/StructureDefinition/zib-TreatmentDirective-Verification').extension('VerifiedWith').valueCodeableConcept.text.join(' & ')).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Toelichting' gevuld",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.last().code='11291000146105').select(extension.where(url='http://nictiz.nl/fhir/StructureDefinition/Comment').valueString).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Categorie' gevuld",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.last().code='11291000146105').select(category.coding.display.join(' & ')).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '(status)' gevuld",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.last().code='11291000146105').select(status).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '(Groep)' gevuld",
+            "expression": "entry.resource.where(resourceType='Consent' and category.coding.last().code='11291000146105').select(extension('http://nictiz.nl/fhir/StructureDefinition/zib-TreatmentDirective-Treatment').valueCodeableConcept.coding[0].code).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ]
+}

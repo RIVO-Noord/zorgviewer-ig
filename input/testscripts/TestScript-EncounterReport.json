@@ -1,0 +1,118 @@
+{
+  "resourceType": "TestScript",
+  "id": "EncounterReport",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/EncounterReport",
+  "name": "EncounterReport",
+  "title": "Test Huisarts SOEP verslagen",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-EncounterReport door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Huisarts SOEP verslagen - Composition",
+      "description": "GET [base]/Composition?patient=${patientId}&type=http://loinc.org|67781-5",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Composition",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}&type=http://loinc.org|67781-5"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='Composition' and type.coding.code='67781-5').exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='Composition' and type.coding.code='67781-5').select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Datum' gevuld",
+            "expression": "entry.resource.where(resourceType='Composition' and type.coding.code='67781-5').select(date).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Titel' gevuld",
+            "expression": "entry.resource.where(resourceType='Composition' and type.coding.code='67781-5').select(title).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Auteur' gevuld",
+            "expression": "entry.resource.where(resourceType='Composition' and type.coding.code='67781-5').select(author.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Regels' gevuld",
+            "expression": "entry.resource.where(resourceType='Composition' and type.coding.code='67781-5').select(section.select('(' + code.coding.code + ') ' + text.`div`.replaceMatches('<[^>]*>', '')).join('\n')).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ],
+  "profile": [
+    {
+      "id": "profile",
+      "reference": "http://nictiz.nl/fhir/StructureDefinition/gp-EncounterReport"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "resourceType": "TestScript",
+  "id": "Flag",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/Flag",
+  "name": "Flag",
+  "title": "Test Alerts / Waarschuwingen",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-Flag door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Alerts / Waarschuwingen - Flag",
+      "description": "GET [base]/Flag?patient=${patientId}",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Flag",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='Flag' and status!='entered-in-error').exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='Flag' and status!='entered-in-error').select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Datum' gevuld",
+            "expression": "entry.resource.where(resourceType='Flag' and status!='entered-in-error').select(period.select(iif(start.exists() and end.exists(), start.toString() + ' - ' + end.toString(), start | end))).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Voor(1)' gevuld",
+            "expression": "entry.resource.where(resourceType='Flag' and status!='entered-in-error').select(extension.where('http://hl7.org/fhir/StructureDefinition/flag-detail').valueReference).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Voor(2)' gevuld",
+            "expression": "entry.resource.where(resourceType='Flag' and status!='entered-in-error').select(code.text | code.coding[0].display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Voor(3)' gevuld",
+            "expression": "entry.resource.where(resourceType='Flag' and status!='entered-in-error').select(extension('http://hl7.org/fhir/StructureDefinition/flag-detail').valueReference.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Categorie' gevuld",
+            "expression": "entry.resource.where(resourceType='Flag' and status!='entered-in-error').select(iif(exists(category.text),category.text,category.coding.display)).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Status' gevuld",
+            "expression": "entry.resource.where(resourceType='Flag' and status!='entered-in-error').select(extension('http://hl7.org/fhir/StructureDefinition/flag-detail').valueReference).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ],
+  "profile": [
+    {
+      "id": "profile",
+      "reference": "http://nictiz.nl/fhir/StructureDefinition/zib-Alert"
+    }
+  ]
+}

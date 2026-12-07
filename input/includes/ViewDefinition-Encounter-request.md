@@ -6,6 +6,8 @@
 
 **Sanday**
 
+Niet uit Standaard: 1 (contacten inclusief ziekenhuis opnames). Wel:
+
 1. Opvragen (search) afspraken (Sanday)
 
     `GET <ontsluiten-bronsysteem-base>/Encounter?patient=<fhir_patient_id>`

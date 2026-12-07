@@ -1,0 +1,214 @@
+{
+  "resourceType": "TestScript",
+  "id": "ContactenAfspraken",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/ContactenAfspraken",
+  "name": "ContactenAfspraken",
+  "title": "Test Contacten en Afspraken",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-ContactenAfspraken door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Contacten en Afspraken - Encounter",
+      "description": "GET [base]/Encounter?patient=${patientId}&class=http://hl7.org/fhir/v3/ActCode|IMP,http://hl7.org/fhir/v3/ActCode|ACUTE,http://hl7.org/fhir/v3/ActCode|NONAC,http://hl7.org/fhir/v3/ActCode|AMB",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Encounter",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}&class=http://hl7.org/fhir/v3/ActCode|IMP,http://hl7.org/fhir/v3/ActCode|ACUTE,http://hl7.org/fhir/v3/ActCode|NONAC,http://hl7.org/fhir/v3/ActCode|AMB"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='Encounter').exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='Encounter').select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Datum' gevuld",
+            "expression": "entry.resource.where(resourceType='Encounter').select(period.select(iif(start.exists() and end.exists(), start.toString() + ' - ' + end.toString(), start | end))).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Met' gevuld",
+            "expression": "entry.resource.where(resourceType='Encounter').select(participant.individual.select(display | extension('http://nictiz.nl/fhir/StructureDefinition/practitionerrole-reference').valueReference.display).join('\n')).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Locatie' gevuld",
+            "expression": "entry.resource.where(resourceType='Encounter').select(location.location.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Status' gevuld",
+            "expression": "entry.resource.where(resourceType='Encounter').select(status).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Type' gevuld",
+            "expression": "entry.resource.where(resourceType='Encounter').select(class.display + iif(exists(type), ' ' + (type.text | type.coding.display), '')).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Reden' gevuld",
+            "expression": "entry.resource.where(resourceType='Encounter').select(episodeOfCare.display | reason.text | diagnosis.condition.display).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contacten en Afspraken - Appointment",
+      "description": "GET [base]/Appointment?patient=${patientId}&status=booked,pending,proposed",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Appointment",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}&status=booked,pending,proposed"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='Appointment' and (status='proposed' or status='pending' or status='booked')).exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='Appointment' and (status='proposed' or status='pending' or status='booked')).select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Datum' gevuld",
+            "expression": "entry.resource.where(resourceType='Appointment' and (status='proposed' or status='pending' or status='booked')).select(iif(start.exists() and end.exists(), start.toString() + ' - ' + end.toString(), start | end)).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Met' gevuld",
+            "expression": "entry.resource.where(resourceType='Appointment' and (status='proposed' or status='pending' or status='booked')).select(participant.actor.where(reference.contains('Practitioner/')).select(display | extension('http://nictiz.nl/fhir/StructureDefinition/practitionerrole-reference').valueReference.display).join('\n')).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Locatie' gevuld",
+            "expression": "entry.resource.where(resourceType='Appointment' and (status='proposed' or status='pending' or status='booked')).select(participant.actor.where(reference.contains('Location/'))[0].display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Status' gevuld",
+            "expression": "entry.resource.where(resourceType='Appointment' and (status='proposed' or status='pending' or status='booked')).select(status).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Type' gevuld",
+            "expression": "entry.resource.where(resourceType='Appointment' and (status='proposed' or status='pending' or status='booked')).select(appointmentType.coding.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Reden' gevuld",
+            "expression": "entry.resource.where(resourceType='Appointment' and (status='proposed' or status='pending' or status='booked')).select(reason.text | indication.display).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ]
+}
