@@ -57,5 +57,13 @@
 <td>Toelichting</td>
 <td></td>
 </tr>
+<tr style="background-color:#8faadc; color:white"><th colspan="5">DETAILS</th></tr>
+<tr>
+<td>+Hulpmiddel toelichting</td>
+<td><samp>device.note.text</samp></td>
+<td><code>string</code></td>
+<td>Product</td>
+<td></td>
+</tr> 
 </tbody>
 </table>
