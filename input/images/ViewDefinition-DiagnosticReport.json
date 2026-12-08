@@ -51,7 +51,7 @@
           "tag": [ { "name": "Zib element", "value": "nvt" } ]
         },
         {
-          "path": "'<table>' + result.select('<tr valign=\"top\"><td style=\"white-space: nowrap\">' + display.substring(15) + '</td><td>' + resolve().select(valueString.replace('\n','<br>') | valueQuantity.value.toString() + iif(valueQuantity.unit.exists(),' ' + valueQuantity.unit,'')) + '</td></tr>').join('\n') + '</table>'",
+          "path": "'<table>' + result.select('<tr valign=\"top\"><td style=\"white-space: nowrap\">' + display.substring(15) + '</td><td>' + resolve().select(valueString.replace('\n','<br>') | iif(valueQuantity.comparator.exists(),valueQuantity.comparator,'') + valueQuantity.value.toString() + iif(valueQuantity.unit.exists(),' ' + valueQuantity.unit,'')) + '</td></tr>').join('\n') + '</table>'",
           "name": "+Componenten",
           "description": "",
           "type": "string",

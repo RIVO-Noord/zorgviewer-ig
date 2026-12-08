@@ -121,7 +121,7 @@
 <td>final</td>
 </tr><tr><td></td><td colspan=7>
 <b>Componenten</b><br/><table><tr valign="top"><td style="white-space: nowrap">BJ EIWIT (URINEPORTIE)</td><td>3</td></tr>
-<tr valign="top"><td style="white-space: nowrap">BJ PROTEIN (URINEPORTIE)</td><td>20 mg/L</td></tr>
+<tr valign="top"><td style="white-space: nowrap">BJ PROTEIN (URINEPORTIE)</td><td><20 mg/L</td></tr>
 <tr valign="top"><td style="white-space: nowrap">EIWIT TOTAAL (URINEPORTIE)</td><td>2 g/L</td></tr></table><br/>
 </td></tr>
 <tr><td>&#9660;</td>
