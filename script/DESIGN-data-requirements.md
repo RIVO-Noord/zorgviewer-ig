@@ -37,7 +37,7 @@ Every view (ViewDefinition in `input/images`) needs a set of FHIR search request
 
 - `searchesFor(viewDef)` → `{ generic: [...], vendors: { capabilityUrl: [...] } }`. A missing Library or a missing query pattern is an error.
 - `searchesForVendor(s, capUrl)`: the vendor's own requests, plus the generic ones **for resource types the vendor doesn't cover**. A vendor Library overrides whole resource types, not single requests: if it has one `Observation` request, all generic `Observation` requests are dropped for that vendor.
-- `requestGroups(s)` (for the docs): the generic list first ("Standaard"), then per vendor only its differences: the standard requests it doesn't send ("Niet uit Standaard: 3 (...)") and its extra requests. Vendors with the same differences share a group; vendors without differences get none.
+- `requestGroups(s)` (for the docs): the generic list first ("Standaard"), then a section per vendor with only its extra requests. Vendors with the same differences share a section (header lists them, comma separated); vendors without differences get none. Consecutive requests with the same label share one title.
 
 ### Generated outputs
 

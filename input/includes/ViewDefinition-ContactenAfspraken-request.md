@@ -1,17 +1,21 @@
-**Standaard**
+#### Standaard
 
-1. Opvragen (search) contacten inclusief ziekenhuis opnames
+**Contacten inclusief ziekenhuis opnames**
 
-    `GET <ontsluiten-bronsysteem-base>/Encounter?patient=<fhir_patient_id>&class=http://hl7.org/fhir/v3/ActCode|IMP,http://hl7.org/fhir/v3/ActCode|ACUTE,http://hl7.org/fhir/v3/ActCode|NONAC,http://hl7.org/fhir/v3/ActCode|AMB`
+```
+GET <ontsluiten-bronsysteem-base>/Encounter?patient=<fhir_patient_id>&class=http://hl7.org/fhir/v3/ActCode|IMP,http://hl7.org/fhir/v3/ActCode|ACUTE,http://hl7.org/fhir/v3/ActCode|NONAC,http://hl7.org/fhir/v3/ActCode|AMB
+```
 
-2. Opvragen (search) afspraken (BgZ)
+**Afspraken (BgZ)**
 
-    `GET <ontsluiten-bronsysteem-base>/Appointment?patient=<fhir_patient_id>&status=booked,pending,proposed`
+```
+GET <ontsluiten-bronsysteem-base>/Appointment?patient=<fhir_patient_id>&status=booked,pending,proposed
+```
 
-**Sanday**
+#### Sanday
 
-Niet uit Standaard: 1 (contacten inclusief ziekenhuis opnames). Wel:
+**Afspraken (Sanday)**
 
-1. Opvragen (search) afspraken (Sanday)
-
-    `GET <ontsluiten-bronsysteem-base>/Encounter?patient=<fhir_patient_id>`
+```
+GET <ontsluiten-bronsysteem-base>/Encounter?patient=<fhir_patient_id>
+```

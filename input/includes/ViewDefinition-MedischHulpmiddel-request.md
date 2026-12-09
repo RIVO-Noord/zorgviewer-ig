@@ -1,3 +1,5 @@
-1. Opvragen (search) deviceusestatements
+**Deviceusestatements**
 
-    `GET <ontsluiten-bronsysteem-base>/DeviceUseStatement?patient=<fhir_patient_id>`
+```
+GET <ontsluiten-bronsysteem-base>/DeviceUseStatement?patient=<fhir_patient_id>
+```

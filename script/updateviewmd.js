@@ -5,7 +5,7 @@ const fhirpath_stu3_model = require('fhirpath/fhir-context/stu3');
 const { dosageToNLString } = require('./dosage');
 const dosageToString = require('./dosage').dosageToString;
 const dosageToStringGemini = require('./dosage').dosageToStringGemini;
-const { searchesFor, fillPlaceholders, requestGroups, isRead } = require('./datarequirements');
+const { searchesFor, fillPlaceholders, requestGroups } = require('./datarequirements');
 
 const viewDefPath = "../input/images/";
 const mdPath = "../input/includes/";
@@ -205,16 +205,18 @@ fs.readdirSync(viewDefPath).forEach(file => {
         const branches = viewDef.select.flatMap(s => [s, ...(s.unionAll || [])]).filter(b => b.forEach);
 
         // Request section from the Library data requirements; same source as the TestScripts
-        const toGet = s => `\`GET <ontsluiten-bronsysteem-base>/${fillPlaceholders(s, n => ({ patientId: '<fhir_patient_id>', bsn: '<BSN>' })[n] || `<${n}>`)}\``;
+        const toGet = s => '```\nGET <ontsluiten-bronsysteem-base>/' + fillPlaceholders(s, n => ({ patientId: '<fhir_patient_id>', bsn: '<BSN>' })[n] || `<${n}>`) + '\n```';
         const searches = searchesFor(viewDef);
-        const toItems = reqs => reqs.map((r, i) =>
-            `${i + 1}. Opvragen (${isRead(r.query) ? 'read' : 'search'}) ${r.label}\n\n    ${toGet(r.query)}`);
+        // Consecutive requests with the same label share one bold title
+        const toItems = reqs => reqs.flatMap((r, i) => [
+            ...(r.label === reqs[i - 1]?.label ? [] : [`**${r.label.charAt(0).toUpperCase()}${r.label.slice(1)}**`]),
+            toGet(r.query)
+        ]);
         const groups = requestGroups(searches);
-        // Without vendor exceptions just the list; otherwise a 'Standaard' group and a group per (set of) vendor(s)
-        // with the standard requests it doesn't send and its own extra requests
+        // Without vendor exceptions just the list; otherwise a 'Standaard' section and a section per (set of) vendor(s)
+        // with only its own extra requests
         const md_req = groups.length === 1 ? toItems(groups[0].requests) : groups.flatMap(g => [
-            g.vendors.length ? `**${g.vendors.join(' / ')}**` : '**Standaard**',
-            ...(g.dropped.length ? [`Niet uit Standaard: ${g.dropped.map(i => `${i + 1} (${groups[0].requests[i].label})`).join(', ')}${g.requests.length ? '. Wel:' : ''}`] : []),
+            `#### ${g.vendors.length ? g.vendors.join(', ') : 'Standaard'}`,
             ...toItems(g.requests)
         ]);
         writeOrRemove(path.join(mdPath, `${viewDef.id}-request.md`), md_req.length ? md_req.join('\n\n') + '\n' : '');

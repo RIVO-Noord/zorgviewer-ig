@@ -1,13 +1,15 @@
-**Standaard**
+#### Standaard
 
-1. Opvragen (search) allergieën en intoleranties
+**Allergieën en intoleranties**
 
-    `GET <ontsluiten-bronsysteem-base>/AllergyIntolerance?patient=<fhir_patient_id>`
+```
+GET <ontsluiten-bronsysteem-base>/AllergyIntolerance?patient=<fhir_patient_id>
+```
 
-**CGM / Sanday**
+#### CGM, Sanday
 
-Niet uit Standaard: 1 (allergieën en intoleranties). Wel:
+**Allergieën en intoleranties, alleen medicatie categorie**
 
-1. Opvragen (search) allergieën en intoleranties, alleen medicatie categorie
-
-    `GET <ontsluiten-bronsysteem-base>/AllergyIntolerance?patient=<fhir_patient_id>&category=medication`
+```
+GET <ontsluiten-bronsysteem-base>/AllergyIntolerance?patient=<fhir_patient_id>&category=medication
+```
