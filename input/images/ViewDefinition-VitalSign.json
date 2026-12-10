@@ -4,8 +4,10 @@
   "id": "ViewDefinition-VitalSign",
   "title": "Vitale gegevens",
   "extension": [
-    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/data-requirements", "valueUri": "http://fhir.hl7.nl/zorgviewer/Library/VitalSign-Zorgplatform" },
-    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/data-requirements", "valueUri": "http://fhir.hl7.nl/zorgviewer/Library/VitalSign" }
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "bloeddruk (BgZ)" }, { "url": "query", "valueString": "Observation?patient={{context.patientId}}&code=http://loinc.org|85354-9" }, { "url": "capability", "valueUri": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem-Zorgplatform" }] },
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "gewicht (BgZ)" }, { "url": "query", "valueString": "Observation?patient={{context.patientId}}&code=http://loinc.org|29463-7" }, { "url": "capability", "valueUri": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem-Zorgplatform" }] },
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "lengte (BgZ)" }, { "url": "query", "valueString": "Observation?patient={{context.patientId}}&code=http://loinc.org|8302-2,http://loinc.org|8306-3,http://loinc.org|8308-9" }, { "url": "capability", "valueUri": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem-Zorgplatform" }] },
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "vitale gegevens" }, { "url": "query", "valueString": "Observation?patient={{context.patientId}}&category=vital-signs" }] }
   ],
   "select": [
     {

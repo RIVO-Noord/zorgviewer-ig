@@ -204,7 +204,7 @@ fs.readdirSync(viewDefPath).forEach(file => {
 
         const branches = viewDef.select.flatMap(s => [s, ...(s.unionAll || [])]).filter(b => b.forEach);
 
-        // Request section from the Library data requirements; same source as the TestScripts
+        // Request section from the view-request extensions; same source as the TestScripts
         const toGet = s => '```\nGET <ontsluiten-bronsysteem-base>/' + fillPlaceholders(s, n => ({ patientId: '<fhir_patient_id>', bsn: '<BSN>' })[n] || `<${n}>`) + '\n```';
         const searches = searchesFor(viewDef);
         // Consecutive requests with the same label share one bold title
@@ -284,7 +284,7 @@ function doColumn(column, md) {
     md.push(`<td>${column.description || ""}</td>`);
 }
 
-// An empty result removes the file, so a dropped Library or fixture doesn't leave a stale include behind
+// An empty result removes the file, so a dropped request or fixture doesn't leave a stale include behind
 function writeOrRemove(filePath, content) {
     if (content) {
         fs.writeFileSync(filePath, content);

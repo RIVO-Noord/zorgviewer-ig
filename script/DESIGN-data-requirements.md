@@ -20,33 +20,32 @@ Every view (ViewDefinition in `input/images`) needs a set of FHIR search request
 ## Non-goals
 
 - Running the TestScripts. This change only generates them; the test engine and the test environment are out of scope.
-- Changing what the views show or which requests they make. The Libraries hold the existing requests.
+- Changing what the views show or which requests they make. The view-request extensions hold the existing requests.
 
 ## Design
 
 ### Data model
 
-- **Library per view** (`input/resources/Library-<view>.json`, type `module-definition`). Each `dataRequirement` is one request:
-  - `type`: the resource type it returns;
-  - extension `cqf-fhirQueryPattern` (standard): the exact query, e.g. `Observation?patient={{context.patientId}}&code=...`. Placeholders are `{{context.patientId}}` and `{{context.bsn}}`;
-  - extension `request-label` (new, `StructureDefinition-request-label.json`): a short description for the docs, because STU3 `DataRequirement` has no label.
-- **Vendor Library** (`Library-<view>-<vendor>.json`): same shape, plus `relatedArtifact` `depends-on` pointing to `CapabilityStatement/OntsluitenBronsysteem-<vendor>`. It holds that vendor's deviating requests.
-- **ViewDefinition → Libraries**: extension `data-requirements` (new, `StructureDefinition-data-requirements.json`, `valueUri`, repeatable) on the ViewDefinition, one per Library (generic and vendor).
+- **view-request extension on the ViewDefinition** (`StructureDefinition-view-request.json`, repeatable), one per request, with sub-extensions:
+  - `query` (required): the exact query, e.g. `Observation?patient={{context.patientId}}&code=...`. Placeholders are `{{context.patientId}}` and `{{context.bsn}}`. The resource type is the start of the query;
+  - `label`: a short description for the docs;
+  - `capability`: an `OntsluitenBronsysteem-<vendor>` CapabilityStatement. Makes it a deviating request for that vendor; without it the request is generic.
+- The requests used to live in one Library per view (plus one per vendor) that the view pointed to. They moved onto the ViewDefinition because only the scripts in this folder read them: one file per view instead of a view plus a Library per vendor, and no naming glue between them. SQL on FHIR leaves fetching the data out of scope, so the extension fills a gap rather than bending the spec.
 
 ### Resolving requests (`script/datarequirements.js`)
 
-- `searchesFor(viewDef)` → `{ generic: [...], vendors: { capabilityUrl: [...] } }`. A missing Library or a missing query pattern is an error.
-- `searchesForVendor(s, capUrl)`: the vendor's own requests, plus the generic ones **for resource types the vendor doesn't cover**. A vendor Library overrides whole resource types, not single requests: if it has one `Observation` request, all generic `Observation` requests are dropped for that vendor.
+- `searchesFor(viewDef)` → `{ generic: [...], vendors: { capabilityUrl: [...] } }`. A request without a query, or with a `capability` that isn't an OntsluitenBronsysteem CapabilityStatement, is an error.
+- `searchesForVendor(s, capUrl)`: the vendor's own requests, plus the generic ones **for resource types the vendor doesn't cover**. A vendor's requests override whole resource types, not single requests: if it has one `Observation` request, all generic `Observation` requests are dropped for that vendor.
 - `requestGroups(s)` (for the docs): the generic list first ("Standaard"), then a section per vendor with only its extra requests. Vendors with the same differences share a section (header lists them, comma separated); vendors without differences get none. Consecutive requests with the same label share one title.
 
 ### Generated outputs
 
 | Output | Script | Source | Committed |
 |---|---|---|---|
-| `input/includes/ViewDefinition-<view>-request.md`: numbered list of `GET` requests, grouped by "Standaard" and vendor when vendors differ. Included by the intro-notes, replacing the hand-written lists. | `updateviewmd.js` | Libraries | yes |
+| `input/includes/ViewDefinition-<view>-request.md`: numbered list of `GET` requests, grouped by "Standaard" and vendor when vendors differ. Included by the intro-notes, replacing the hand-written lists. | `updateviewmd.js` | ViewDefinition (view-request) | yes |
 | `input/includes/ViewDefinition-<view>-testcases.md`: one table per row the view produces for the fixture, without `Bron`, `(...)` and time-dependent (`leeftijd()`) columns. An empty main column shows "geen vaste waarde" (tester picks it), an empty detail (`+`) column "geen". Included by `testcases.md`. | `updateviewmd.js` | `input/testdata/Bundle-*.json` | yes |
 | `input/includes/ViewDefinition-<view>-ui.md`: wireframe with example rows. Now skips `input/examples/_*`, so views that only had local examples show "Geen voorbeelden beschikbaar". | `updateviewmd.js` | `input/examples` | yes |
-| `input/testscripts/TestScript-<view>[-<vendor>].json` | `viewdef-to-testscript.js` (`npm run testscripts`) | ViewDefinition, Libraries, fixture, CapabilityStatements | see open questions |
+| `input/testscripts/TestScript-<view>[-<vendor>].json` | `viewdef-to-testscript.js` (`npm run testscripts`) | ViewDefinition, fixture, CapabilityStatements | see open questions |
 
 The generated includes are committed because CI only runs the IG Publisher.
 
@@ -56,7 +55,7 @@ The generated includes are committed because CI only runs the IG Publisher.
 
 ### TestScripts
 
-Per view: one generic TestScript, plus one per vendor with its own Library. Each request becomes one test:
+Per view: one generic TestScript, plus one per vendor with its own requests. Each request becomes one test:
 
 - operation `read` (query `Type/id`) or `search` (also `Type/$operation`), with `${patientId}` / `${bsn}` as variables;
 - asserts: HTTP 200, response type (Bundle or the resource), and "the Bundle contains rows for this view" (`forEach` exists). That last one is a warning only when the view splits a resource type over several requests;
@@ -67,7 +66,7 @@ Per view: one generic TestScript, plus one per vendor with its own Library. Each
 
 Column paths with custom functions (`lookup`, `translate`, `leeftijd`, `resolve`) are cut off before the function, since a test engine doesn't know them. Paths with ViewDefinition constants (`%`), or that don't parse after cutting, aren't tested.
 
-**Self-check** when generating: every fixture assert must pass on the fixture itself (error), and every column assert is tried against `input/examples` (warning if no example fills it). Requests with no matching `forEach` in the view, and vendor Libraries for unknown CapabilityStatements, are errors. Any error makes the run exit with code 1. Generic and vendor TestScripts are both checked; `input/testscripts` is cleared first.
+**Self-check** when generating: every fixture assert must pass on the fixture itself (error), and every column assert is tried against `input/examples` (warning if no example fills it). Requests with no matching `forEach` in the view, and vendor requests for unknown CapabilityStatements, are errors. Any error makes the run exit with code 1. Generic and vendor TestScripts are both checked; `input/testscripts` is cleared first.
 
 ### Build
 
@@ -75,7 +74,7 @@ The local, non-anonymized originals live in `_local/examples` (gitignored), outs
 
 ## Acceptance criteria
 
-- Every ViewDefinition with requests links its Libraries; `node datarequirements.js` runs without errors and lists the counts per view.
+- Every ViewDefinition with requests carries them as view-request extensions; `node datarequirements.js` runs without errors and lists the counts per view.
 - `npm run updateviewmd` regenerates the `-request.md`, `-testcases.md` and `-ui.md` includes with no diff against what's committed.
 - The view pages show the same requests as before (now from the includes), with vendor sections where vendors differ.
 - `testcases.md` shows the Probleemlijst and Mobiliteit cases from the fixture with the same content as the old hand-written tables.

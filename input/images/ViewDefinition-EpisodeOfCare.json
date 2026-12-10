@@ -4,7 +4,7 @@
   "id": "ViewDefinition-EpisodeOfCare",
   "title": "Zorgepisodes",
   "extension": [
-    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/data-requirements", "valueUri": "http://fhir.hl7.nl/zorgviewer/Library/EpisodeOfCare" }
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "zorgepisodes inclusief problemen" }, { "url": "query", "valueString": "EpisodeOfCare?patient={{context.patientId}}&_include=Condition:diagnosis" }] }
   ],
   "select": [
     {

@@ -1,0 +1,116 @@
+{
+    "resourceType": "StructureDefinition",
+    "id": "view-request",
+    "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request",
+    "name": "ViewRequest",
+    "title": "View request",
+    "status": "draft",
+    "description": "Een search request dat een ViewDefinition nodig heeft, op de ViewDefinition zelf. `query` is de exacte query, met `{{context.patientId}}` (en `{{context.bsn}}`) als placeholder; het resource type is het begin van de query. `label` is een korte omschrijving voor de documentatie. Met `capability` (een OntsluitenBronsysteem-CapabilityStatement) is het een afwijkend request voor dat bronsysteem: voor een resource type met een afwijkend request vervallen de generieke requests van dat type.",
+    "fhirVersion": "3.0.2",
+    "kind": "complex-type",
+    "abstract": false,
+    "contextType": "resource",
+    "context": [
+        "*"
+    ],
+    "type": "Extension",
+    "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+    "derivation": "constraint",
+    "differential": {
+        "element": [
+            {
+                "id": "Extension.extension",
+                "path": "Extension.extension",
+                "slicing": {
+                    "discriminator": [
+                        {
+                            "type": "value",
+                            "path": "url"
+                        }
+                    ],
+                    "rules": "closed"
+                },
+                "min": 1
+            },
+            {
+                "id": "Extension.extension:label",
+                "path": "Extension.extension",
+                "sliceName": "label",
+                "short": "Korte omschrijving voor de documentatie",
+                "min": 0,
+                "max": "1"
+            },
+            {
+                "id": "Extension.extension:label.url",
+                "path": "Extension.extension.url",
+                "fixedUri": "label"
+            },
+            {
+                "id": "Extension.extension:label.value[x]",
+                "path": "Extension.extension.value[x]",
+                "min": 1,
+                "type": [
+                    {
+                        "code": "string"
+                    }
+                ]
+            },
+            {
+                "id": "Extension.extension:query",
+                "path": "Extension.extension",
+                "sliceName": "query",
+                "short": "De exacte query, bijv. Condition?patient={{context.patientId}}",
+                "min": 1,
+                "max": "1"
+            },
+            {
+                "id": "Extension.extension:query.url",
+                "path": "Extension.extension.url",
+                "fixedUri": "query"
+            },
+            {
+                "id": "Extension.extension:query.value[x]",
+                "path": "Extension.extension.value[x]",
+                "min": 1,
+                "type": [
+                    {
+                        "code": "string"
+                    }
+                ]
+            },
+            {
+                "id": "Extension.extension:capability",
+                "path": "Extension.extension",
+                "sliceName": "capability",
+                "short": "Alleen voor dit bronsysteem (OntsluitenBronsysteem-CapabilityStatement)",
+                "min": 0,
+                "max": "1"
+            },
+            {
+                "id": "Extension.extension:capability.url",
+                "path": "Extension.extension.url",
+                "fixedUri": "capability"
+            },
+            {
+                "id": "Extension.extension:capability.value[x]",
+                "path": "Extension.extension.value[x]",
+                "min": 1,
+                "type": [
+                    {
+                        "code": "uri"
+                    }
+                ]
+            },
+            {
+                "id": "Extension.url",
+                "path": "Extension.url",
+                "fixedUri": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request"
+            },
+            {
+                "id": "Extension.value[x]",
+                "path": "Extension.value[x]",
+                "max": "0"
+            }
+        ]
+    }
+}

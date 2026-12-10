@@ -1,39 +1,28 @@
-// Search requests per view, from the Library resources (input/resources/Library-*.json) the ViewDefinition points to
-// with the data-requirements extension. Each dataRequirement carries the exact query in the standard cqf-fhirQueryPattern
-// extension, with {{context.patientId}} (and {{context.bsn}}) as placeholders.
-// A Library with a relatedArtifact `depends-on` an OntsluitenBronsysteem-<vendor> CapabilityStatement holds the deviating
-// requests for that vendor; requirements for a resource type it doesn't cover fall back to the generic Libraries.
+// Search requests per view, from the view-request extensions on the ViewDefinition (input/images). Each carries the exact
+// query (sub-extension `query`), with {{context.patientId}} (and {{context.bsn}}) as placeholders, and a short `label`
+// for the docs. A request with a `capability` (an OntsluitenBronsysteem-<vendor> CapabilityStatement) is a deviating
+// request for that vendor; for a resource type the vendor doesn't cover, the generic requests apply.
 const fs = require('fs');
 const path = require('path');
 
-const libDir = path.join(__dirname, '..', 'input', 'resources');
-const LIBRARY_EXT = 'http://fhir.hl7.nl/zorgviewer/StructureDefinition/data-requirements';
-const QUERY_EXT = 'http://hl7.org/fhir/StructureDefinition/cqf-fhirQueryPattern';
-const LABEL_EXT = 'http://fhir.hl7.nl/zorgviewer/StructureDefinition/request-label';
-
-function toQuery(dr) {
-    const q = (dr.extension || []).find(e => e.url === QUERY_EXT)?.valueString;
-    if (!q) throw new Error(`dataRequirement ${dr.type} zonder ${QUERY_EXT}`);
-    return q;
-}
+const REQUEST_EXT = 'http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request';
 
 // Replace {{context.x}} placeholders, e.g. fillPlaceholders(q, n => `\${${n}}`)
 const fillPlaceholders = (query, fn) => query.replace(/\{\{context\.(\w+)\}\}/g, (_, n) => fn(n));
 
-let cache;
-function libraries() {
-    return cache ??= fs.readdirSync(libDir).filter(f => /^Library-.+\.json$/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(libDir, f), 'utf8')));
-}
-
-// { generic: [{type, query}], vendors: {capabilityUrl: [{type, query}]} } for the ViewDefinition
+// { generic: [{type, query, label}], vendors: {capabilityUrl: [{type, query, label}]} } for the ViewDefinition
 function searchesFor(viewDef) {
     const result = { generic: [], vendors: {} };
-    for (const url of (viewDef.extension || []).filter(e => e.url === LIBRARY_EXT).map(e => e.valueUri)) {
-        const lib = libraries().find(l => l.url === url);
-        if (!lib) throw new Error(`${viewDef.id}: Library ${url} niet gevonden in ${libDir}`);
-        const cap = (lib.relatedArtifact || []).find(r => r.type === 'depends-on' && /\/CapabilityStatement\/OntsluitenBronsysteem-/.test(r.resource?.reference || ''));
-        const reqs = (lib.dataRequirement || []).map(dr => ({ type: dr.type, query: toQuery(dr), label: (dr.extension || []).find(e => e.url === LABEL_EXT)?.valueString || dr.type }));
-        if (cap) (result.vendors[cap.resource.reference] ??= []).push(...reqs); else result.generic.push(...reqs);
+    for (const ext of (viewDef.extension || []).filter(e => e.url === REQUEST_EXT)) {
+        const sub = name => (ext.extension || []).find(e => e.url === name);
+        const query = sub('query')?.valueString;
+        if (!query) { throw new Error(`${viewDef.id}: view-request zonder query`); }
+        const type = query.match(/^[A-Z]\w*/)?.[0];
+        if (!type) { throw new Error(`${viewDef.id}: query begint niet met een resource type: ${query}`); }
+        const cap = sub('capability')?.valueUri;
+        if (cap !== undefined && !/\/CapabilityStatement\/OntsluitenBronsysteem-/.test(cap)) { throw new Error(`${viewDef.id}: capability ${cap} is geen OntsluitenBronsysteem-<vendor>`); }
+        const req = { type, query, label: sub('label')?.valueString || type };
+        if (cap) { (result.vendors[cap] ??= []).push(req); } else { result.generic.push(req); }
     }
     return result;
 }
@@ -83,6 +72,10 @@ if (require.main === module) {
     const same = { generic: [{ type: 'O', query: 'a' }], vendors: { 'OntsluitenBronsysteem-S': [{ type: 'O', query: 'a' }] } };
     assert.strictEqual(requestGroups(same).length, 1, 'vendor without exceptions gets no group');
     assert.ok(isRead('Patient/{{context.patientId}}') && !isRead('Observation/$lastn?x=1') && !isRead('Condition?patient=1'));
+    const req = (query, cap) => ({ url: REQUEST_EXT, extension: [{ url: 'query', valueString: query }, ...(cap ? [{ url: 'capability', valueUri: cap }] : [])] });
+    const parsed = searchesFor({ id: 't', extension: [req('Observation/$lastn?code=x'), req('Condition?patient=1', 'x/CapabilityStatement/OntsluitenBronsysteem-V')] });
+    assert.deepStrictEqual(parsed, { generic: [{ type: 'Observation', query: 'Observation/$lastn?code=x', label: 'Observation' }],
+        vendors: { 'x/CapabilityStatement/OntsluitenBronsysteem-V': [{ type: 'Condition', query: 'Condition?patient=1', label: 'Condition' }] } });
     const viewDir = path.join(__dirname, '..', 'input', 'images');
     for (const f of fs.readdirSync(viewDir).filter(f => /^ViewDefinition-.+\.json$/.test(f))) {
         const s = searchesFor(JSON.parse(fs.readFileSync(path.join(viewDir, f), 'utf8')));

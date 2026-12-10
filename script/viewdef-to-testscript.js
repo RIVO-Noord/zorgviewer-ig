@@ -1,7 +1,7 @@
 // Generates STU3 TestScripts from the ViewDefinitions. Do not edit the output by hand.
 // Sources:
 // - ViewDefinition: forEach, column paths, profile
-// - input/resources/Library-*.json: search requests (dataRequirement), generic and per vendor (see datarequirements.js)
+// - view-request extensions on the ViewDefinition: search requests, generic and per vendor (see datarequirements.js)
 // - input/testdata/Bundle-*.json: test patient fixtures (expected values)
 // - input/capabilities: vendor CapabilityStatements (OntsluitenBronsysteem-<vendor>)
 // Output: TestScript-<view>.json (generic) + TestScript-<view>-<vendor>.json for vendors that deviate.
@@ -215,7 +215,7 @@ if (require.main === module) {
     check.deepStrictEqual(fhirpath.evaluate(utc, byCode.assert.expression, null, stu3), [true], 'dateTime matches across time zones');
     check.strictEqual(valueMatches(1), "$this.toString() = '1'", 'numbers match exactly');
     check.strictEqual(fixtureAsserts({ ...bpBranch, column: [] }, [bpBundle], 'Observation?category=x').length, 1, 'no hard conditions: no hard assert');
-    // Generated output only: clear it, so a dropped view or vendor Library doesn't leave a stale TestScript
+    // Generated output only: clear it, so a dropped view or vendor request doesn't leave a stale TestScript
     fs.rmSync(outDir, { recursive: true, force: true });
     fs.mkdirSync(outDir, { recursive: true });
     const examples = loadExampleBundles();

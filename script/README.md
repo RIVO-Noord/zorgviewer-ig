@@ -17,7 +17,7 @@ Setup:
 - `updateigex.js`: Synchronizes the Implementation Guide (`zorgviewer-ig.json`) with example resources from the examples directory.
 - `updateviewmd.js`: Generates Markdown documentation for views based on FHIR examples and ViewDefinitions.
 
-Data requirements (Library resources), the generated request/test case includes and the TestScripts: see [DESIGN-data-requirements.md](DESIGN-data-requirements.md).
+Data requirements (view-request extensions on the ViewDefinitions), the generated request/test case includes and the TestScripts: see [DESIGN-data-requirements.md](DESIGN-data-requirements.md).
 
 ## Usage
 
@@ -38,7 +38,13 @@ Data requirements (Library resources), the generated request/test case includes 
 ### Other Scripts
 
 You can run the other scripts using `npm run <script-name>`:
+- `npm run check-consistency`: runs all `check-*.js` scripts below and fails if any of them fails
 - `npm run check-rolcode`
+- `npm run check-capabilities`: CapabilityStatements vs view requests (resource type + interaction)
+- `npm run check-canonicals`: every `http://fhir.hl7.nl/zorgviewer/...` canonical exists in `input/`
+- `npm run check-viewdefinitions`: ViewDefinition columns vs their StructureDefinitions, and column paths that don't exist in FHIR STU3 (or R4)
+- `npm run check-translate`: ConceptMaps used with `translate()` cover the codes their views show
+- `npm run check-unreferenced`: warns about profiles, ValueSets, ConceptMaps, includes, intro notes, images and pages nothing refers to
 - `npm run updateigex`
 - `npm run dosage`
 

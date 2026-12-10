@@ -4,8 +4,8 @@
   "id": "ViewDefinition-LaboratoryTestResult",
   "title": "Laboratoriumuitslagen",
   "extension": [
-    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/data-requirements", "valueUri": "http://fhir.hl7.nl/zorgviewer/Library/LaboratoryTestResult-Sanday" },
-    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/data-requirements", "valueUri": "http://fhir.hl7.nl/zorgviewer/Library/LaboratoryTestResult" }
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "labuitslagen per type voor een patient" }, { "url": "query", "valueString": "Observation?patient={{context.patientId}}&category=http://hl7.org/fhir/observation-category|laboratory" }, { "url": "capability", "valueUri": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem-Sanday" }] },
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "laatst bekende labuitslag per type (inclusief materiaalsoort) voor een patient" }, { "url": "query", "valueString": "Observation/$lastn?patient={{context.patientId}}&category=http://snomed.info/sct|275711006&_include=Observation:specimen" }] }
   ],
   "profile": "http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation",
   "select": [

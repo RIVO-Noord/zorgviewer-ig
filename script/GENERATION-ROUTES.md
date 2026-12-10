@@ -15,7 +15,6 @@ flowchart LR
     ZIB["zib profile URL<br/>(zibs.nl / simplifier)"]
     LOCALEX["_local/examples<br/>(originals, gitignored)"]
     VD["images/ViewDefinition-*.json"]
-    LIB["resources/Library-*[-Vendor].json"]
     EX["examples/*.json"]
     BUNDLE["testdata/Bundle-Testpatient1.json"]
     CS["capabilities/CapabilityStatement-<br/>OntsluitenBronsysteem*.json"]
@@ -53,20 +52,20 @@ flowchart LR
 
     ZIB --> G_zib --> PROF & VD & INTRO & EX
     LOCALEX --> G_anon --> EX
-    VD & LIB & EX & BUNDLE & VOC --> G_uvm --> VMD & UI & REQ & TC
-    VD & LIB & BUNDLE & CS --> G_ts --> TS
+    VD & EX & BUNDLE & VOC --> G_uvm --> VMD & UI & REQ & TC
+    VD & BUNDLE & CS --> G_ts --> TS
     EX & PROF --> G_igex --> IGJSON
     GIT & FODIFF --> G_cl --> CL
     ZIB & VD --> G_fo --> WIKI
     UI & XLSX --> G_mock --> MOCK
-    IGJSON & PROF & LIB & CS & VOC & EX & VD & PAGE & INTRO & PUML & VMD & UI & REQ & TC & CL --> G_pub --> OUT
+    IGJSON & PROF & CS & VOC & EX & VD & PAGE & INTRO & PUML & VMD & UI & REQ & TC & CL --> G_pub --> OUT
 
     classDef tool fill:#fff3cd,stroke:#b8860b
     classDef gen fill:#d4edda,stroke:#2e7d32
     classDef src fill:#e3f2fd,stroke:#1565c0
     class G_zib,G_anon,G_uvm,G_ts,G_igex,G_cl,G_fo,G_mock,G_pub tool
     class VMD,UI,REQ,TC,TS,CL,WIKI,MOCK,OUT gen
-    class ZIB,LOCALEX,VD,LIB,EX,BUNDLE,CS,VOC,PROF,INTRO,PAGE,PUML,IGJSON,GIT,FODIFF,XLSX src
+    class ZIB,LOCALEX,VD,EX,BUNDLE,CS,VOC,PROF,INTRO,PAGE,PUML,IGJSON,GIT,FODIFF,XLSX src
 ```
 
 The npm scripts are run from `script/`: `npm run updateviewmd`, `npm run testscripts`, `npm run updateigex`, `npm run anonymize`. `changelog.js` is run from the repo root.
@@ -82,7 +81,6 @@ The npm scripts are run from `script/`: `npm run updateviewmd`, `npm run testscr
 ```mermaid
 flowchart LR
     VD["ViewDefinition-*.json"]
-    LIB["Library-*[-Vendor].json"]
     CSV["CapabilityStatement-<br/>OntsluitenBronsysteem-Vendor"]
     CSG["CapabilityStatement-<br/>OntsluitenBronsysteem"]
     PROF["Zorgviewer profile<br/>StructureDefinition-*"]
@@ -99,16 +97,15 @@ flowchart LR
     CL["includes/generated-changelog.md"]
     IMG["images/*.png, *.svg from plantuml"]
 
-    VD -. "extension data-requirements .valueUri" .-> LIB
     VD -. "filter paths on meta.profile (informal)" .-> PROF
-    LIB -. "relatedArtifact[depends-on] (vendor only)" .-> CSV
+    VD -. "extension view-request .capability (vendor only)" .-> CSV
     CSV -. "instantiates" .-> CSG
     CSV & CSG -. "rest.resource.profile" .-> PROF
     PROF -. "baseDefinition" .-> ZIBSD
     EX -. "meta.profile" .-> ZIBSD
     TS -. "metadata.capability" .-> CSV
     TS -. "fixture → Bundle/testpatient1" .-> BUNDLE
-    TS -. "operation.params = Library fhirQueryPattern" .-> LIB
+    TS -. "operation.params = view-request .query" .-> VD
     TS -. "description names the view" .-> VD
     IGJSON -. "definition.resource.exampleCanonical" .-> PROF
     IGJSON -. "definition.resource.reference" .-> EX & CSG & CSV
@@ -122,9 +119,9 @@ flowchart LR
 
 Notes on the references:
 
-- **Naming is the glue.** A ViewDefinition id, its include names and its Library id all share the same `<View>` name.
-  - A vendor Library `Library-<View>-<Vendor>` produces `TestScript-<View>-<Vendor>`.
-  - That `<Vendor>` must match a CapabilityStatement `OntsluitenBronsysteem-<Vendor>`. Otherwise `viewdef-to-testscript.js` stops with an error.
-- **A vendor Library overrides the generic Library** per resource type. The details are in [DESIGN-data-requirements.md](DESIGN-data-requirements.md).
+- **Naming is the glue.** A ViewDefinition id and its include names share the same `<View>` name.
+  - Requests with `capability` `OntsluitenBronsysteem-<Vendor>` produce `TestScript-<View>-<Vendor>`.
+  - That CapabilityStatement must exist. Otherwise `viewdef-to-testscript.js` stops with an error.
+- **A vendor's requests override the generic requests** per resource type. The details are in [DESIGN-data-requirements.md](DESIGN-data-requirements.md).
 - **Examples point to the zib, not to the Zorgviewer profile.** Only the IG json links an example to a Zorgviewer profile. `updateigex.js` writes that link, guessing the profile from the example's file-name prefix.
-- **Libraries carry no profile or ValueSet references.** All filtering is in the `cqf-fhirQueryPattern` query string.
+- **Requests carry no profile or ValueSet references.** All filtering is in the view-request `query` string.
