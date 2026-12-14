@@ -3,7 +3,7 @@
 ### Zorginformatiebouwstenen
 
 * [ZIB Patient](https://zibs.nl/wiki/Patient-v3.1(2017NL))
-* [ZIB Burgelijke Staat](https://www.zibs.nl/wiki/BurgerlijkeStaat-v3.0(2017NL))
+* [ZIB Burgerlijke Staat](https://www.zibs.nl/wiki/BurgerlijkeStaat-v3.0(2017NL))
 * [ZIB Contactpersoon](https://zibs.nl/wiki/Contactpersoon-v3.1(2017NL))
 
 ### View Definitions
