@@ -58,12 +58,12 @@
 <td></td>
 </tr>
 <tr style="background-color:#8faadc; color:white"><th colspan="5">DETAILS</th></tr>
-<tr>
+<tr style="background-color:#b4c7e7">
 <td>+Hulpmiddel toelichting</td>
-<td><samp>device.note.text</samp></td>
+<td><samp>device.resolve().note.text</samp></td>
 <td><code>string</code></td>
-<td>Product</td>
+<td>nvt</td>
 <td></td>
-</tr> 
+</tr>
 </tbody>
 </table>
