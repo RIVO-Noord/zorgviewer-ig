@@ -40,7 +40,7 @@
 <td>Left</td>
 <td>Implantant, Gen 2 Tibia Insert 5/6-9mm</td>
 </tr><tr><td></td><td colspan=7>
-<b>Hulpmiddel toelichting</b><br/>Knie Femur C Links Knie Links ( Plank 2 Rij 4 )<br/>
+<b>Hulpmiddel omschrijving</b><br/>Knie Femur C Links Knie Links ( Plank 2 Rij 4 )<br/>
 </td></tr>
 <tr><td>&#9660;</td>
 <td>Epic</td>
@@ -71,7 +71,7 @@
 <td></td>
 <td>Presbyacusis. Apparaat niet zichtbaar (diep in de gehooringang)</td>
 </tr><tr><td></td><td colspan=7>
-<b>Hulpmiddel toelichting</b><br/>Gehoorapparaat Oor Rechts<br/>
+<b>Hulpmiddel omschrijving</b><br/>Gehoorapparaat Oor Rechts<br/>
 </td></tr>
 <tr><td>&#9660;</td>
 <td>EPS</td>
@@ -102,7 +102,7 @@
 <td>links</td>
 <td>Implantant, Gen 2 Tibia Insert 5/6-9mm</td>
 </tr><tr><td></td><td colspan=7>
-<b>Hulpmiddel toelichting</b><br/>Implantant, Gen 2 Tibia Insert 5/6-9mm<br/>
+<b>Hulpmiddel omschrijving</b><br/>Implantant, Gen 2 Tibia Insert 5/6-9mm<br/>
 </td></tr>
 </tbody>
 </table>

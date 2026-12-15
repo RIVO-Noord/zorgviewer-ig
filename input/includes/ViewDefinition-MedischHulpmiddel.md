@@ -59,10 +59,10 @@
 </tr>
 <tr style="background-color:#8faadc; color:white"><th colspan="5">DETAILS</th></tr>
 <tr style="background-color:#b4c7e7">
-<td>+Hulpmiddel toelichting</td>
+<td>+Hulpmiddel omschrijving</td>
 <td><samp>device.resolve().note.text</samp></td>
 <td><code>string</code></td>
-<td>nvt</td>
+<td>Product/ProductOmschrijving</td>
 <td></td>
 </tr>
 </tbody>
