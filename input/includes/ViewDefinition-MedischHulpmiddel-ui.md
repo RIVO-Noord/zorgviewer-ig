@@ -12,7 +12,7 @@
 <th>Toelichting</th>
 </tr>
 <tr><td>&#9660;</td>
-<td>Treant-ISSUE</td>
+<td>Treant</td>
 <td>1-10-2025</td>
 <td>Kniegewrichtsprothese</td>
 <td></td>
@@ -116,7 +116,7 @@
 <b>Hulpmiddel omschrijving</b><br/>Implantant, Gen 2 Tibia Insert 5/6-9mm<br/>
 </td></tr>
 <tr><td>&#9660;</td>
-<td>Treant-ISSUE</td>
+<td>Treant</td>
 <td></td>
 <td>Rollator</td>
 <td></td>
@@ -126,7 +126,7 @@
 </tr><tr><td></td><td colspan=7>
 </td></tr>
 <tr><td>&#9660;</td>
-<td>Treant-ISSUE</td>
+<td>Treant</td>
 <td></td>
 <td>Elleboogprothese</td>
 <td></td>
