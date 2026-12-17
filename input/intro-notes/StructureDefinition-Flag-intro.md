@@ -14,8 +14,6 @@
 
 ### Request
 
-1. Opvragen (search) alerts
-
-    `GET <ontsluiten-bronsysteem-base>/Flag?patient=<fhir_patient_id>`
+{% include ViewDefinition-Flag-request.md %}
 
 {% include bronsysteem-herkennen.md %}

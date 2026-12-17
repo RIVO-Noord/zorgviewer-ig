@@ -19,8 +19,6 @@ _N.B. In tegenstelling tot wat bij de zib OverdrachtGeplandeZorgActiviteit is ge
 
 ### Request
 
-1. Opvragen (search) afspraken (BgZ)
-
-    `GET <ontsluiten-bronsysteem-base>/Appointment?status=booked,pending,proposed`
+{% include ViewDefinition-Appointment-request.md %}
 
 {% include bronsysteem-herkennen.md %}

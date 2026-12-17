@@ -16,8 +16,6 @@ Dit is geen zib en alleen voor Epic beschikbaar.
 
 ### Request
 
-1. Opvragen (search) Pathologie en cytologie, Lab en Microbiologie verslagen
-
-    `GET <ontsluiten-bronsysteem-base>/DiagnosticReport?patient=<fhir_patient_id>&&_include=DiagnosticReport:result:Observation`
+{% include ViewDefinition-DiagnosticReport-request.md %}
 
 {% include bronsysteem-herkennen.md %}

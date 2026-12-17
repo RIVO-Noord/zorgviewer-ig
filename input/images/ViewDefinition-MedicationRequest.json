@@ -3,6 +3,9 @@
   "resource": "Bundle",
   "id": "ViewDefinition-MedicationRequest",
   "title": "Medicatie afspraken",
+  "extension": [
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "medicatie afspraken" }, { "url": "query", "valueString": "MedicationRequest?category=http://snomed.info/sct|16076005&_include=MedicationRequest:medication&patient={{context.patientId}}" }] }
+  ],
   "select": [
     {
       "column": [

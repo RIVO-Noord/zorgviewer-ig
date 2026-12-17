@@ -3,6 +3,9 @@
   "resource": "Bundle",
   "id": "ViewDefinition-NutritionAdvice",
   "title": "Voedingsadvies",
+  "extension": [
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "voedingsadviezen" }, { "url": "query", "valueString": "NutritionOrder?patient={{context.patientId}}" }] }
+  ],
   "select": [
     {
       "column": [

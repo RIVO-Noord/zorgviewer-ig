@@ -17,6 +17,8 @@ Setup:
 - `updateigex.js`: Synchronizes the Implementation Guide (`zorgviewer-ig.json`) with example resources from the examples directory.
 - `updateviewmd.js`: Generates Markdown documentation for views based on FHIR examples and ViewDefinitions.
 
+Data requirements (view-request extensions on the ViewDefinitions), the generated request/test case includes and the TestScripts: see [DESIGN-data-requirements.md](DESIGN-data-requirements.md).
+
 ## Usage
 
 ### updateviewmd.js
@@ -36,7 +38,13 @@ Setup:
 ### Other Scripts
 
 You can run the other scripts using `npm run <script-name>`:
+- `npm run check-consistency`: runs all `check-*.js` scripts below and fails if any of them fails
 - `npm run check-rolcode`
+- `npm run check-capabilities`: CapabilityStatements vs view requests (resource type + interaction)
+- `npm run check-canonicals`: every `http://fhir.hl7.nl/zorgviewer/...` canonical exists in `input/`
+- `npm run check-viewdefinitions`: ViewDefinition columns vs their StructureDefinitions, and column paths that don't exist in FHIR STU3 (or R4)
+- `npm run check-translate`: ConceptMaps used with `translate()` cover the codes their views show
+- `npm run check-unreferenced`: warns about profiles, ValueSets, ConceptMaps, includes, intro notes, images and pages nothing refers to
 - `npm run updateigex`
 - `npm run dosage`
 
@@ -50,7 +58,7 @@ You can run the other scripts using `npm run <script-name>`:
 @> npm run anonymize -- --dry-run ../input/examples/Condition-Epic.json
 ```
 
-- Files whose name starts with `_` are skipped (they are gitignored, local only).
+- Keep the non-anonymized originals in `_local/examples` (gitignored), not in `input/examples`: the IG Publisher loads everything there and fails on duplicate ids. Copy an original into `input/examples` and anonymize that copy. Files in `input/examples` whose name starts with `_` are skipped (safety net, also gitignored).
 - Every file is processed on its own. Files are only written when there are no errors; `--dry-run` prints the planned replacements (original → new) and writes nothing.
 - Running it again on an anonymized file changes nothing ("Already anonymized"). A person is recognised as already replaced by name only (family name + first given name, or full name).
 - Fake persons come from the pool `anonymize-fakes.json` (a STU3 Bundle of fake Patient, Practitioner, RelatedPerson and Organization resources; Person is supported as well). Every fake is linked to the places it replaced with a `meta.tag` with system `https://zorgviewer.nl/fhir/anonymize/used-in` and as code the example file plus the place in it: a resource (`Bundle-EPS.json#Patient/4e6b...`, a contained one as `Condition/1.contained(p1)`), a contact (`Patient/123.contact[0]`), a mention of a person or organization that is not in the file (`Appointment-Epic.json#Appointment/eu...participant.actor[1]`: path plus the number of the mention at that path in the resource) or a known organization from `replaceNames` (`#organizations.replaceNames[0]`, its position in the config). A place without a locator (a resource without id) gets the file name only. The links hold only file names, resource ids and paths, never original names or identifiers. When a place is anonymized again (e.g. after the example was refreshed with real data), it gets the fake it is linked to; other places get the first fake of the pool (Bundle order, per type) that is not yet used in the file, preferring fakes not linked to another place in it. Fakes are reused across files, so the pool only needs as many people per type as the busiest single file. After every successful run (not with `--dry-run`, also when the file was already anonymized) the links of the file are replaced by the current ones, for the fakes that occur in the file, and the pool file is saved. Do not remove fakes or tags from the pool, and do not reorder `replaceNames`, as that changes the examples when they are anonymized again.

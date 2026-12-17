@@ -5,6 +5,7 @@ const fhirpath_stu3_model = require('fhirpath/fhir-context/stu3');
 const { dosageToNLString } = require('./dosage');
 const dosageToString = require('./dosage').dosageToString;
 const dosageToStringGemini = require('./dosage').dosageToStringGemini;
+const { searchesFor, fillPlaceholders, requestGroups } = require('./datarequirements');
 
 const viewDefPath = "../input/images/";
 const mdPath = "../input/includes/";
@@ -31,7 +32,7 @@ function resolveFn(inputs) {
         // try to find an example with a matching id 
         var resolved;
         fs.readdirSync(examplesPath).forEach(file => {
-            if (!file.endsWith(".json")) return;
+            if (!file.endsWith(".json") || file.startsWith("_")) return; // _ files are local, non-anonymized originals
             const example_filePath = path.join(examplesPath, file);
             const raw_example = JSON.parse(fs.readFileSync(example_filePath, 'utf8'));
 
@@ -183,7 +184,15 @@ fs.readdirSync(viewDefPath).forEach(file => {
                 extractExampleRows(union, allExtractedRows);
             });
         }
-        doExampleRows(allExtractedRows, md_ui);
+        if (allExtractedRows.length) {
+            doExampleRows(allExtractedRows, md_ui);
+        } else {
+            console.warn(`[WARN] ${file}: geen examples gevonden voor de UI wireframe`);
+            // Still show the column layout, with the same columns as doExampleRows
+            const headers = (viewDef.select[0].column || viewDef.select[0].unionAll[0].column).filter(c => c.name.charAt(0) !== '+' && c.name.charAt(0) !== '(');
+            md_ui.push("<tr><th></th>", ...headers.map(c => `<th>${c.name}</th>`), "</tr>",
+                `<tr><td></td><td colspan=${headers.length}><i>Geen voorbeelden beschikbaar</i></td></tr>`);
+        }
         md_def.push("</tbody>",
             "</table>");
 
@@ -195,6 +204,47 @@ fs.readdirSync(viewDefPath).forEach(file => {
 
         const md_ui_filePath = path.join(mdPath, `${viewDef.id}-ui.md`);
         fs.writeFileSync(md_ui_filePath, md_ui.join('\n'));
+
+        const branches = viewDef.select.flatMap(s => [s, ...(s.unionAll || [])]).filter(b => b.forEach);
+
+        // Request section from the view-request extensions; same source as the TestScripts
+        const toGet = s => '```\nGET <ontsluiten-bronsysteem-base>/' + fillPlaceholders(s, n => ({ patientId: '<fhir_patient_id>', bsn: '<BSN>' })[n] || `<${n}>`) + '\n```';
+        const searches = searchesFor(viewDef);
+        // Consecutive requests with the same label share one bold title
+        const toItems = reqs => reqs.flatMap((r, i) => [
+            ...(r.label === reqs[i - 1]?.label ? [] : [`**${r.label.charAt(0).toUpperCase()}${r.label.slice(1)}**`]),
+            toGet(r.query)
+        ]);
+        const groups = requestGroups(searches);
+        // Without vendor exceptions just the list; otherwise a 'Standaard' section and a section per (set of) vendor(s)
+        // with its own extra requests and the standard ones it doesn't send
+        const dropNote = g => g.dropped.length ? [`_Vervangt de standaard requests: ${[...new Set(g.dropped.map(i => searches.generic[i].label))].join(', ')}_`] : [];
+        const md_req = groups.length === 1 ? toItems(groups[0].requests) : groups.flatMap(g => [
+            `#### ${g.vendors.length ? g.vendors.join(', ') : 'Standaard'}`,
+            ...dropNote(g),
+            ...toItems(g.requests)
+        ]);
+        writeOrRemove(path.join(mdPath, `${viewDef.id}-request.md`), md_req.length ? md_req.join('\n\n') + '\n' : '');
+
+        // Test scenarios: run the view over the test patient fixtures (input/testdata); one table per row
+        const md_tc = [];
+        getFixtures().forEach(bundle => branches.forEach(b => {
+            // resolve() within the fixture first, so references point at the test patient's own resources
+            const fixtureResolve = inputs => bundle.entry.map(e => e.resource).find(r => r.id === inputs?.[0]?.reference?.split('/').pop()) || resolveFn(inputs);
+            const invocations = { ...userInvocationTable, resolve: { fn: fixtureResolve } };
+            fhirpath.evaluate(bundle, b.forEach, null, fhirpath_stu3_model, { userInvocationTable: invocations }).forEach(row => {
+                const label = (row.text?.div || '').replace(/<[^>]+>/g, '') || viewDef.title;
+                md_tc.push(`| ${bundle.identifier.value} | ${label} |`, '| --- | --- |');
+                // Skip columns that depend on today (leeftijd), or the committed file changes every day
+                const timeDependent = b.column.filter(c => /leeftijd\(|today\(\)|now\(\)/.test(c.path)).map(c => c.name);
+                const cells = extractExampleData(b, row, 'x-testdata.json', invocations, Infinity).filter(c => c.name !== 'Bron' && c.name.charAt(0) !== '(' && !timeDependent.includes(c.name));
+                const mainNames = cells.map(c => c.name);
+                cells.filter(c => !(c.name.charAt(0) === '+' && mainNames.includes(c.name.slice(1)))).forEach(c =>
+                    md_tc.push(`| ${c.name.replace(/^\+/, '')} | ${String(c.value).replace(/\|/g, '\\|') || (c.name.startsWith('+') ? '_{geen}_' : '_{geen vaste waarde}_')} |`));
+                md_tc.push('{: .grid .table-striped}', '');
+            });
+        }));
+        writeOrRemove(path.join(mdPath, `${viewDef.id}-testcases.md`), md_tc.join('\n'));
     }
 });
 
@@ -239,10 +289,24 @@ function doColumn(column, md) {
     md.push(`<td>${column.description || ""}</td>`);
 }
 
+// An empty result removes the file, so a dropped request or fixture doesn't leave a stale include behind
+function writeOrRemove(filePath, content) {
+    if (content) {
+        fs.writeFileSync(filePath, content);
+    } else {
+        fs.rmSync(filePath, { force: true });
+    }
+}
+
+function getFixtures() {
+    const dir = "../input/testdata";
+    return fs.readdirSync(dir).filter(f => /^Bundle-.+\.json$/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+}
+
 function getExamples() {
     if (examplesCache.length == 0) {
         fs.readdirSync(examplesPath).forEach(exampleFileName => {
-            if (!exampleFileName.endsWith(".json")) return;
+            if (!exampleFileName.endsWith(".json") || exampleFileName.startsWith("_")) return; // _ files are local, non-anonymized originals
             const example_filePath = path.join(examplesPath, exampleFileName);
             const example = JSON.parse(fs.readFileSync(example_filePath, 'utf8'));
 
@@ -389,11 +453,12 @@ function doExampleRows(allExtractedRows, md_ui) {
     });
 }
 
-function extractExampleData(select, example, exampleFileName) {
+// maxLength: the UI wireframe truncates, the test cases show the full expected value
+function extractExampleData(select, example, exampleFileName, invocations = userInvocationTable, maxLength = 200) {
     const extractedValues = select.column.map(column => {
         let evalResult;
         try {
-            evalResult = fhirpath.evaluate(example, column.path, null, fhirpath_stu3_model, { userInvocationTable });
+            evalResult = fhirpath.evaluate(example, column.path, null, fhirpath_stu3_model, { userInvocationTable: invocations });
         } catch (err) {
             console.error("ERROR:", column.name, err.message, column.path);
         }
@@ -411,7 +476,7 @@ function extractExampleData(select, example, exampleFileName) {
             } else {
                 value = evalResult[0].toString();
                 if (!value.startsWith("<table>")) { // if html on purpose don't replace or truncate
-                    if (value.length > 200) value = `${value.substring(0, 200)}...`;
+                    if (value.length > maxLength) value = `${value.substring(0, maxLength)}...`;
                     value = value.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\r?\n/g, "<br/>");
                 }
             }
