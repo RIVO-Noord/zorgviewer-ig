@@ -68,7 +68,7 @@
           "assert": {
             "description": "Bundle bevat rijen voor deze view",
             "expression": "entry.resource.where(resourceType='Encounter').exists()",
-            "warningOnly": false
+            "warningOnly": true
           }
         },
         {
@@ -156,7 +156,7 @@
           "assert": {
             "description": "Bundle bevat rijen voor deze view",
             "expression": "entry.resource.where(resourceType='Appointment' and (status='proposed' or status='pending' or status='booked')).exists()",
-            "warningOnly": false
+            "warningOnly": true
           }
         },
         {

@@ -1,10 +1,10 @@
 | Testpatiënt 1 | Mobiliteit |
 | --- | --- |
 | Datum | _{geen vaste waarde}_ |
-| Lopen | Needs help with walking |
-| Traplopen | Unable to manage stairs |
-| Houding veranderen | Independently able to change position |
-| Houding handhaven | Independently able to maintain position |
-| Uitvoeren transfer | Ability to transfer location with assistance |
+| Lopen | Hulp nodig |
+| Traplopen | Volledig afhankelijk |
+| Houding veranderen | Onafhankelijk |
+| Houding handhaven | Onafhankelijk |
+| Uitvoeren transfer | Hulp nodig |
 | Toelichting | Rollator is eigen bezit. |
 {: .grid .table-striped}

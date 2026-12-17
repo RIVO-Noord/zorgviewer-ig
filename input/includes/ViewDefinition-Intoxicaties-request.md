@@ -26,6 +26,8 @@ GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=htt
 
 #### CGM
 
+_Vervangt de standaard requests: intoxicaties (BgZ), alcoholgebruik (BgZ)_
+
 **Intoxicaties**
 
 ```
@@ -70,7 +72,45 @@ GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=htt
 GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=https://referentiemodel.nhg.org/tabellen/nhg-tabel-45-diagnostische-bepalingen|1739
 ```
 
+#### Medicom, MediKIT
+
+_Vervangt de standaard requests: intoxicaties (BgZ), alcoholgebruik (BgZ)_
+
+**Intoxicaties**
+
+```
+GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&category=vital-signs
+```
+
+**Alcoholgebruik**
+
+```
+GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=https://referentiemodel.nhg.org/tabellen/nhg-tabel-45-diagnostische-bepalingen|1591
+```
+
+```
+GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=https://referentiemodel.nhg.org/tabellen/nhg-tabel-45-diagnostische-bepalingen|2418
+```
+
+```
+GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=https://referentiemodel.nhg.org/tabellen/nhg-tabel-45-diagnostische-bepalingen|2419
+```
+
+```
+GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=https://referentiemodel.nhg.org/tabellen/nhg-tabel-45-diagnostische-bepalingen|2420
+```
+
+```
+GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=https://referentiemodel.nhg.org/tabellen/nhg-tabel-45-diagnostische-bepalingen|2421
+```
+
+```
+GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=https://referentiemodel.nhg.org/tabellen/nhg-tabel-45-diagnostische-bepalingen|2422
+```
+
 #### Sanday
+
+_Vervangt de standaard requests: drugsgebruik (BgZ), tabakgebruik (BgZ)_
 
 **Drugsgebruik**
 

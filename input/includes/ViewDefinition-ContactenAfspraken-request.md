@@ -14,6 +14,8 @@ GET <ontsluiten-bronsysteem-base>/Appointment?patient=<fhir_patient_id>&status=b
 
 #### Sanday
 
+_Vervangt de standaard requests: contacten inclusief ziekenhuis opnames_
+
 **Afspraken (Sanday)**
 
 ```

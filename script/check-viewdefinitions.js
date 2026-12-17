@@ -2,7 +2,8 @@
 // - A view uses its `profile`, else StructureDefinition/<view name>. A Bundle profile maps each resource type in a
 //   forEach to the profile of its entry slice.
 // - ERROR: a view column or forEach filter reads an element that doesn't exist in FHIR STU3.
-// - ERROR: a view column reads an element that isn't in the profile's differential.
+// - ERROR: a view column reads an element the profile removes (max 0), or an extension slice the profile doesn't define.
+//   Other elements are fine: unconstrained base elements are part of the profile too (they exist in STU3, checked above).
 // - WARN: a mustSupport element of a profile that no view column shows (a profile may require more than views show).
 // Column paths are parsed with fhirpath; choice types (onset[x] ~ onsetPeriod, medication ~ medicationReference) and
 // extension slices (by url) are matched by name.
@@ -171,6 +172,7 @@ const label = sd => `StructureDefinition-${sd.url.split('/').pop()}`;
 const sdElements = (sd, onlyMustSupport) => (sd.differential?.element || [])
     .filter(e => e.id.includes('.') && (!onlyMustSupport || e.mustSupport))
     .map(e => e.id.split('.').slice(1));
+const sdRemoved = sd => (sd.differential?.element || []).filter(e => e.id.includes('.') && e.max === '0').map(e => e.id.split('.').slice(1));
 const profileUrl = t => Array.isArray(t.profile) ? t.profile[0] : t.profile;
 
 // The profiles for resource type `type` in a view whose profile is `sd`. A Bundle profile can have several entry slices
@@ -246,14 +248,17 @@ for (const view of views) {
                 continue;
             }
             // shortcut: a column is checked against all slice profiles of its type, not the one its rows belong to
-            const declared = targets.flatMap(t => sdElements(t, false));
+            const declared = targets.map(t => ({ elements: sdElements(t, false), removed: sdRemoved(t) }));
+            // A path is in a profile unless the profile removes it, or it is a slice (`extension:<url>`) the profile doesn't define
+            const inProfile = (p, { elements, removed }) => !removed.some(r => covers(r, p, segMatch)) &&
+                (!p.some(s => s.includes(':')) || elements.some(d => covers(d, p, segMatch) || covers(p, d, (v, s) => segMatch(s, v))));
             const used = [...filterPaths];
             for (const t of targets) usedBySd.set(t.url, [...(usedBySd.get(t.url) ?? []), used]);
             for (const { c, paths } of columns) {
                 used.push(...paths);
                 // Only the longest paths: their prefixes are covered by them
                 const leaves = paths.filter(p => !paths.some(q => q.length > p.length && covers(p, q, (a, b) => a === b)));
-                for (const p of leaves.filter(p => !declared.some(d => covers(d, p, segMatch) || covers(p, d, (v, s) => segMatch(s, v))))) {
+                for (const p of leaves.filter(p => !declared.some(d => inProfile(p, d)))) {
                     error(`${view.id}: column '${c.name}' uses ${type}.${p.join('.')}, which is not in ${targets.map(label).join(' or ')}`);
                 }
             }

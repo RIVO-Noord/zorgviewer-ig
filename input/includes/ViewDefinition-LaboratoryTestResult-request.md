@@ -8,6 +8,8 @@ GET <ontsluiten-bronsysteem-base>/Observation/$lastn?patient=<fhir_patient_id>&c
 
 #### Sanday
 
+_Vervangt de standaard requests: laatst bekende labuitslag per type (inclusief materiaalsoort) voor een patient_
+
 **Labuitslagen per type voor een patient**
 
 ```

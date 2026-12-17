@@ -8,6 +8,8 @@ GET <ontsluiten-bronsysteem-base>/Encounter?patient=<fhir_patient_id>&class=http
 
 #### Sanday
 
+_Vervangt de standaard requests: contacten inclusief ziekenhuis opnames_
+
 **Afspraken (Sanday)**
 
 ```

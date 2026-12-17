@@ -8,6 +8,8 @@ GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&category
 
 #### Zorgplatform
 
+_Vervangt de standaard requests: vitale gegevens_
+
 **Bloeddruk (BgZ)**
 
 ```

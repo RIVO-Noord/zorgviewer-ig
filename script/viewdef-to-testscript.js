@@ -127,7 +127,10 @@ function buildTestScript(viewDef, name, fixtures, requests, vendor = null, capab
                 const p = testablePath(c.path);
                 return p ? [assert(`Kolom '${c.name}' gevuld`, { expression: `${b.forEach}.select(${p}).exists()` }, true)] : [];
             });
-            const split = searches.length > 1; // one of several partial queries: may legitimately return nothing
+            // Rows are required only when the fixture expects them for this query and it's the branch's only search
+            // (one of several partial searches may legitimately return nothing)
+            const split = searches.filter(s => !isRead(s.query)).length > 1;
+            const expected = fixtures.some(f => fhirpath.evaluate(f, b.forEach, null, stu3).some(row => queryMatches(row, search)));
             return {
                 name: opName,
                 description: `GET [base]/${search}`,
@@ -135,7 +138,7 @@ function buildTestScript(viewDef, name, fixtures, requests, vendor = null, capab
                     operation,
                     assert('HTTP 200', { response: 'okay' }),
                     assert('Response is een Bundle', { resource: 'Bundle' }),
-                    assert('Bundle bevat rijen voor deze view', { expression: `${b.forEach}.exists()` }, split),
+                    assert('Bundle bevat rijen voor deze view', { expression: `${b.forEach}.exists()` }, split || !expected),
                     ...fixtureAsserts(b, fixtures, search),
                     ...columnAsserts
                 ]
@@ -187,7 +190,7 @@ function selfCheck(ts, examples, fixtures) {
         const [rowFilter, ...rest] = exprAsserts;
         if (!rowFilter) { console.log(`  ${test.name}: read, alleen status- en type-asserts`); continue; }
         const isColumnAssert = a => a.description.startsWith("Kolom '");
-        const fixtureChecks = rest.filter(a => !isColumnAssert(a));
+        const fixtureChecks = [...(rowFilter.warningOnly ? [] : [rowFilter]), ...rest.filter(a => !isColumnAssert(a))];
         for (const a of fixtureChecks) {
             if (!fixtures.some(f => ok(f, a.expression))) error(`${test.name}: '${a.description}' faalt op de eigen fixture`);
         }
@@ -226,11 +229,12 @@ if (require.main === module) {
         const viewDef = JSON.parse(fs.readFileSync(path.join(viewDir, file), 'utf8'));
         const name = file.replace(/^ViewDefinition-|\.json$/g, '');
         const searches = searchesFor(viewDef);
-        if (!searches.generic.length) continue;
-        const ts = buildTestScript(viewDef, name, fixtures, searches.generic);
-        write(ts);
-        console.log(`[INFO] ${file} -> TestScript-${name}.json`);
-        selfCheck(ts, examples, fixtures);
+        if (searches.generic.length) {
+            const ts = buildTestScript(viewDef, name, fixtures, searches.generic);
+            write(ts);
+            console.log(`[INFO] ${file} -> TestScript-${name}.json`);
+            selfCheck(ts, examples, fixtures);
+        }
         for (const capUrl of Object.keys(searches.vendors)) {
             const vendor = vendorName(capUrl);
             if (vendors[vendor] !== capUrl) { error(`${file}: onbekend bronsysteem '${capUrl}' (bekend: ${Object.keys(vendors).join(', ')})`); continue; }

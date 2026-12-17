@@ -19,10 +19,11 @@ function searchesFor(viewDef) {
         if (!query) { throw new Error(`${viewDef.id}: view-request zonder query`); }
         const type = query.match(/^[A-Z]\w*/)?.[0];
         if (!type) { throw new Error(`${viewDef.id}: query begint niet met een resource type: ${query}`); }
-        const cap = sub('capability')?.valueUri;
-        if (cap !== undefined && !/\/CapabilityStatement\/OntsluitenBronsysteem-/.test(cap)) { throw new Error(`${viewDef.id}: capability ${cap} is geen OntsluitenBronsysteem-<vendor>`); }
+        // Repeatable: one request can be the deviating request of several vendors
+        const caps = (ext.extension || []).filter(e => e.url === 'capability').map(e => e.valueUri);
+        for (const cap of caps.filter(c => !/\/CapabilityStatement\/OntsluitenBronsysteem-/.test(c))) { throw new Error(`${viewDef.id}: capability ${cap} is geen OntsluitenBronsysteem-<vendor>`); }
         const req = { type, query, label: sub('label')?.valueString || type };
-        if (cap) { (result.vendors[cap] ??= []).push(req); } else { result.generic.push(req); }
+        if (caps.length) { caps.forEach(cap => (result.vendors[cap] ??= []).push(req)); } else { result.generic.push(req); }
     }
     return result;
 }
@@ -76,6 +77,9 @@ if (require.main === module) {
     const parsed = searchesFor({ id: 't', extension: [req('Observation/$lastn?code=x'), req('Condition?patient=1', 'x/CapabilityStatement/OntsluitenBronsysteem-V')] });
     assert.deepStrictEqual(parsed, { generic: [{ type: 'Observation', query: 'Observation/$lastn?code=x', label: 'Observation' }],
         vendors: { 'x/CapabilityStatement/OntsluitenBronsysteem-V': [{ type: 'Condition', query: 'Condition?patient=1', label: 'Condition' }] } });
+    const shared = req('Condition?patient=1', 'x/CapabilityStatement/OntsluitenBronsysteem-V');
+    shared.extension.push({ url: 'capability', valueUri: 'x/CapabilityStatement/OntsluitenBronsysteem-W' });
+    assert.deepStrictEqual(Object.keys(searchesFor({ id: 't', extension: [shared] }).vendors).map(vendorName), ['V', 'W'], 'repeated capability: request for each vendor');
     const viewDir = path.join(__dirname, '..', 'input', 'images');
     for (const f of fs.readdirSync(viewDir).filter(f => /^ViewDefinition-.+\.json$/.test(f))) {
         const s = searchesFor(JSON.parse(fs.readFileSync(path.join(viewDir, f), 'utf8')));

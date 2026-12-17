@@ -14,6 +14,8 @@ GET <ontsluiten-bronsysteem-base>/EpisodeOfCare?patient=<fhir_patient_id>&_inclu
 
 #### Sanday
 
+_Vervangt de standaard requests: contacten inclusief ziekenhuis opnames_
+
 **Afspraken (Sanday)**
 
 ```

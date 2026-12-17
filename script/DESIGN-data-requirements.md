@@ -29,14 +29,14 @@ Every view (ViewDefinition in `input/images`) needs a set of FHIR search request
 - **view-request extension on the ViewDefinition** (`StructureDefinition-view-request.json`, repeatable), one per request, with sub-extensions:
   - `query` (required): the exact query, e.g. `Observation?patient={{context.patientId}}&code=...`. Placeholders are `{{context.patientId}}` and `{{context.bsn}}`. The resource type is the start of the query;
   - `label`: a short description for the docs;
-  - `capability`: an `OntsluitenBronsysteem-<vendor>` CapabilityStatement. Makes it a deviating request for that vendor; without it the request is generic.
+  - `capability` (repeatable): an `OntsluitenBronsysteem-<vendor>` CapabilityStatement. Makes it a deviating request for those vendors, so vendors that need the same request share it; without it the request is generic.
 - The requests used to live in one Library per view (plus one per vendor) that the view pointed to. They moved onto the ViewDefinition because only the scripts in this folder read them: one file per view instead of a view plus a Library per vendor, and no naming glue between them. SQL on FHIR leaves fetching the data out of scope, so the extension fills a gap rather than bending the spec.
 
 ### Resolving requests (`script/datarequirements.js`)
 
 - `searchesFor(viewDef)` → `{ generic: [...], vendors: { capabilityUrl: [...] } }`. A request without a query, or with a `capability` that isn't an OntsluitenBronsysteem CapabilityStatement, is an error.
 - `searchesForVendor(s, capUrl)`: the vendor's own requests, plus the generic ones **for resource types the vendor doesn't cover**. A vendor's requests override whole resource types, not single requests: if it has one `Observation` request, all generic `Observation` requests are dropped for that vendor.
-- `requestGroups(s)` (for the docs): the generic list first ("Standaard"), then a section per vendor with only its extra requests. Vendors with the same differences share a section (header lists them, comma separated); vendors without differences get none. Consecutive requests with the same label share one title.
+- `requestGroups(s)` (for the docs): the generic list first ("Standaard"), then a section per vendor with its extra requests and a note naming the standard requests it replaces. Vendors with the same differences share a section (header lists them, comma separated); vendors without differences get none. Consecutive requests with the same label share one title.
 
 ### Generated outputs
 
@@ -58,7 +58,7 @@ The generated includes are committed because CI only runs the IG Publisher.
 Per view: one generic TestScript, plus one per vendor with its own requests. Each request becomes one test:
 
 - operation `read` (query `Type/id`) or `search` (also `Type/$operation`), with `${patientId}` / `${bsn}` as variables;
-- asserts: HTTP 200, response type (Bundle or the resource), and "the Bundle contains rows for this view" (`forEach` exists). That last one is a warning only when the view splits a resource type over several requests;
+- asserts: HTTP 200, response type (Bundle or the resource), and "the Bundle contains rows for this view" (`forEach` exists). That last one is hard only when the fixture has rows for the request and it is the only search (reads not counted) for its branch; otherwise a warning;
 - per fixture row the request should return, two asserts. Date-only values use `startsWith` (so `2012-08-10` matches `2012-08-10T00:00:00+02:00`), date/times with a time use FHIRPath equality (time zone aware), other values must be equal. Rows are matched to a request by its `code` parameter only:
   - hard: a row with one of the fixture row's `code.coding` (system and code) that the query asks for, and the values of its `code` and date columns. When the query has no `code` parameter the server may use its own code system, so the codings move to the warning-only assert. Without any hard condition there is no hard assert;
   - warning-only ("(teksten)"): the same plus the values of the text columns, because EHRs return their own display terms;

@@ -188,7 +188,10 @@ fs.readdirSync(viewDefPath).forEach(file => {
             doExampleRows(allExtractedRows, md_ui);
         } else {
             console.warn(`[WARN] ${file}: geen examples gevonden voor de UI wireframe`);
-            md_ui.push("<tr><td><i>Geen voorbeelden beschikbaar</i></td></tr>");
+            // Still show the column layout, with the same columns as doExampleRows
+            const headers = (viewDef.select[0].column || viewDef.select[0].unionAll[0].column).filter(c => c.name.charAt(0) !== '+' && c.name.charAt(0) !== '(');
+            md_ui.push("<tr><th></th>", ...headers.map(c => `<th>${c.name}</th>`), "</tr>",
+                `<tr><td></td><td colspan=${headers.length}><i>Geen voorbeelden beschikbaar</i></td></tr>`);
         }
         md_def.push("</tbody>",
             "</table>");
@@ -214,9 +217,11 @@ fs.readdirSync(viewDefPath).forEach(file => {
         ]);
         const groups = requestGroups(searches);
         // Without vendor exceptions just the list; otherwise a 'Standaard' section and a section per (set of) vendor(s)
-        // with only its own extra requests
+        // with its own extra requests and the standard ones it doesn't send
+        const dropNote = g => g.dropped.length ? [`_Vervangt de standaard requests: ${[...new Set(g.dropped.map(i => searches.generic[i].label))].join(', ')}_`] : [];
         const md_req = groups.length === 1 ? toItems(groups[0].requests) : groups.flatMap(g => [
             `#### ${g.vendors.length ? g.vendors.join(', ') : 'Standaard'}`,
+            ...dropNote(g),
             ...toItems(g.requests)
         ]);
         writeOrRemove(path.join(mdPath, `${viewDef.id}-request.md`), md_req.length ? md_req.join('\n\n') + '\n' : '');
