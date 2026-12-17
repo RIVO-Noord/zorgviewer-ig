@@ -36,7 +36,7 @@
   "test": [
     {
       "name": "Medische hulpmiddelen - DeviceUseStatement",
-      "description": "GET [base]/DeviceUseStatement?patient=${patientId}",
+      "description": "GET [base]/DeviceUseStatement?patient=${patientId}&_include=DeviceUseStatement:device",
       "action": [
         {
           "operation": {
@@ -47,7 +47,7 @@
             "resource": "DeviceUseStatement",
             "accept": "json",
             "encodeRequestUrl": true,
-            "params": "?patient=${patientId}"
+            "params": "?patient=${patientId}&_include=DeviceUseStatement:device"
           }
         },
         {
@@ -117,6 +117,13 @@
           "assert": {
             "description": "Kolom 'Toelichting' gevuld",
             "expression": "entry.resource.where(resourceType='DeviceUseStatement').select(note[0].text).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Hulpmiddel omschrijving' gevuld",
+            "expression": "entry.resource.where(resourceType='DeviceUseStatement').select(device).exists()",
             "warningOnly": true
           }
         }

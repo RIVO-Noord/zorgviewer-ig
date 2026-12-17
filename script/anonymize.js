@@ -1215,7 +1215,7 @@ function replaceInSections(ctx, sections) {
     }
 }
 
-// --- Host names and ids ---
+// --- Host names ---
 
 const ABSOLUTE_URL = /^https?:\/\//i;
 
@@ -1229,10 +1229,10 @@ function replaceHostname(url) {
     }
 }
 
-/** Replace host names in link.url, entry.fullUrl and every reference, and truncate resource ids over 64 characters (Epic). */
-function replaceHostnamesAndIds(ctx, node, parentKey = null, where = '') {
+/** Replace host names in link.url, entry.fullUrl and every reference. */
+function replaceHostnames(ctx, node, parentKey = null, where = '') {
     if (Array.isArray(node)) {
-        node.forEach((n, i) => replaceHostnamesAndIds(ctx, n, parentKey, `${where}[${i}]`));
+        node.forEach((n, i) => replaceHostnames(ctx, n, parentKey, `${where}[${i}]`));
         return;
     }
     if (!isObject(node)) {
@@ -1241,19 +1241,15 @@ function replaceHostnamesAndIds(ctx, node, parentKey = null, where = '') {
     for (const [key, value] of Object.entries(node)) {
         const at = where ? `${where}.${key}` : key;
         if (typeof value === 'string') {
-            let replacement = value;
             if (ABSOLUTE_URL.test(value) && (key === 'reference' || (key === 'url' && parentKey === 'link') || (key === 'fullUrl' && parentKey === 'entry'))) {
-                replacement = replaceHostname(value);
-            } else if (key === 'id' && (parentKey === null || parentKey === 'resource') && value.length > 64) {
-                replacement = value.substring(0, 64);
-                console.log(`Truncating id at ${at} from ${value.length} to 64 characters.`);
-            }
-            if (replacement !== value) {
-                node[key] = replacement;
-                recordChange(ctx, at, value, replacement);
+                const replacement = replaceHostname(value);
+                if (replacement !== value) {
+                    node[key] = replacement;
+                    recordChange(ctx, at, value, replacement);
+                }
             }
         } else if (value !== null && typeof value === 'object') {
-            replaceHostnamesAndIds(ctx, value, key, at);
+            replaceHostnames(ctx, value, key, at);
         }
     }
 }
@@ -1287,8 +1283,8 @@ function processFile(file) {
             ctx.presentFakes.add(fake);
         }
     }
-    // Before indexing, so references, fullUrls and locators all use the new host names and ids
-    replaceHostnamesAndIds(ctx, root);
+    // Before indexing, so references and fullUrls use the new host names
+    replaceHostnames(ctx, root);
     const index = collectResources(root);
 
     // Persons, contacts and organizations

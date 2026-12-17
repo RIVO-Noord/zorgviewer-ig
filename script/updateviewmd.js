@@ -283,7 +283,7 @@ function doColumnDefs(columns, md_def) {
 
 function doColumn(column, md) {
     md.push(`<td>${column.name}</td>`)
-    md.push(`<td><samp>${column.path}</samp></td>`)
+    md.push(`<td><samp>${column.path.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\r?\n/g, "\\n")}</samp></td>`)
     md.push(`<td><code>${column.type && column.type.split('/').join("</code> of <code>")}</code></td>`)
     md.push(`<td>${column.tag ? column.tag[0].value : "<i>nvt</i>"}</td>`)
     md.push(`<td>${column.description || ""}</td>`);
@@ -454,7 +454,7 @@ function doExampleRows(allExtractedRows, md_ui) {
 }
 
 // maxLength: the UI wireframe truncates, the test cases show the full expected value
-function extractExampleData(select, example, exampleFileName, invocations = userInvocationTable, maxLength = 80) {
+function extractExampleData(select, example, exampleFileName, invocations = userInvocationTable, maxLength = 200) {
     const extractedValues = select.column.map(column => {
         let evalResult;
         try {
@@ -475,8 +475,10 @@ function extractExampleData(select, example, exampleFileName, invocations = user
                 }
             } else {
                 value = evalResult[0].toString();
-                if (value.length > maxLength) value = `${value.substring(0, maxLength)}...`;
-                value = value.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\r?\n/g, "<br/>");
+                if (!value.startsWith("<table>")) { // if html on purpose don't replace or truncate
+                    if (value.length > maxLength) value = `${value.substring(0, maxLength)}...`;
+                    value = value.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\r?\n/g, "<br/>");
+                }
             }
         }
         return { name: column.name, type: column.type, value: value };

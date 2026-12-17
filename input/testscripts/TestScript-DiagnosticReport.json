@@ -1,0 +1,126 @@
+{
+  "resourceType": "TestScript",
+  "id": "DiagnosticReport",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/DiagnosticReport",
+  "name": "DiagnosticReport",
+  "title": "Test Pathologie en cytologie, Lab en Microbiologie verslagen",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-DiagnosticReport door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Pathologie en cytologie, Lab en Microbiologie verslagen - DiagnosticReport",
+      "description": "GET [base]/DiagnosticReport?patient=${patientId}&_include=DiagnosticReport:result:Observation",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "DiagnosticReport",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}&_include=DiagnosticReport:result:Observation"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='DiagnosticReport').exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='DiagnosticReport').select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Datum' gevuld",
+            "expression": "entry.resource.where(resourceType='DiagnosticReport').select(effectiveDateTime).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Test' gevuld",
+            "expression": "entry.resource.where(resourceType='DiagnosticReport').select(code.text).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Uitvoerder' gevuld",
+            "expression": "entry.resource.where(resourceType='DiagnosticReport').select(performer.actor.display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Nummer' gevuld",
+            "expression": "entry.resource.where(resourceType='DiagnosticReport').select(identifier.where(type.text='Filler Identifier').value).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Categorie' gevuld",
+            "expression": "entry.resource.where(resourceType='DiagnosticReport').select(category.text).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Status' gevuld",
+            "expression": "entry.resource.where(resourceType='DiagnosticReport').select(status).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ]
+}

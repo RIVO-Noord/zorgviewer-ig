@@ -20,7 +20,7 @@ const fixturesDir = path.join(root, 'testdata');
 const capabilitiesDir = path.join(root, 'capabilities');
 const CANONICAL = 'http://fhir.hl7.nl/zorgviewer';
 const BASE_CAPABILITY = `${CANONICAL}/CapabilityStatement/OntsluitenBronsysteem`;
-const CUSTOM_FN = /\.(lookup|translate|leeftijd|resolve)\(/;
+const CUSTOM_FN = /\.?\b(lookup|translate|leeftijd|resolve)\(/;
 
 // Branches = every node with a forEach, in a top-level select or inside its unionAll.
 function branches(viewDef) {
@@ -218,6 +218,8 @@ if (require.main === module) {
     check.deepStrictEqual(fhirpath.evaluate(utc, byCode.assert.expression, null, stu3), [true], 'dateTime matches across time zones');
     check.strictEqual(valueMatches(1), "$this.toString() = '1'", 'numbers match exactly');
     check.strictEqual(fixtureAsserts({ ...bpBranch, column: [] }, [bpBundle], 'Observation?category=x').length, 1, 'no hard conditions: no hard assert');
+    check.strictEqual(testablePath('code.translate(x)'), 'code', 'custom function after a dot is cut off');
+    check.strictEqual(testablePath("'a' + resolve().id"), null, 'custom function without a dot is not testable');
     // Generated output only: clear it, so a dropped view or vendor request doesn't leave a stale TestScript
     fs.rmSync(outDir, { recursive: true, force: true });
     fs.mkdirSync(outDir, { recursive: true });
