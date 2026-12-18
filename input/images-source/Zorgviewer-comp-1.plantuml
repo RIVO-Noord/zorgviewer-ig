@@ -12,28 +12,30 @@ skinparam component {
 cloud "..." {
  [Zorgviewer]
  [Zorgpad] <<future>>
- [Toestemming, Addressering] <<internal>>
+ [Lokalisatie (& Toestemming & Adressering)] <<internal>>
 }
 
 node "Bronsysteem direct" as bst1 {
  [Zorgviewer Host] as bst1_host
  [Authenticatie] as bst1_auth
- [Bronsysteem ontsluiting] as bst1_bso
- [Bronsysteem, Logging] as bst1_bal
+ [Bronsysteem] as bst1_bso
+ [XIS & Logging] as bst1_bal
  [bst1_host]-->[bst1_bal]
  [bst1_bso]-->[bst1_bal]
+ [bst1_auth]-->[bst1_bal]
 }
-note top of bst1 : E.g. een Epic huis:\n* Bronsysteem ontsluiting = IRIS of Rhapsody\n* Zorgviewer Host = Hyperspace\n* Bronsysteem = Epic
+note top of bst1 : E.g. een Epic huis:\n* Bronsysteem = Epic via IRIS of Rhapsody\n* Zorgviewer Host = Epic Hyperspace
 
 node "Bronsysteem via Platform" as bst2 {
  [Zorgviewer Host] as bst2_host <<Meerdere>>
  [Authenticatie] as bst2_auth <<Meerdere>>
- [Bronsysteem ontsluiting] as bst2_bso <<Platform>>
- [Bronsysteem, Logging] as bst2_bal <<Meerdere>>
+ [Bronsysteem] as bst2_bso <<Platform>>
+ [XIS & Logging] as bst2_bal <<Meerdere>>
  [bst2_bso]-->[bst2_bal]
  [bst2_host]-->[bst2_bal]
+ [bst2_auth]-->[bst2_bal] 
 }
-note bottom of bst2 : E.g. een Chipsoft of Topicus huis:\n* Zorgviewer Host = HiX of VIPLive\n* Authenticatie = Zorgplatform of VIPLive Auth\n* Bronsysteem ontsluiting = Zorgplatform of VIPLive
+note bottom of bst2 : E.g. een Chipsoft of Topicus huis:\n* Zorgviewer Host = HiX of VIPLive\n* Authenticatie = Zorgplatform of VIPLive Auth\n* Bronsysteem = HiX via Zorgplatform of VIPLive
 
 node "Zorgviewer Host Los" as bst3 <<future>> {
  [Zorgviewer Host] as bst3_host <<future>>
@@ -46,7 +48,7 @@ node "Zorgviewer Host Los" as bst3 <<future>> {
 [Zorgviewer]-d->[bst1_auth] : 2. identity
 [Zorgviewer]..>[bst3_auth] : 2. identity
 [Zorgviewer]-d->[bst2_auth] : 2. identity
-[Zorgviewer]-u->[Toestemming, Addressering] : 3. endpoints
+[Zorgviewer]-u->[Lokalisatie (& Toestemming & Adressering)] : 3. endpoints
 [Zorgviewer]->[bst1_bso] : 4. bevragen
 [Zorgviewer]->[bst2_bso] : 4. bevragen
 [Zorgviewer]-u->[Zorgpad] : 5. filters
