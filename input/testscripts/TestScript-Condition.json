@@ -1,0 +1,161 @@
+{
+  "resourceType": "TestScript",
+  "id": "Condition",
+  "url": "http://fhir.hl7.nl/zorgviewer/TestScript/Condition",
+  "name": "Condition",
+  "title": "Test Problemen",
+  "status": "draft",
+  "description": "Gegenereerd uit ViewDefinition-Condition door script/viewdef-to-testscript.js. Niet handmatig wijzigen.",
+  "metadata": {
+    "capability": [
+      {
+        "required": true,
+        "validated": false,
+        "capabilities": {
+          "reference": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem"
+        }
+      }
+    ]
+  },
+  "fixture": [
+    {
+      "id": "testpatient1",
+      "autocreate": false,
+      "autodelete": false,
+      "resource": {
+        "reference": "Bundle/testpatient1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "name": "patientId",
+      "hint": "FHIR Patient.id van Testpatiënt 1 in het bronsysteem"
+    }
+  ],
+  "test": [
+    {
+      "name": "Problemen - Condition",
+      "description": "GET [base]/Condition?patient=${patientId}",
+      "action": [
+        {
+          "operation": {
+            "type": {
+              "system": "http://hl7.org/fhir/testscript-operation-codes",
+              "code": "search"
+            },
+            "resource": "Condition",
+            "accept": "json",
+            "encodeRequestUrl": true,
+            "params": "?patient=${patientId}"
+          }
+        },
+        {
+          "assert": {
+            "description": "HTTP 200",
+            "response": "okay",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Response is een Bundle",
+            "resource": "Bundle",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Bundle bevat rijen voor deze view",
+            "expression": "entry.resource.where(resourceType='Condition').exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Testpatiënt 1: Problemen (incl. diagnoses) - status actief",
+            "expression": "entry.resource.where(resourceType='Condition').where(select(onsetPeriod.start | onsetDateTime).where($this.toString().startsWith('2012-08-10')).exists() and select(clinicalStatus).where($this.toString() = 'active').exists()).exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Testpatiënt 1: Problemen (incl. diagnoses) - status actief (teksten)",
+            "expression": "entry.resource.where(resourceType='Condition').where(select(onsetPeriod.start | onsetDateTime).where($this.toString().startsWith('2012-08-10')).exists() and select(clinicalStatus).where($this.toString() = 'active').exists() and select(code.text | code.coding[0].display).where($this.toString() = 'Oedeem').exists() and select(note.text).where($this.toString() = 'Geleidelijk in de loop van dagen erger geworden. Geen roodheid of pijn.').exists()).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Testpatiënt 1: Problemen (incl. diagnoses) - status inactief",
+            "expression": "entry.resource.where(resourceType='Condition').where(select(onsetPeriod.start | onsetDateTime).where($this.toString().startsWith('2012-11-15')).exists() and select(clinicalStatus).where($this.toString() = 'inactive').exists()).exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Testpatiënt 1: Problemen (incl. diagnoses) - status inactief (teksten)",
+            "expression": "entry.resource.where(resourceType='Condition').where(select(onsetPeriod.start | onsetDateTime).where($this.toString().startsWith('2012-11-15')).exists() and select(clinicalStatus).where($this.toString() = 'inactive').exists() and select(code.text | code.coding[0].display).where($this.toString() = 'Kortademigheid').exists()).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Testpatiënt 1: Problemen (incl. diagnoses) - status inactief, met einddatum",
+            "expression": "entry.resource.where(resourceType='Condition').where(select(onsetPeriod.start | onsetDateTime).where($this.toString().startsWith('2011-04-20')).exists() and select(clinicalStatus).where($this.toString() = 'inactive').exists()).exists()",
+            "warningOnly": false
+          }
+        },
+        {
+          "assert": {
+            "description": "Testpatiënt 1: Problemen (incl. diagnoses) - status inactief, met einddatum (teksten)",
+            "expression": "entry.resource.where(resourceType='Condition').where(select(onsetPeriod.start | onsetDateTime).where($this.toString().startsWith('2011-04-20')).exists() and select(clinicalStatus).where($this.toString() = 'inactive').exists() and select(code.text | code.coding[0].display).where($this.toString() = 'Polsfractuur').exists() and select(note.text).where($this.toString() = 'Gevallen op kunstijsbaan.').exists()).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Bron' gevuld",
+            "expression": "entry.resource.where(resourceType='Condition').select(meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Datum' gevuld",
+            "expression": "entry.resource.where(resourceType='Condition').select(onsetPeriod.start | onsetDateTime).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Diagnose' gevuld",
+            "expression": "entry.resource.where(resourceType='Condition').select(code.text | code.coding[0].display).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom 'Status' gevuld",
+            "expression": "entry.resource.where(resourceType='Condition').select(clinicalStatus).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '+Toelichting' gevuld",
+            "expression": "entry.resource.where(resourceType='Condition').select(note.text).exists()",
+            "warningOnly": true
+          }
+        },
+        {
+          "assert": {
+            "description": "Kolom '(regelkleur)' gevuld",
+            "expression": "entry.resource.where(resourceType='Condition').select(clinicalStatus).exists()",
+            "warningOnly": true
+          }
+        }
+      ]
+    }
+  ]
+}

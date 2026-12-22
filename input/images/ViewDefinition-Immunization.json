@@ -4,6 +4,9 @@
   "resource": "Bundle",
   "id": "ViewDefinition-Immunization",
   "title": "Vaccinaties",
+  "extension": [
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "vaccinaties" }, { "url": "query", "valueString": "Immunization?patient={{context.patientId}}&status=completed" }] }
+  ],
   "profile": "http://nictiz.nl/fhir/StructureDefinition/zib-Vaccination",
   "constant": [ {
     "name": "sortColumn",

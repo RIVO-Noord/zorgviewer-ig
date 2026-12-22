@@ -3,6 +3,9 @@
   "resource": "Bundle",
   "id": "ViewDefinition-EncounterReport",
   "title": "Huisarts SOEP verslagen",
+  "extension": [
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "SOEP verslagen" }, { "url": "query", "valueString": "Composition?patient={{context.patientId}}&type=http://loinc.org|67781-5" }] }
+  ],
   "profile": "http://nictiz.nl/fhir/StructureDefinition/gp-EncounterReport",
   "select": [
     {

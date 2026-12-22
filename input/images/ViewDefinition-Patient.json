@@ -3,6 +3,10 @@
   "resource": "Bundle",
   "id": "ViewDefinition-Patient",
   "title": "Patient",
+  "extension": [
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "naar patient op basis van de BSN" }, { "url": "query", "valueString": "Patient?identifier={{context.bsn}}" }] },
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "patient op basis van de fhir_patient_id" }, { "url": "query", "valueString": "Patient/{{context.patientId}}" }] }
+  ],
   "profile": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/Patient",
   "select": [
     {

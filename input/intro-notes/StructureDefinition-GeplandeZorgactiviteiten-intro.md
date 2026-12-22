@@ -17,8 +17,6 @@
 
 ### Request
 
-1. Opvragen (search) geplande verrichtingen & verpleegkundigeinterventies
-
-    `GET <ontsluiten-bronsysteem-base>/ProcedureRequest?patient=<fhir_patient_id>&status=active`
+{% include ViewDefinition-GeplandeZorgactiviteiten-request.md %}
 
 {% include bronsysteem-herkennen.md %}

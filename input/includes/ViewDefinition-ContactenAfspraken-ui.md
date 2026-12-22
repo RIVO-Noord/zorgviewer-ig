@@ -33,26 +33,6 @@
 </td></tr>
 <tr><td></td>
 <td>CGM</td>
-<td>4-3-2026</td>
-<td>Pharmeon acceptatie zorgverlener<br/>Huisartsen, niet apotheekhoudend</td>
-<td></td>
-<td>finished</td>
-<td>Ambulatory notitie/memo</td>
-<td></td>
-</tr><tr><td></td><td colspan=7>
-</td></tr>
-<tr><td></td>
-<td>CGM</td>
-<td>26-2-2026</td>
-<td>Pharmeon acceptatie zorgverlener<br/>Huisartsen, niet apotheekhoudend</td>
-<td></td>
-<td>finished</td>
-<td>Ambulatory Anders</td>
-<td></td>
-</tr><tr><td></td><td colspan=7>
-</td></tr>
-<tr><td></td>
-<td>CGM</td>
 <td>30-9-2025</td>
 <td>Lisette Testartsma<br/>Huisartsen, niet apotheekhoudend</td>
 <td></td>
@@ -68,16 +48,6 @@
 <td>ZPS HC</td>
 <td>unknown</td>
 <td>Inpatient Encounter Chirurgie</td>
-<td></td>
-</tr><tr><td></td><td colspan=7>
-</td></tr>
-<tr><td></td>
-<td>CGM</td>
-<td>11-3-2025</td>
-<td>Pharmeon acceptatie zorgverlener<br/>Huisartsen, niet apotheekhoudend</td>
-<td></td>
-<td>finished</td>
-<td>Ambulatory consult</td>
 <td></td>
 </tr><tr><td></td><td colspan=7>
 </td></tr>
@@ -112,16 +82,6 @@
 </tr><tr><td></td><td colspan=7>
 </td></tr>
 <tr><td></td>
-<td>CGM</td>
-<td>15-11-2012</td>
-<td>Pharmeon acceptatie zorgverlener<br/>Huisartsen, niet apotheekhoudend</td>
-<td></td>
-<td>finished</td>
-<td>Ambulatory notitie/memo</td>
-<td></td>
-</tr><tr><td></td><td colspan=7>
-</td></tr>
-<tr><td></td>
 <td>Nexus</td>
 <td>16-8-2012 12:22 - 19-8-2012 13:22</td>
 <td>Lisette Testartsma<br/>Orthopedie</td>
@@ -139,36 +99,6 @@
 <td>finished</td>
 <td>inpatient</td>
 <td>other</td>
-</tr><tr><td></td><td colspan=7>
-</td></tr>
-<tr><td></td>
-<td>CGM</td>
-<td>10-8-2012</td>
-<td>Pharmeon acceptatie zorgverlener<br/>Huisartsen, niet apotheekhoudend</td>
-<td></td>
-<td>finished</td>
-<td>Ambulatory notitie/memo</td>
-<td></td>
-</tr><tr><td></td><td colspan=7>
-</td></tr>
-<tr><td></td>
-<td>CGM</td>
-<td>20-4-2011</td>
-<td>Pharmeon acceptatie zorgverlener<br/>Huisartsen, niet apotheekhoudend</td>
-<td></td>
-<td>finished</td>
-<td>Ambulatory notitie/memo</td>
-<td></td>
-</tr><tr><td></td><td colspan=7>
-</td></tr>
-<tr><td></td>
-<td>CGM</td>
-<td>20-4-2011</td>
-<td>Pharmeon acceptatie zorgverlener<br/>Huisartsen, niet apotheekhoudend</td>
-<td></td>
-<td>finished</td>
-<td>Ambulatory consult</td>
-<td></td>
 </tr><tr><td></td><td colspan=7>
 </td></tr>
 </tbody>

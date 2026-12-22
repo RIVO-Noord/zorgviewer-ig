@@ -3,6 +3,9 @@
   "resource": "Bundle",
   "id": "ViewDefinition-GeplandeZorgactiviteiten",
   "title": "Geplande zorgactiviteiten",
+  "extension": [
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "geplande verrichtingen & verpleegkundigeinterventies" }, { "url": "query", "valueString": "ProcedureRequest?patient={{context.patientId}}&status=active" }] }
+  ],
   "profile": [
     "http://nictiz.nl/fhir/StructureDefinition/zib-PlannedProcedure",
     "http://nictiz.nl/fhir/StructureDefinition/eoverdracht-PlannedCareActivity"

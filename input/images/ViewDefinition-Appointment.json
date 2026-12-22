@@ -3,6 +3,9 @@
   "resource": "Bundle",
   "id": "ViewDefinition-Appointment",
   "title": "Afspraken",
+  "extension": [
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "afspraken (BgZ)" }, { "url": "query", "valueString": "Appointment?patient={{context.patientId}}&status=booked,pending,proposed" }] }
+  ],
   "select": [
     {
       "column": [

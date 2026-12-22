@@ -63,7 +63,8 @@ function checkConceptMap(cm, sourceName, sourceConcepts, targetVS, targetConcept
     const mappedTargetCodes = new Set();
 
     cm.group.forEach((group, gIdx) => {
-        const groupName = group.sourceVersion || `Group ${gIdx}`;
+        // Findings are printed together at the end, so name the ConceptMap
+        const groupName = `ConceptMap-${cm.id}, ${group.sourceVersion || `group ${gIdx}`}`;
         
         // group.target is a code system (R4), so compare it to the systems the ValueSet includes
         const targetSystems = targetVS.compose.include.map(inc => inc.system);
@@ -122,7 +123,7 @@ function checkConceptMap(cm, sourceName, sourceConcepts, targetVS, targetConcept
             });
         });
         if (missingFromSource.length > 0) {
-            errors.push(`The following codes in source ValueSet are not mapped: ${missingFromSource.join(', ')}`);
+            errors.push(`[ConceptMap-${cm.id}] The following codes in the source ValueSet (${sourceName}) are not mapped: ${missingFromSource.join(', ')}`);
         }
     }
 

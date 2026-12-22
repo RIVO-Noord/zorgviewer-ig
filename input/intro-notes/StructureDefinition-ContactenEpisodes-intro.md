@@ -17,6 +17,6 @@
 
 ### Request
 
-...
+{% include ViewDefinition-ContactenEpisodes-request.md %}
 
 {% include bronsysteem-herkennen.md %}

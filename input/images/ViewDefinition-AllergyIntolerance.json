@@ -3,6 +3,11 @@
   "resource": "Bundle",
   "id": "ViewDefinition-AllergyIntolerance",
   "title": "Allergieën en intoleranties",
+  "extension": [
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "allergieën en intoleranties, alleen medicatie categorie" }, { "url": "query", "valueString": "AllergyIntolerance?patient={{context.patientId}}&category=medication" }, { "url": "capability", "valueUri": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem-CGM" }] },
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "allergieën en intoleranties, alleen medicatie categorie" }, { "url": "query", "valueString": "AllergyIntolerance?patient={{context.patientId}}&category=medication" }, { "url": "capability", "valueUri": "http://fhir.hl7.nl/zorgviewer/CapabilityStatement/OntsluitenBronsysteem-Sanday" }] },
+    { "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/view-request", "extension": [{ "url": "label", "valueString": "allergieën en intoleranties" }, { "url": "query", "valueString": "AllergyIntolerance?patient={{context.patientId}}" }] }
+  ],
   "select": [
     {
       "column": [

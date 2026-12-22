@@ -42,11 +42,11 @@ Bovenop constraint **zv-pat-1**:
 
 ### Requests
 
-1. Opvragen (search) naar patient op basis van de BSN
+{% include ViewDefinition-Patient-request.md %}
 
-    `GET <bronsysteem-ontsluiting-base/Patient?identifier=<BSN>`
+Alternatieven voor de search op BSN (1):
 
-1. Of opvragen (search) middels POST, zie: [FHIR STU3 http search](https://hl7.org/fhir/STU3/http.html#search)
+1. Opvragen (search) middels POST, zie: [FHIR STU3 http search](https://hl7.org/fhir/STU3/http.html#search)
 
     `POST <bronsysteem-ontsluiting-base/Patient/_search`
 
@@ -54,7 +54,7 @@ Bovenop constraint **zv-pat-1**:
 
     `identifier=<BSN>`
 
-1. Of (Sanday) opvragen (match) middels POST, zie: [FHIR STU3 operation-patient-match](https://hl7.org/fhir/STU3/operation-patient-match.html)
+1. (Sanday) Opvragen (match) middels POST, zie: [FHIR STU3 operation-patient-match](https://hl7.org/fhir/STU3/operation-patient-match.html)
 
     `POST <bronsysteem-ontsluiting-base/Patient/$match`
 
@@ -68,10 +68,6 @@ Bovenop constraint **zv-pat-1**:
       } ]
     }
     ```
-
-1. Opvragen (read) patient op basis van de fhir_patient_id
-
-    `GET <ontsluiten-bronsysteem-base>/Patient/<fhir_patient_id>`
 
 ### Response
 

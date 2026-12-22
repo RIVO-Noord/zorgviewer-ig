@@ -78,6 +78,15 @@ N.B. Als je Powershell gebruikt let er dan op dat Docker Desktop draait!
 ```
 1. (optioneel) bouw lokaal de IG en check output - zie "To build the IG"
 
+    Of bouw in de docker (Bash of Powershell); de output komt in `./output`:
+
+    ```
+    > docker start zv
+    > docker exec zv bash -c "cd /app && java -jar input-cache/publisher.jar -ig ig.ini"
+    ```
+
+    Lokale, niet-geanonimiseerde originelen van examples horen in `_local/examples` (gitignored), niet in `input/examples`: de IG Publisher laadt alles in `input/examples` en stopt op dubbele ids.
+
 ### Afhechten van een Release
 
 1. Werk de volgende files bij: 

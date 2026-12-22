@@ -39,42 +39,6 @@
 <td>4 of meer keer per week (score 2)</td>
 </tr><tr><td></td><td colspan=7>
 </td></tr>
-<tr><td>&#9660;</td>
-<td>Sanday</td>
-<td>21-8-2025</td>
-<td>aantal alcoh. dranken op dag (FiveShot2)</td>
-<td></td>
-<td></td>
-<td>10 of meer (score 2)</td>
-</tr><tr><td></td><td colspan=7>
-</td></tr>
-<tr><td>&#9660;</td>
-<td>Sanday</td>
-<td>21-8-2025</td>
-<td>geërgerd aan opm. drankgew. (FiveShot3)</td>
-<td></td>
-<td></td>
-<td>ja (score 1)</td>
-</tr><tr><td></td><td colspan=7>
-</td></tr>
-<tr><td>&#9660;</td>
-<td>Sanday</td>
-<td>21-8-2025</td>
-<td>schuldig over drankgewoonten (FiveShot4)</td>
-<td></td>
-<td></td>
-<td>ja (score 1)</td>
-</tr><tr><td></td><td colspan=7>
-</td></tr>
-<tr><td>&#9660;</td>
-<td>Sanday</td>
-<td>21-8-2025</td>
-<td>'s ochts drinken tegen kater (FiveShot5)</td>
-<td></td>
-<td></td>
-<td>ja (score 1)</td>
-</tr><tr><td></td><td colspan=7>
-</td></tr>
 <tr><td colspan=8><b>Drugs</b></td></tr>
 <tr><td>&#9660;</td>
 <td>CGM</td>

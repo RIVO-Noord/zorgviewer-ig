@@ -17,8 +17,6 @@
 
 ### Request
 
-1. Opvragen (search) voedingsadviezen
-
-    `GET <ontsluiten-bronsysteem-base>/NutritionOrder?patient=<fhir_patient_id>`
+{% include ViewDefinition-NutritionAdvice-request.md %}
 
 {% include bronsysteem-herkennen.md %}
