@@ -125,7 +125,7 @@ function buildTestScript(viewDef, name, fixtures, requests, vendor = null, capab
             }
             const columnAsserts = b.column.flatMap(c => {
                 const p = testablePath(c.path);
-                return p ? [assert(`Kolom '${c.name}' gevuld`, { expression: `${b.forEach}.select(${p}).exists()` }, true)] : [];
+                return p && p.trim() !== "''" ? [assert(`Kolom '${c.name}' gevuld`, { expression: `${b.forEach}.select(${p}).where(iif($this is System.String, $this != '', true)).exists()` }, true)] : [];
             });
             // Rows are required only when the fixture expects them for this query and it's the branch's only search
             // (one of several partial searches may legitimately return nothing)
