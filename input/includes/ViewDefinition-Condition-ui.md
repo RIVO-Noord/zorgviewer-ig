@@ -156,7 +156,7 @@
 </td></tr>
 <tr><td>&#9660;</td>
 <td>Nexus</td>
-<td>1-1-2001</td>
+<td>2001</td>
 <td>fractuur van pols</td>
 <td>Niet actueel</td>
 <td>inactive</td>

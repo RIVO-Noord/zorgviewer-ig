@@ -14,7 +14,7 @@
 <td>Nictiz</td>
 <td>2001</td>
 <td>Zich wassen</td>
-<td>Ernstige stoornis</td>
+<td>ERNSTIGE stoornis (aanzienlijk, hoog, sterk, ...) 50-95%</td>
 <td></td>
 <td></td>
 </tr><tr><td></td><td colspan=6>
