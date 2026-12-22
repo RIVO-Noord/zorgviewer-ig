@@ -161,7 +161,11 @@ function buildTestScript(viewDef, name, fixtures, requests, vendor = null, capab
         ],
         test: tests
     };
-    if (viewDef.profile) ts.profile = [{ id: 'profile', reference: viewDef.profile }];
+    if (viewDef.profile) {
+        ts.profile = [viewDef.profile].flat().map((reference, i) => ({
+            id: i === 0 ? 'profile' : `profile-${i + 1}`, reference
+        }));
+    }
     return ts;
 }
 
