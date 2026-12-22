@@ -1,0 +1,48 @@
+{
+    "resourceType": "StructureDefinition",
+    "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/FunctioneleOfMentaleStatus",
+    "name": "FunctioneleOfMentaleStatus",
+    "title": "FunctioneleOfMentaleStatus",
+    "status": "active",
+    "description": "Functionele of mentale status (Observation)",
+    "kind": "resource",
+    "abstract": false,
+    "type": "Observation",
+    "baseDefinition": "http://nictiz.nl/fhir/StructureDefinition/zib-FunctionalOrMentalStatus",
+    "derivation": "constraint",
+    "differential": {
+        "element": [
+            {
+                "id": "Observation.extension:MedicalDevice",
+                "path": "Observation.extension",
+                "sliceName": "MedicalDevice",
+                "mustSupport": true
+            },
+            {
+                "id": "Observation.category",
+                "path": "Observation.category",
+                "mustSupport": true
+            },
+            {
+                "id": "Observation.code",
+                "path": "Observation.code",
+                "mustSupport": true
+            },
+            {
+                "id": "Observation.effective[x]",
+                "path": "Observation.effective[x]",
+                "mustSupport": true
+            },
+            {
+                "id": "Observation.value[x]",
+                "path": "Observation.value[x]",
+                "mustSupport": true
+            },
+            {
+                "id": "Observation.comment",
+                "path": "Observation.comment",
+                "mustSupport": true
+            }
+        ]
+    }
+}
