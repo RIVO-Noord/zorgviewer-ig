@@ -457,8 +457,10 @@ function doExampleRow(extractedData, md_ui) {
 
 function formatDisplayValue(column, displayValue) {
     if ((column.type == "date" || column.type == "dateTime") && displayValue) {
-        const date = new Date(displayValue);
-        displayValue = date.toLocaleDateString('nl-NL', { timeZone: 'CET' });
+        if (!/^\d{4}(-\d{2})?$/.test(displayValue)) {
+            const date = new Date(displayValue);
+            displayValue = date.toLocaleDateString('nl-NL', { timeZone: 'CET' });
+        }
     }
     else if ((column.type == "Period" || column.type == "Period:date") && displayValue) { // special case for Period; display as start - end
         const period = displayValue.split(' - ');
