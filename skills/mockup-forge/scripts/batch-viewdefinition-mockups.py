@@ -8,7 +8,7 @@ en genereert HTML mockups voor elk daarvan.
 GEBRUIK:
     python3 batch-viewdefinition-mockups.py \\
         --input-dir /app/input/includes \\
-        --output-dir /app/output/mockups \\
+        --output-dir /app/_local/Mockups/mockups \\
         [--render-png]
 
 OPTIES:

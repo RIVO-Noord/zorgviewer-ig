@@ -1,0 +1,54 @@
+{
+  "resourceType": "http://hl7.org/fhir/uv/sql-on-fhir/StructureDefinition/ViewDefinition",
+  "resource": "Bundle",
+  "id": "ViewDefinition-FunctioneleOfMentaleStatus",
+  "title": "Functionele en mentale status",
+  "profile": "http://nictiz.nl/fhir/StructureDefinition/zib-FunctionalOrMentalStatus",
+  "select": [
+    {
+      "column": [
+        {
+          "path": "meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri",
+          "name": "Bron",
+          "description": "Lookup adhv uri (AGB-Z of OID) <code>&lt;adressering-base&gt;/Organization?identifier=&lt;bron-uri&gt;</code> en gebruik dan <code>Organization.name</code>",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "nvt" } ]
+        },
+        {
+          "path": "effectivePeriod.start",
+          "name": "Datum",
+          "description": "Datum waarop de status is vastgesteld; ook een gedeeltelijke datum is mogelijk.",
+          "type": "dateTime",
+          "tag": [ { "name": "Zib element", "value": "StatusDatum" } ]
+        },
+        {
+          "path": "iif(code.text.exists(), code.text, code.coding[0].display)",
+          "name": "Status",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "StatusNaam" } ]
+        },
+        {
+          "path": "iif(valueCodeableConcept.text.exists(), valueCodeableConcept.text, valueCodeableConcept.coding[0].display)",
+          "name": "Mate van beperking",
+          "description": "Beoordeeld zonder gebruik van een eventueel hulpmiddel.",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "StatusWaarde" } ]
+        },
+        {
+          "path": "extension('http://nictiz.nl/fhir/StructureDefinition/zib-FunctionalOrMentalStatus-MedicalDevice').valueReference.select(iif(display.exists(), display, reference)).join(', ')",
+          "name": "Hulpmiddel",
+          "description": "Weergave of referentie van het hulpmiddel; voor verdere gegevens moet de referentie worden opgehaald.",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "Hulpmiddel" } ]
+        },
+        {
+          "path": "comment",
+          "name": "Toelichting",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "Toelichting" } ]
+        }
+      ],
+      "forEach": "entry.resource.where(resourceType='Observation' and category.coding.where(system='http://snomed.info/sct' and (code='118228005' or code='384821006')).exists())"
+    }
+  ]
+}

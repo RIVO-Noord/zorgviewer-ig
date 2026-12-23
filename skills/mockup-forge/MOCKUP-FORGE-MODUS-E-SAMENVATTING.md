@@ -13,7 +13,7 @@ De **mockup-forge skill** is uitgebreid met **Modus E** voor automatische conver
 | **generate-mockup.py** | PNG renderer: HTML → high-res PNG (1280px, 2x DPI) |
 | **mode-e.md** | Volledige API reference |
 | **MODE-E-QUICKSTART.md** | Gebruikshandleiding met voorbeelden |
-| **32 HTML mockups** | Gegenereerd in `/app/output/mockups/` |
+| **HTML mockups** | Gegenereerd in `/app/_local/Mockups/mockups/` |
 | **index.html** | Overzichtspagina alle mockups |
 
 ## 🚀 Snel starten
@@ -37,7 +37,7 @@ python3 skills/mockup-forge/scripts/generate-mockup.py \
 ```bash
 python3 skills/mockup-forge/scripts/batch-viewdefinition-mockups.py \
     --input-dir /app/input/includes \
-    --output-dir /app/output/mockups \
+    --output-dir /app/_local/Mockups/mockups \
     --render-png
 ```
 
@@ -75,7 +75,7 @@ skills/mockup-forge/
 ├── MODE-E-QUICKSTART.md                [NIEUW]
 └── SKILL.md                            [BIJGEWERKT]
 
-output/mockups/
+_local/Mockups/mockups/
 ├── ViewDefinition-Correspondentie.html
 ├── ViewDefinition-LaboratoryTestResult.html
 ├── ViewDefinition-Behandelaanwijzingen.html

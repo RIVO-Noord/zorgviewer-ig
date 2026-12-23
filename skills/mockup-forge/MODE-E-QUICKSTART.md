@@ -40,14 +40,14 @@ python3 skills/mockup-forge/scripts/generate-mockup.py \
 ```bash
 python3 skills/mockup-forge/scripts/batch-viewdefinition-mockups.py \
     --input-dir /app/input/includes \
-    --output-dir /app/output/mockups \
+    --output-dir /app/_local/Mockups/mockups \
     --render-png
 ```
 
 **Output**: 
-- `/app/output/mockups/ViewDefinition-*.html` — 32× HTML mockups
-- `/app/output/mockups/ViewDefinition-*.png` — 32× PNG mockups (optioneel)
-- `/app/output/mockups/index.html` — Overzicht met links naar alle mockups
+- `/app/_local/Mockups/mockups/ViewDefinition-*.html` — HTML mockups
+- `/app/_local/Mockups/mockups/ViewDefinition-*.png` — PNG mockups (optioneel)
+- `/app/_local/Mockups/mockups/index.html` — Overzicht met links naar alle mockups
 
 ## 🎯 Hoe werkt het?
 
@@ -251,7 +251,7 @@ def get_bron_color(bron_naam):
 
 - **ViewDefinition-*.md** — FHIR SQL-on-FHIR definities
 - **ViewDefinition-*-ui.md** — Wireframe tabellen (INPUT voor Modus E)
-- **output/mockups/** — Gegenereerde mockups (OUTPUT)
+- **_local/Mockups/mockups/** — Gegenereerde mockups (OUTPUT)
 
 ---
 

@@ -13,7 +13,8 @@ This skill automates the creation of Zorgviewer-specific FHIR artifacts based on
 
 * Only search for definitions on zibs.nl and simplifier.net.
 * Use FHIR STU3 as the base version for all generated artifacts and FHIR R4 when a STU3 version is not available.
-* Generate only the templated files for the specified ZIB, without creating or changing additional includes or unrelated artifacts.
+* Create only the templated files and the Nictiz example for the specified ZIB, without creating or changing additional includes or unrelated artifacts.
+* Do not run validators, the IG Publisher, builds, tests, or other validation commands. Do not run scripts that generate includes or modify other files.
 * Use only the codes defined in the ZIB profiles for mapping.
 * Ensure that query code parameters are included in the ViewDefinition's `where` clause for accurate data retrieval.
 * Retrieve example instances from simplifier.net and save them in `input/examples/<ZibName>-Nictiz.json` for reference.
@@ -46,6 +47,7 @@ Refer to [references/templates.md](references/templates.md) for the exact struct
 *   `input/profiles/StructureDefinition-<ZibName>.json`
 *   `input/images/ViewDefinition-<ZibName>.json`
 *   `input/intro-notes/StructureDefinition-<ZibName>-intro.md`
+*   `input/examples/<ZibName>-Nictiz.json`
 
 Where `<ZibName>` is the name of the Zorginformatiebouwsteen (e.g., Alert, Mobiliteit, Probleem).
 
@@ -57,3 +59,4 @@ Where `<ZibName>` is the name of the Zorginformatiebouwsteen (e.g., Alert, Mobil
 *   `input/profiles/StructureDefinition-Alert.json`
 *   `input/images/ViewDefinition-Alert.json`
 *   `input/intro-notes/StructureDefinition-Alert-intro.md`
+*   `input/examples/Alert-Nictiz.json`

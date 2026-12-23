@@ -75,7 +75,8 @@ python3 scripts/excel-to-mockup.py \
 ```
 
 ### Stap 4c: Voor Modus E — gebruik ViewDefinition-extractor script (NIEUW)
-Lees ViewDefinition-ui.md bestanden en genereer HTML:
+Lees ViewDefinition-ui.md bestanden en genereer HTML standaard in
+`/app/_local/Mockups/mockups/`:
 ```bash
 python3 scripts/viewdefinition-to-html.py \
     --input <ViewDefinition-*-ui.md pad> \
