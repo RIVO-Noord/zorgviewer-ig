@@ -15,9 +15,9 @@ Gebruik deze modus om `ViewDefinition-*.ui.md` wireframe-bestanden automatisch o
   - Topbar (patiëntgegevens, gebruiker)
   - Sidebar (navigatiemenu)
   - Content panel met tabel uit wireframe
-  - Output naar `/app/output/mockups/ViewDefinition-*.html`
+  - Output naar `/app/_local/Mockups/mockups/ViewDefinition-*.html`
 - **PNG mockup** (optioneel): Gerenderde high-res afbeelding (1280px breed, 2x DPI)
-  - Output naar `/app/output/mockups/ViewDefinition-*.png`
+  - Output naar `/app/_local/Mockups/mockups/ViewDefinition-*.png`
   - Vereist: Node.js, Puppeteer
   - Renderingsnelheid: ~5-8 seconden per mockup
 
@@ -28,14 +28,14 @@ Gebruik deze modus om `ViewDefinition-*.ui.md` wireframe-bestanden automatisch o
 # Single file mode
 python3 scripts/viewdefinition-to-html.py \
     --input /app/input/includes/ViewDefinition-Correspondentie-ui.md \
-    --output /tmp/mockup-correspondentie.html
+    --output /app/_local/Mockups/mockups/ViewDefinition-Correspondentie.html
 ```
 
 ### Stap 2: (Optioneel) Render naar PNG
 ```bash
 python3 scripts/generate-mockup.py \
-    --html /tmp/mockup-correspondentie.html \
-    --output ./mockup-correspondentie.png \
+    --html /app/_local/Mockups/mockups/ViewDefinition-Correspondentie.html \
+    --output /app/_local/Mockups/mockups/ViewDefinition-Correspondentie.png \
     --width 1280 \
     --scale 2
 ```
@@ -44,7 +44,7 @@ python3 scripts/generate-mockup.py \
 ```bash
 python3 scripts/batch-viewdefinition-mockups.py \
     --input-dir /app/input/includes \
-    --output-dir /app/output/mockups \
+    --output-dir /app/_local/Mockups/mockups \
     --render-png  # Ook PNG's genereren
 ```
 
