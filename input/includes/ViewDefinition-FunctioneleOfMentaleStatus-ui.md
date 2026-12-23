@@ -11,6 +11,15 @@
 <th>Toelichting</th>
 </tr>
 <tr><td></td>
+<td>Chipsoft</td>
+<td>30-9-2022</td>
+<td>Zich wassen</td>
+<td>Moeite met wassen</td>
+<td></td>
+<td></td>
+</tr><tr><td></td><td colspan=6>
+</td></tr>
+<tr><td></td>
 <td>Nictiz</td>
 <td>2001</td>
 <td>Zich wassen</td>
