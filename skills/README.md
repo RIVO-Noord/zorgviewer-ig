@@ -51,8 +51,8 @@ Genereer artifacts voor de zib-Mobiliteit profile
 
 ## fo-generator
 
-Maak een fo-generator skill aan die adhv een zib fhir profile de bijbehorende functioneel ontwerp (FO) aanmaakt adhv de template @Functionele-Ontwerpen-\(FO\'s\)/%2ATemplate-Functioneel-Ontwerp.md
-Bijvoorbeeld voor de zib @Functionele-Ontwerpen-\(FO\'s\)/Allergieën-en-intoleranties.md 
+Maak een fo-generator skill aan die adhv een zib fhir profile de bijbehorende functioneel ontwerp (FO) aanmaakt adhv de template @Analyse-&-Ontwerp/%2ATemplate-Functioneel-Ontwerp.md
+Bijvoorbeeld voor de zib @Analyse-&-Ontwerp/Allergieën-en-intoleranties.md
 Die is gemaakt adhv de zib fhir profiel AllergyIntolerance gevonden op https://build.fhir.org/ig/RIVO-Noord/zorgviewer-ig/artifacts.html 
 
 ### Constraints

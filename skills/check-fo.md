@@ -1,7 +1,7 @@
-Lees éérst het meest actuele sjabloon in `_local/Zorgviewer.wiki/Functionele-Ontwerpen-(FO's)/Template-Functioneel-Ontwerp.md` om de exacte structuur, koppen en verplichte velden te bepalen. Voer vervolgens op basis daarvan een grondige controle uit van het bestand `_local/Zorgviewer.wiki/Functionele-Ontwerpen-(FO's)/<BESTANDSNAAM>.md` en valideer alle daarin opgenomen links.
+Lees éérst het meest actuele sjabloon in `_local/Zorgviewer.wiki/Analyse-&-Ontwerp/Template-Functioneel-Ontwerp.md` om de exacte structuur, koppen en verplichte velden te bepalen. Voer vervolgens op basis daarvan een grondige controle uit van het bestand `_local/Zorgviewer.wiki/Analyse-&-Ontwerp/<BESTANDSNAAM>.md` en valideer alle daarin opgenomen links.
 
 ### 1. Template-controle (Structuur & Inhoud op basis van `Template-Functioneel-Ontwerp.md`)
-Vergelijk `_local/Zorgviewer.wiki/Functionele-Ontwerpen-(FO's)/<BESTANDSNAAM>.md` rechtstreeks met de gelezen inhoud van `Template-Functioneel-Ontwerp.md` en controleer op:
+Vergelijk `_local/Zorgviewer.wiki/Analyse-&-Ontwerp/<BESTANDSNAAM>.md` rechtstreeks met de gelezen inhoud van `Template-Functioneel-Ontwerp.md` en controleer op:
 1. **Header / Metadata-tabel**:
    - Controleer of álle rijen/velden uit de koptabel van het template aanwezig zijn (zoals `Versie`, `Documentatie`, `Features en/of user stories`, `**Review**`, `Reviewdatum`, `Review door`).
 2. **Wijzigingenbeheer & Inhoudsopgave**:
@@ -32,7 +32,7 @@ Controleer alle (interne en externe) hyperlinks in het te controleren FO:
 - **Iconen- & Asset-links**: Verwijzen Google Fonts- links en SharePoint-links naar de juiste locaties?
 - **Azure DevOps work items en wiki-pagina's**: Controleer voor iedere genoemde feature/user story en voor iedere verwijzing naar een Azure DevOps wiki-pagina of -pagina-URL of `pagePath` of `wiki-id` of `page-id` of het script om de koppeling inhoudelijk te beoordelen:
   1. Haal elk numeriek work item-ID op uit de metadata (bijv. `#123456`).
-  2. Haal ook alle Azure DevOps wiki-links op uit het FO (bijv. `https://dev.azure.com/.../_wiki/...`, `.../wiki/.../12345/...`, of een pagina-pad zoals `/Functionele-Ontwerpen-(FO's)/Intoxicaties`).
+  2. Haal ook alle Azure DevOps wiki-links op uit het FO (bijv. `https://dev.azure.com/.../_wiki/...`, `.../wiki/.../12345/...`, of een pagina-pad zoals `/Analyse-&-Ontwerp/Intoxicaties`).
   3. Gebruik het repositoryscript `skills/check-devops.js` voor beide checks, bijvoorbeeld:
      ```bash
      node skills/check-devops.js 123456
@@ -40,7 +40,7 @@ Controleer alle (interne en externe) hyperlinks in het te controleren FO:
      ```
      of, wanneer er geen volledige wiki-URL aanwezig is, een page-path zoals:
      ```bash
-   node skills/check-devops.js 123456 "/Functionele-Ontwerpen-(FO's)/Intoxicaties"
+   node skills/check-devops.js 123456 "/Analyse-&-Ontwerp/Intoxicaties"
      ```
   4. Het script leest de PAT automatisch uit het werkruimtebestand `.env` en gebruikt die voor de Azure DevOps API-aanroepen; zet de token nooit handmatig in het commando, de uitvoer of het rapport.
   5. Gebruik de door de Azure DevOps API opgehaalde titel, type, status, area, omschrijving, acceptatiecriteria en eventuele parent-ID van het work item om de relatie met het FO te beoordelen. Vergelijk het onderwerp en de beschreven functionaliteit concreet met de scope van het FO; alleen een bereikbare ID of parentrelatie bewijst geen inhoudelijke koppeling.

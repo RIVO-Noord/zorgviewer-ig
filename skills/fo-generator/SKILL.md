@@ -11,6 +11,7 @@ This skill automates the creation of Functional Design (FO) documents based on Z
 - Laat zibs.nl en simplifier gebruiken voor definities.
 - Gebruik Zibs 2017 STU3 of als STU3 niet bestaat dan zibs 2020 R4.
 - Laat alleen de templated files maken.
+- Sla het FO op in `_local/Zorgviewer.wiki/Analyse-&-Ontwerp/<BESTANDSNAAM>.md`.
 - De kolommen in het schermontwerp in het FO document moet precies overeenkomen met de kolommen en volgorde in de UI Wireframe.
 - Gebruik bij Gegevensherkomst link naar de IG de '#kolomdefinities' variant.
 

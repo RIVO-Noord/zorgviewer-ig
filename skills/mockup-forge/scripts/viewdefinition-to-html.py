@@ -24,11 +24,11 @@ from html.parser import HTMLParser
 from urllib.parse import parse_qs, urlsplit
 
 
-FO_DIR = Path(__file__).resolve().parents[3] / "_local/Zorgviewer.wiki/Functionele-Ontwerpen-(FO's)"
+FO_DIR = Path(__file__).resolve().parents[3] / "_local/Zorgviewer.wiki/Analyse-&-Ontwerp"
 FO_SCREENS = {
     'AllergyIntolerance': ('Allergieën-en-intoleranties.md', ()),
     'Appointment': ('Contacten-en-Afspraken-(pilot).md', ()),
-    'Behandelaanwijzingen': ('Behandelvoorkeuren-(werktitel,-misschien-behandelgrenzen).md', ()),
+    'Behandelaanwijzingen': ('Behandelaanwijzingen.md', ()),
     'Condition': ('Problemen-(incl.-diagnoses).md', ()),
     'ContactenAfspraken': ('Contacten-en-Afspraken-(pilot).md', ()),
     'Contactpersonen': ('Patiëntcontext.md', ('Contactpersoon',)),
@@ -40,17 +40,17 @@ FO_SCREENS = {
     'Intoxicaties': ('Intoxicaties.md', ('Wine bar', 'Smoking Rooms')),
     'LaboratoryTestResult': ('Laboratoriumuitslagen.md', ()),
     'LivingSituation': ('Patiëntcontext.md', ('Woonsituatie',)),
-    'Medicatiegegevens': ('Medicatiegegevens.md', ()),
-    'MedicationRequest': ('Medicatiegegevens.md', ()),
-    'MedicationStatement': ('Medicatiegegevens.md', ()),
+    'Medicatiegegevens': ('Medicatiegegevens-(w.i.p.).md', ()),
+    'MedicationRequest': ('Medicatiegegevens-(w.i.p.).md', ()),
+    'MedicationStatement': ('Medicatiegegevens-(w.i.p.).md', ()),
     'MedischHulpmiddel': ('Medische-hulpmiddelen.md', ()),
     'Mobiliteit': ('Gezondheidstoestand.md', ('mobiliteit',)),
     'NutritionAdvice': ('Gezondheidstoestand.md', ('voeding en vocht',)),
     'Probleemlijst': ('Problemen-(incl.-diagnoses).md', ()),
     'Procedure': ('Verrichtingen.md', ()),
-    'Toedieningsafspraak': ('Medicatiegegevens.md', ()),
+    'Toedieningsafspraak': ('Medicatiegegevens-(w.i.p.).md', ()),
     'VitalSign': ('Vitale-gegevens.md', ()),
-    'Wilsbeschikkingen': ('Behandelvoorkeuren-(werktitel,-misschien-behandelgrenzen).md', ()),
+    'Wilsbeschikkingen': ('Behandelaanwijzingen.md', ()),
 }
 
 

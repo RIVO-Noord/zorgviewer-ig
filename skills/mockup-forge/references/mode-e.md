@@ -96,7 +96,7 @@ Het script past automatisch toe:
 - **Typografie**: Open Sans, tekstgroottes op 90% van de eerdere grootte;
   iconen en layoutafmetingen blijven ongewijzigd.
 - **Iconen**: het titelicoon wordt voor gekoppelde schermen uit de icoonregel van
-  het FO in `_local/Zorgviewer.wiki/Functionele-Ontwerpen-(FO's)/` gelezen.
+  het FO in `_local/Zorgviewer.wiki/Analyse-&-Ontwerp/` gelezen.
   Een expliciete mapping in de converter koppelt wireframes aan FO's en, bij
   meerdere iconen, aan de juiste component. Titeliconen gebruiken Google Material
   Symbols Outlined; navigatie en tabel gebruiken Material Icons Outlined. Zonder
