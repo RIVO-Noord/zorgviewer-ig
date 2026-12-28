@@ -1,0 +1,74 @@
+{
+    "resourceType": "StructureDefinition",
+    "url": "http://fhir.hl7.nl/zorgviewer/StructureDefinition/Zelfzorg",
+    "name": "Zelfzorg",
+    "title": "Zelfzorg",
+    "status": "active",
+    "description": "Zelfzorg: Vermogen tot zelfredzaamheid",
+    "kind": "resource",
+    "abstract": false,
+    "type": "Observation",
+    "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+    "derivation": "constraint",
+    "differential": {
+        "element": [
+            {
+                "id": "Observation.code",
+                "path": "Observation.code",
+                "mustSupport": true
+            },
+            {
+                "id": "Observation.code.coding",
+                "path": "Observation.code.coding",
+                "mustSupport": true
+            },
+            {
+                "id": "Observation.code.text",
+                "path": "Observation.code.text",
+                "mustSupport": true
+            },
+            {
+                "id": "Observation.effectiveDateTime",
+                "path": "Observation.effective[x]",
+                "mustSupport": true
+            },
+            {
+                "id": "Observation.value",
+                "path": "Observation.value[x]",
+                "type": [
+                    {
+                        "extension": [
+                            {
+                                "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support",
+                                "valueBoolean": true
+                            }
+                        ],
+                        "code": "CodeableConcept"
+                    }
+                ],
+                "mustSupport": true
+            },
+            {
+                "id": "Observation.comment",
+                "path": "Observation.comment",
+                "mustSupport": true
+            },
+            {
+                "id": "Observation.component.value",
+                "path": "Observation.component.value[x]",
+                "type": [
+                    {
+                        "extension": [
+                            {
+                                "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support",
+                                "valueBoolean": true
+                            }
+                        ],
+                        "code": "CodeableConcept"
+                    }
+                ],
+                "mustSupport": true
+            }
+        ]
+    }
+}

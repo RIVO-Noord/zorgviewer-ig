@@ -22,6 +22,6 @@ Er is geen request waarmee je de resources in 1 keer kan opvragen. Je moet hierv
 
 1. Opvragen (search) alle verpleegkundige rapportages (alleen NUTS gebasseerde bronnen)
 
-    `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&_profile=https://nuts.nl/fhir/StructureDefinition/nl-core-nursingreport&_sort=-date&_count=10`
+    `GET {{bronsysteemBaseUrl}}/Observation?patient={{patientId}}&_profile=https://nuts.nl/fhir/StructureDefinition/nl-core-nursingreport&_sort=-date&_count=10`
 
     

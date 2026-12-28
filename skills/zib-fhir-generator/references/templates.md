@@ -91,7 +91,7 @@ Path: `input/intro-notes/StructureDefinition-<ZibName>-intro.md`
 
 1. Opvragen (search) <resourceNameLowerPlural>
 
-    `GET <ontsluiten-bronsysteem-base>/<ResourceName>?patient=<fhir_patient_id>`
+    `GET {{bronsysteemBaseUrl}}/<ResourceName>?patient={{patientId}}`
 
 {% include bronsysteem-herkennen.md %}
 ```

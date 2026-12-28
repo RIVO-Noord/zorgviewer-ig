@@ -18,11 +18,11 @@
 
 1. Opvragen (search) contacten inclusief ziekenhuis opnames
 
-    `GET <ontsluiten-bronsysteem-base>/Encounter?class=http://hl7.org/fhir/v3/ActCode|IMP,http://hl7.org/fhir/v3/ActCode|ACUTE,http://hl7.org/fhir/v3/ActCode|NONAC,http://hl7.org/fhir/v3/ActCode|AMB`
+    `GET {{bronsysteemBaseUrl}}/Encounter?class=http://hl7.org/fhir/v3/ActCode|IMP,http://hl7.org/fhir/v3/ActCode|ACUTE,http://hl7.org/fhir/v3/ActCode|NONAC,http://hl7.org/fhir/v3/ActCode|AMB`
 
 1. Opvragen (search) afspraken (Sanday)
 
-    `GET <ontsluiten-bronsysteem-base>/Encounter`
+    `GET {{bronsysteemBaseUrl}}/Encounter`
 
 **CGM:** gebruikt het `gp-Encounter` profiel, die compatibel is met de Zib Encounter en codeert het type contact via NHG Tabel 14 (contactwijze).
 

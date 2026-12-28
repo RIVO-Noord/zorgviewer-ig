@@ -25,7 +25,7 @@
 
 1. Opvragen (search) verrichtingen
 
-    `GET <ontsluiten-bronsysteem-base>/Procedure?patient=<fhir_patient_id>`
+    `GET {{bronsysteemBaseUrl}}/Procedure?patient={{patientId}}`
 
     *N.B. Deze request is breder dan de BgZ request, waar alleen de chirugische verrichtingen worden opgevraagd.*
 

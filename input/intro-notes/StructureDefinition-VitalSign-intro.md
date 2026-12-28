@@ -40,28 +40,28 @@ N.B. Eerste request is optimaal en wordt ondersteund door **Epic, Sanday en CGM*
 
 1. Opvragen (search) vitale gegevens
 
-    `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&category=vital-signs`
+    `GET {{bronsysteemBaseUrl}}/Observation?patient={{patientId}}&category=vital-signs`
 
 1. Opvragen (search) bloeddruk (BgZ)
 
-    `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=http://loinc.org|85354-9`
+    `GET {{bronsysteemBaseUrl}}/Observation?patient={{patientId}}&code=http://loinc.org|85354-9`
 
 1. Opvragen (search) gewicht (BgZ)
 
-    `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=http://loinc.org|29463-7`
+    `GET {{bronsysteemBaseUrl}}/Observation?patient={{patientId}}&code=http://loinc.org|29463-7`
 
 1. Opvragen (search) lengte (BgZ)
 
-    `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&code=http://loinc.org|8302-2,http://loinc.org|8306-3,http://loinc.org|8308-9`
+    `GET {{bronsysteemBaseUrl}}/Observation?patient={{patientId}}&code=http://loinc.org|8302-2,http://loinc.org|8306-3,http://loinc.org|8308-9`
 
 1. Opvragen (search) vital signs (NUTS HA-VVT UC1[^1])
 
-    `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&_profile=http://nictiz.nl/fhir/StructureDefinition/zib-BloodPressure&_sort=-date&_count=5`
+    `GET {{bronsysteemBaseUrl}}/Observation?patient={{patientId}}&_profile=http://nictiz.nl/fhir/StructureDefinition/zib-BloodPressure&_sort=-date&_count=5`
 
-    `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&_profile=http://nictiz.nl/fhir/StructureDefinition/zib-BodyHeight&_sort=-date&_count=5`
+    `GET {{bronsysteemBaseUrl}}/Observation?patient={{patientId}}&_profile=http://nictiz.nl/fhir/StructureDefinition/zib-BodyHeight&_sort=-date&_count=5`
 
-    `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&_profile=http://nictiz.nl/fhir/StructureDefinition/zib-BodyTemperature&_sort=-date&_count=5`
+    `GET {{bronsysteemBaseUrl}}/Observation?patient={{patientId}}&_profile=http://nictiz.nl/fhir/StructureDefinition/zib-BodyTemperature&_sort=-date&_count=5`
 
-    `GET <ontsluiten-bronsysteem-base>/Observation?patient=<fhir_patient_id>&_profile=http://nictiz.nl/fhir/StructureDefinition/zib-Respiration&_sort=-date&_count=5`
+    `GET {{bronsysteemBaseUrl}}/Observation?patient={{patientId}}&_profile=http://nictiz.nl/fhir/StructureDefinition/zib-Respiration&_sort=-date&_count=5`
 
 {% include bronsysteem-herkennen.md %}

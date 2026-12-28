@@ -1,0 +1,52 @@
+{
+  "resourceType": "http://hl7.org/fhir/uv/sql-on-fhir/StructureDefinition/ViewDefinition",
+  "resource": "Bundle",
+  "id": "ViewDefinition-VermogenTot",
+  "title": "VermogenTot",
+  "select": [
+    {
+      "column": [
+        {
+          "path": "meta.extension('http://hl7.org/fhir/4.0/StructureDefinition/extension-Meta.source').valueUri",
+          "name": "Bron",
+          "description": "Lookup adhv uri (AGB-Z of OID) <code>&lt;adressering-base&gt;/Organization?identifier=&lt;meta.tag.code&gt;</code> en gebruik dan <code>Organization.name</code>",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "nvt" } ]
+        },
+        {
+          "path": "effectiveDateTime",
+          "name": "Datum",
+          "type": "dateTime",
+          "tag": [ { "name": "Zib element", "value": "nvt" } ]
+        },
+        {
+          "path": "code.text | code.coding[0].display",
+          "name": "Vermogen",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "VermogenTot*" } ]
+        },
+        {
+          "path": "iif(valueCodeableConcept.text.exists(), valueCodeableConcept.text, valueCodeableConcept.coding[0].display)",
+          "name": "Waarde",
+          "description": "",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "Waarde" } ]
+        },
+        {
+          "path": "component.select(iif(valueCodeableConcept.text.exists(), valueCodeableConcept.text, valueCodeableConcept.coding[0].display))",
+          "name": "Details",
+          "description": "",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "Details" } ]
+        },
+        {
+          "path": "comment",
+          "name": "Toelichting",
+          "type": "string",
+          "tag": [ { "name": "Zib element", "value": "Toelichting" } ]
+        }
+      ],
+      "forEach": "entry.resource.where(resourceType='Observation' and (category.coding.where(system='http://snomed.info/sct' and code='118228005').exists() or meta.profile.startsWith('http://fhir.hl7.nl/zorgviewer/StructureDefinition/zib-AbilityTo')))"
+    }
+  ]
+}

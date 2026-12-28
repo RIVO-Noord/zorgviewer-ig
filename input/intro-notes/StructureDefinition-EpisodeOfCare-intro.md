@@ -18,6 +18,6 @@ N.B. ZorgEpisode komt uit de [Huisartsgegevensset](https://informatiestandaarden
 
 1. Opvragen (search) zorgepisodes inclusief problemen
 
-    `GET <ontsluiten-bronsysteem-base>/EpisodeOfCare?patient=<fhir_patient_id>&_include=Condition:diagnosis`
+    `GET {{bronsysteemBaseUrl}}/EpisodeOfCare?patient={{patientId}}&_include=Condition:diagnosis`
 
 {% include bronsysteem-herkennen.md %}

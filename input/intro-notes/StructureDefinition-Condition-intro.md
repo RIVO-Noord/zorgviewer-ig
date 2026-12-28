@@ -30,7 +30,7 @@ Als bron voor de must-support flags en de UI guidance is gebruikt: [Fit-gap anal
 
 1. Opvragen (search) actieve en gesloten problemen
 
-    `GET <ontsluiten-bronsysteem-base>/Condition?patient=<fhir_patient_id>[&clinical-status=active,resolved]`
+    `GET {{bronsysteemBaseUrl}}/Condition?patient={{patientId}}[&clinical-status=active,resolved]`
 
     <blockquote class="stu-note" markdown="1">
     N.B. De clinical-status parameter is niet meer nodig als de Epic Feb '23 is geinstalleerd.

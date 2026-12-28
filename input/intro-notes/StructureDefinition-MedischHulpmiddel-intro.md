@@ -16,6 +16,6 @@
 
 1. Opvragen (search) deviceusestatements
 
-    `GET <ontsluiten-bronsysteem-base>/DeviceUseStatement?patient=<fhir_patient_id>?_include=DeviceUseStatement:device`
+    `GET {{bronsysteemBaseUrl}}/DeviceUseStatement?patient={{patientId}}?_include=DeviceUseStatement:device`
 
 {% include bronsysteem-herkennen.md %}

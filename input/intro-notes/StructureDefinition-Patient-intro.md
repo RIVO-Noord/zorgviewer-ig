@@ -71,7 +71,7 @@ Bovenop constraint **zv-pat-1**:
 
 1. Opvragen (read) patient op basis van de fhir_patient_id
 
-    `GET <ontsluiten-bronsysteem-base>/Patient/<fhir_patient_id>`
+    `GET {{bronsysteemBaseUrl}}/Patient/<fhir_patient_id>`
 
 ### Response
 

@@ -20,7 +20,11 @@ Het voorbeeld is een vereenvoudiging van het [Nictiz-voorbeeld](https://simplifi
 
 1. Opvragen van de laatst bekende functionele of mentale status volgens de [BgZ 2017](https://informatiestandaarden.nictiz.nl/wiki/MedMij:V2020.01/FHIR_BGZ_2017)
 
-    `GET <ontsluiten-bronsysteem-base>/Observation/$lastn?category=http://snomed.info/sct|118228005,http://snomed.info/sct|384821006&patient=<fhir_patient_id>`
+    `GET {{bronsysteemBaseUrl}}/Observation/$lastn?patient={{patientId}}&category=http://snomed.info/sct|118228005,http://snomed.info/sct|384821006`
+
+1. Opvragen van functionele of menale status ([Epic](https://vendorservices.epic.com/Sandbox/Index?api=10125), Observation.Search (Activities of Daily Living) (STU3))
+
+    `GET {{bronsysteemBaseUrl}}/Observation/?patient={{patientId}}&category=functional-mental-status`
 
 De BgZ-query groepeert op `Observation.code` en geeft de laatste observatie per status terug. Daardoor kunnen meerdere observaties worden teruggegeven. De parameter `patient` is toegevoegd voor de Zorgviewer; de BgZ-specificatie gaat uit van een reeds vastgestelde patiëntcontext.
 
