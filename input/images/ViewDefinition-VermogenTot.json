@@ -14,7 +14,7 @@
           "tag": [ { "name": "Zib element", "value": "nvt" } ]
         },
         {
-          "path": "effectiveDateTime",
+          "path": "effectivePeriod.start",
           "name": "Datum",
           "type": "dateTime",
           "tag": [ { "name": "Zib element", "value": "nvt" } ]
@@ -33,7 +33,7 @@
           "tag": [ { "name": "Zib element", "value": "Waarde" } ]
         },
         {
-          "path": "component.select(iif(valueCodeableConcept.text.exists(), valueCodeableConcept.text, valueCodeableConcept.coding[0].display))",
+          "path": "'<table>' + component.select('<tr valign=\"top\"><td style=\"white-space: nowrap\">' + code.coding.display + '</td><td>' + iif(valueCodeableConcept.text.exists(), valueCodeableConcept.text, valueCodeableConcept.coding[0].display) + '</td></tr>').join('\n') + '</table>'",
           "name": "Details",
           "description": "",
           "type": "string",
@@ -46,7 +46,7 @@
           "tag": [ { "name": "Zib element", "value": "Toelichting" } ]
         }
       ],
-      "forEach": "entry.resource.where(resourceType='Observation' and (category.coding.where(system='http://snomed.info/sct' and code='118228005').exists() or meta.profile.startsWith('http://fhir.hl7.nl/zorgviewer/StructureDefinition/zib-AbilityTo')))"
+      "forEach": "entry.resource.where(resourceType='Observation' and (category.coding.where(system='http://snomed.info/sct' and code='118228005').exists() or meta.profile.startsWith('http://nictiz.nl/fhir/StructureDefinition/zib-AbilityTo')))"
     }
   ]
 }

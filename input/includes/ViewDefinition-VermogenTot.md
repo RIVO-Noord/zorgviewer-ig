@@ -17,7 +17,7 @@
 </tr>
 <tr>
 <td>Datum</td>
-<td><samp>effectiveDateTime</samp></td>
+<td><samp>effectivePeriod.start</samp></td>
 <td><code>dateTime</code></td>
 <td>nvt</td>
 <td></td>
@@ -38,7 +38,7 @@
 </tr>
 <tr>
 <td>Details</td>
-<td><samp>component.select(iif(valueCodeableConcept.text.exists(), valueCodeableConcept.text, valueCodeableConcept.coding[0].display))</samp></td>
+<td><samp>'&lt;table&gt;' + component.select('&lt;tr valign="top"&gt;&lt;td style="white-space: nowrap"&gt;' + code.coding.display + '&lt;/td&gt;&lt;td&gt;' + iif(valueCodeableConcept.text.exists(), valueCodeableConcept.text, valueCodeableConcept.coding[0].display) + '&lt;/td&gt;&lt;/tr&gt;').join('\n') + '&lt;/table&gt;'</samp></td>
 <td><code>string</code></td>
 <td>Details</td>
 <td></td>
