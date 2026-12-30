@@ -8,25 +8,23 @@
 
 ### View Definitions
 
-### View Definition - Patient
-
 * [ViewDefinition voor Patient](ViewDefinition-Patient.json)
+* [ViewDefinition voor Burgerlijke Staat](ViewDefinition-BurgerlijkeStaat.json)
+* [ViewDefinition voor Contactpersonen](ViewDefinition-Contactpersonen.json)
+
+### Patient
 
 {% include ViewDefinition-Patient-ui.md %}
 
 {% include ViewDefinition-Patient.md %}
 
-### View Definition - Burgerlijke Staat
-
-* [ViewDefinition voor Burgerlijke Staat](ViewDefinition-BurgerlijkeStaat.json)
+### Burgerlijke Staat
 
 {% include ViewDefinition-BurgerlijkeStaat-ui.md %}
 
 {% include ViewDefinition-BurgerlijkeStaat.md %}
 
-### View Definition - Contactpersonen
-
-* [ViewDefinition voor Contactpersonen](ViewDefinition-Contactpersonen.json)
+### Contactpersonen
 
 {% include ViewDefinition-Contactpersonen-ui.md %}
 
