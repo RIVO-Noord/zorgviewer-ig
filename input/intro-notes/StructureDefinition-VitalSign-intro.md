@@ -28,6 +28,8 @@ De volgende zibs vallen min of meer onder het thema vitale gegevens.
 
 {% include ViewDefinition-VitalSign.md %}
 
+Voor het groeperen van vitale gegevens kan de [ConceptMap Vitale gegevens groepen](ConceptMap-vital-signs-groups.html) worden gebruikt. Deze map koppelt codes uit LOINC, NHG Tabel 45 en SNOMED CT aan LOINC-groepen.
+
 ### Zoeken naar codes
 
 * [LOINC](https://terminologie.nictiz.nl/art-decor/loinc) - `system=http://loinc.org`

@@ -20,6 +20,8 @@ De volgende zibs vallen onder het thema intoxicaties.
 
 {% include ViewDefinition-Intoxicaties.md %}
 
+Voor het groeperen van intoxicatiegegevens kan de [ConceptMap Intoxicaties groepen](ConceptMap-intoxicaties-groups.html) worden gebruikt. Deze map koppelt codes uit NHG Tabel 45 en SNOMED CT aan LOINC-groepen.
+
 ### Zoeken naar codes
 
 * [NHG Tabel 45 Diagnostische Bepalingen Diagnostisch](https://bepalingen.nhg.org/labcodes/determinations?q%5Bapplication_kind_cont%5D=D) `system=https://referentiemodel.nhg.org/tabellen/nhg-tabel-45-diagnostische-bepalingen`
